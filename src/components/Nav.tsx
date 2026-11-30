@@ -94,7 +94,12 @@ export function Nav() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          {/*
+            Six links, the language toggle and the button need about 1,260px
+            in Bahasa Malaysia at this gap, so the row starts at xl and
+            smaller screens use the full-screen menu.
+          */}
+          <div className="hidden items-center gap-5 xl:flex 2xl:gap-8">
             {links.map((l) => (
               <Link
                 key={l.href}
@@ -118,7 +123,7 @@ export function Nav() {
 
           <button
             onClick={() => setOpen(!open)}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -135,7 +140,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-[99] flex flex-col justify-center bg-void px-8 lg:hidden"
+            className="fixed inset-0 z-[99] flex flex-col justify-center bg-void px-8 xl:hidden"
           >
             <nav className="flex flex-col gap-2">
               {links.map((l, i) => (

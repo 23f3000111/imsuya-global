@@ -26,7 +26,7 @@ declare global {
 
 type Field = "name" | "email" | "phone" | "business" | "niche" | "city" | "state" | "website" | "competitors" | "consent";
 type Reason = "format" | "fake" | "disposable" | "no_mail" | "website" | "consent" | "missing";
-type Notice = "wait" | "verify" | "too_many" | "try_again" | "blocked" | "form";
+type Notice = "wait" | "verify" | "too_many" | "busy" | "try_again" | "blocked" | "form";
 
 const FIELDS: Field[] = ["name", "email", "phone", "business", "niche", "city", "state", "website", "competitors", "consent"];
 const MAX_COMPETITORS = 3;
@@ -78,7 +78,8 @@ const COPY = {
     notices: {
       wait: "One moment: the security check is still running.",
       verify: "We couldn't confirm you're a person. Please try the check again.",
-      too_many: "Too many requests from this connection. Please try again in an hour.",
+      too_many: "There have been too many requests for this email, website or connection. Please try again later.",
+      busy: "We've had more requests today than we can check. Please try again tomorrow.",
       try_again: "Something went wrong on our side. Please try again in a minute.",
       blocked: "The security check didn't load. Please turn off any blocker for this page and reload it.",
       form: "Something in the form didn't come through. Please reload the page and try again.",
@@ -159,7 +160,8 @@ const COPY = {
     notices: {
       wait: "Sebentar: semakan keselamatan masih berjalan.",
       verify: "Kami tidak dapat mengesahkan anda manusia. Sila cuba semakan itu sekali lagi.",
-      too_many: "Terlalu banyak permintaan daripada sambungan ini. Sila cuba lagi dalam masa sejam.",
+      too_many: "Terlalu banyak permintaan untuk e-mel, laman web atau sambungan ini. Sila cuba lagi kemudian.",
+      busy: "Kami menerima lebih banyak permintaan hari ini daripada yang boleh kami semak. Sila cuba lagi esok.",
       try_again: "Ada masalah di pihak kami. Sila cuba lagi sebentar lagi.",
       blocked: "Semakan keselamatan tidak dapat dimuatkan. Sila matikan sebarang penyekat untuk halaman ini dan muat semula.",
       form: "Ada maklumat dalam borang yang tidak sampai. Sila muat semula halaman dan cuba lagi.",
@@ -444,7 +446,7 @@ export function AuditForm() {
       }
       return;
     }
-    setNotice(answer.status === 403 ? "verify" : answer.status === 429 ? "too_many" : "try_again");
+    setNotice(answer.status === 403 ? "verify" : answer.status === 429 ? (answer.data?.reason === "busy" ? "busy" : "too_many") : "try_again");
   };
 
   const startAgain = () => {
@@ -737,7 +739,13 @@ export function AuditForm() {
                 />
                 <span>
                   {copy.consent}{" "}
-                  <Link href="/privacy" className="text-coral underline underline-offset-4 transition-opacity hover:opacity-70">
+                  {/* A new tab, so reading the notice before ticking the box keeps everything typed. */}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-coral underline underline-offset-4 transition-opacity hover:opacity-70"
+                  >
                     {copy.privacy}
                   </Link>
                 </span>
