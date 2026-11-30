@@ -44,6 +44,17 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
+  /*
+   * Free audit reports live on the audit service, a Cloudflare Worker, which
+   * serves each one under /audit/report/<slug> with its pictures, PDF and
+   * files under /audit/ too. Passing /audit/... straight through keeps the
+   * links in the report emails on imsuyaglobal.com. The Worker sends its own
+   * noindex and Content-Security-Policy headers with them.
+   */
+  async rewrites() {
+    return [{ source: "/audit/:path*", destination: "https://imsuya-audit.imsuyaglobal.workers.dev/audit/:path*" }];
+  },
+
   async redirects() {
     return [
       // The light-ground Victoriashire concept was withdrawn. Send its URL to

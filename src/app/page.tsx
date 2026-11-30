@@ -6,6 +6,7 @@ import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { WhyUs } from "@/components/home/WhyUs";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { FreeAuditSection } from "@/components/home/FreeAuditSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { pageMetadata } from "@/lib/seo";
 
@@ -34,6 +35,7 @@ export default function Home() {
       <Services />
       <Work />
       <WhyUs />
+      <FreeAuditSection />
       <FinalCTA />
       <ContactSection />
     </>

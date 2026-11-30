@@ -15,6 +15,7 @@ const LINKS = {
     { href: "/portfolio", label: "Work" },
     { href: "/services", label: "Services" },
     { href: "/team", label: "Team" },
+    { href: "/free-audit", label: "Free audit" },
     { href: "/contact", label: "Contact" },
   ],
   ms: [
@@ -22,6 +23,7 @@ const LINKS = {
     { href: "/portfolio", label: "Kerja" },
     { href: "/services", label: "Perkhidmatan" },
     { href: "/team", label: "Pasukan" },
+    { href: "/free-audit", label: "Audit percuma" },
     { href: "/contact", label: "Hubungi" },
   ],
 };
