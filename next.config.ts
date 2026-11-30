@@ -29,6 +29,24 @@ const securityHeaders = [
   },
 ];
 
+/**
+ * Free audit reports come through /audit/... from the audit service (see
+ * rewrites below) and carry text read from other people's websites and typed
+ * into a public form. The service escapes it and sends this same policy; it
+ * is set here too, so whichever header wins on the way through, nothing on a
+ * report can run a script, post a form or load anything from elsewhere on
+ * this site's origin.
+ */
+const auditHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value:
+      "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+];
+
 const nextConfig: NextConfig = {
   // One canonical shape per URL: no trailing slash, so /services and
   // /services/ cannot both be indexed.
@@ -41,7 +59,11 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["nodemailer"],
 
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // After the site-wide rule, so its stricter policy wins under /audit/.
+      { source: "/audit/:path*", headers: auditHeaders },
+    ];
   },
 
   /*
