@@ -24,6 +24,7 @@ const COPY = {
       { href: "/team", label: "Team" },
       { href: "/contact", label: "Contact" },
     ],
+    privacy: "Privacy notice",
     credit: "Designed and Powered by Imsuya Global",
     strap: "Creative Digital Design & Smart Website Development Studio",
   },
@@ -42,6 +43,7 @@ const COPY = {
       { href: "/team", label: "Pasukan" },
       { href: "/contact", label: "Hubungi" },
     ],
+    privacy: "Notis privasi",
     credit: "Direka dan Dikuasakan oleh Imsuya Global",
     strap: "Studio Reka Bentuk Digital Kreatif & Pembangunan Laman Web Pintar",
   },
@@ -150,6 +152,9 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-paper/[0.06] pt-7 font-mono text-xs text-soft sm:flex-row sm:items-center sm:justify-between">
           <p>{copy.credit}</p>
+          <Link href="/privacy" className="transition-colors hover:text-coral">
+            {copy.privacy}
+          </Link>
           <p>{copy.strap}</p>
         </div>
       </div>
