@@ -32,16 +32,20 @@ const securityHeaders = [
 /**
  * Free audit reports come through /audit/... from the audit service (see
  * rewrites below) and carry text read from other people's websites and typed
- * into a public form. The service escapes it and sends this same policy; it
- * is set here too, so whichever header wins on the way through, nothing on a
- * report can run a script, post a form or load anything from elsewhere on
- * this site's origin.
+ * into a public form. The service escapes it and sends this same policy for a
+ * report page; it is set here too, so whichever header wins on the way
+ * through, nothing on a report can post a form or load anything from
+ * elsewhere on this site's origin, and the only script that can run is the
+ * report's view beacon, allowed by its SHA-256 hash. The beacon posts to
+ * /audit/report/<slug>/seen once the reader scrolls or taps, so the team sees
+ * real views. The hash must match the audit service's VIEW_SCRIPT_HASH
+ * (lead-system audit/src/core/app/views.ts).
  */
 const auditHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; script-src 'sha256-zVqxBGubrvHkH66203Wx7RB2V+slz1fMJ/sgnkq50XI='; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   },
   { key: "X-Robots-Tag", value: "noindex, nofollow" },
   { key: "X-Content-Type-Options", value: "nosniff" },
