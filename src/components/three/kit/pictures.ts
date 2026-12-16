@@ -47,6 +47,8 @@ export function picture(
     draw(c, images);
     texture.needsUpdate = true;
   };
+  // For drawings that carry something live, like a typed address.
+  texture.userData.paint = paint;
   paint();
   sources.forEach((src, i) =>
     loadImage(src)

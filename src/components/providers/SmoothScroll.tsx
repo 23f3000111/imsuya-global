@@ -31,6 +31,15 @@ export function scrollToTop(immediate = true) {
   window.scrollTo({ top: 0, behavior: immediate ? "auto" : "smooth" });
 }
 
+/** Bring part of the page into view, under the floating menu. */
+export function scrollToElement(el: HTMLElement) {
+  if (instance) {
+    instance.scrollTo(el, { offset: -84, duration: 0.9 });
+    return;
+  }
+  el.scrollIntoView({ block: "start" });
+}
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

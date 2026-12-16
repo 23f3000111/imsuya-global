@@ -63,7 +63,7 @@ const COPY = {
     emailHint: "Your report is sent here, and only here.",
     didYouMean: "Did you mean",
     competitorsHint: "Up to 3, each a business's own website, so your report can compare.",
-    addCompetitor: "+ Add a competitor",
+    addCompetitor: "Add a competitor",
     remove: "Remove",
     noWebsite: "No website yet?",
     noWebsiteLink: "Talk to us about one",
@@ -111,12 +111,11 @@ const COPY = {
       consent: { consent: "Please tick this box so we can send you the report." },
     },
     done: {
-      eyebrow: "Request received",
       heading: "Check your inbox",
       body: (email: string) =>
         `Your report is on its way to ${email}. It usually arrives in about 5 minutes. If you can't find it, look in your spam or promotions folder.`,
       only: "The report goes only to this email.",
-      again: "← Check another website",
+      again: "Check another website",
     },
   },
   ms: {
@@ -145,7 +144,7 @@ const COPY = {
     emailHint: "Laporan anda dihantar ke sini, dan hanya ke sini.",
     didYouMean: "Adakah maksud anda",
     competitorsHint: "Sehingga 3, setiap satu laman web perniagaan itu sendiri, supaya laporan anda boleh membuat perbandingan.",
-    addCompetitor: "+ Tambah pesaing",
+    addCompetitor: "Tambah pesaing",
     remove: "Buang",
     noWebsite: "Belum ada laman web?",
     noWebsiteLink: "Bincang dengan kami",
@@ -193,12 +192,11 @@ const COPY = {
       consent: { consent: "Sila tandakan kotak ini supaya kami boleh menghantar laporan kepada anda." },
     },
     done: {
-      eyebrow: "Permintaan diterima",
       heading: "Semak peti masuk anda",
       body: (email: string) =>
         `Laporan anda sedang dihantar ke ${email}. Biasanya ia sampai dalam kira-kira 5 minit. Jika anda tidak menjumpainya, semak folder spam atau promosi.`,
       only: "Laporan hanya dihantar ke e-mel ini.",
-      again: "← Semak laman web lain",
+      again: "Semak laman web lain",
     },
   },
 };
@@ -248,16 +246,16 @@ async function send(body: object): Promise<Answer> {
   }
 }
 
-// The underline field. Its width is set where it's used: a full row, or the rest of a row beside the country or a
-// button, starting from nothing (w-0) so a phone-wide row never grows past the screen.
-const LINE =
-  "rounded-none border-b-2 border-paper/20 bg-transparent pb-3 pt-1 text-lg text-paper outline-none transition-colors duration-300 placeholder:text-soft/50 focus:border-coral aria-[invalid=true]:border-coral";
+// A field's width is set where it's used: a full row, or the rest of a row
+// beside the country or a button, starting from nothing (w-0) so a phone-wide
+// row never grows past the screen.
+const LINE = "field";
 const INPUT = `w-full ${LINE}`;
-const LABEL = "text-eyebrow mb-3 block text-soft";
+const LABEL = "mb-2 block text-[0.9375rem] font-medium text-paper";
 
 function Problem({ id, text }: { id: string; text: string | null }) {
   return text === null ? null : (
-    <p id={id} className="mt-2 text-sm leading-relaxed text-coral">
+    <p id={id} className="mt-2 text-[0.9375rem] font-medium leading-snug text-[#b8330c]">
       {text}
     </p>
   );
@@ -327,7 +325,14 @@ const EMPTY = {
   marketing: false,
 };
 
-export function AuditForm() {
+export function AuditForm({
+  site = "",
+  onSite,
+}: {
+  /** The address typed at the top of the page, which fills this form's field. */
+  site?: string;
+  onSite?: (value: string) => void;
+}) {
   const { lang } = useLang();
   const copy = COPY[lang];
 
@@ -350,6 +355,11 @@ export function AuditForm() {
     shownAt.current = performance.now();
     tags.current = readTags();
   }, []);
+
+  useEffect(() => {
+    setV((old) => (old.website === site ? old : { ...old, website: site }));
+    if (site) setErrors((old) => (old.website === undefined ? old : { ...old, website: undefined }));
+  }, [site]);
 
   const set = <K extends keyof typeof EMPTY>(key: K, value: (typeof EMPTY)[K]) => {
     setV((old) => ({ ...old, [key]: value, ...(key === "country" ? { state: "" } : {}) }));
@@ -451,6 +461,7 @@ export function AuditForm() {
 
   const startAgain = () => {
     setV(EMPTY);
+    onSite?.("");
     setCompetitors([]);
     setErrors({});
     setNotice(null);
@@ -473,21 +484,16 @@ export function AuditForm() {
       />
 
       {sentTo !== null ? (
-        <div role="status" aria-live="polite" className="max-w-2xl">
-          <p className="text-eyebrow mb-6 text-coral">{copy.done.eyebrow}</p>
-          <h2 className="text-display text-3xl uppercase lg:text-5xl">{copy.done.heading}</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{copy.done.body(sentTo)}</p>
-          <p className="mt-4 max-w-md text-sm text-soft">{copy.done.only}</p>
-          <button
-            type="button"
-            onClick={startAgain}
-            className="mt-10 font-mono text-xs text-soft transition-colors hover:text-coral"
-          >
+        <div role="status" aria-live="polite" className="flex min-h-[24rem] flex-col items-start justify-center">
+          <h2 className="display-3">{copy.done.heading}</h2>
+          <p className="lede mt-5 max-w-[32rem]">{copy.done.body(sentTo)}</p>
+          <p className="mt-3 text-[1rem] text-soft">{copy.done.only}</p>
+          <button type="button" onClick={startAgain} className="link mt-8 min-h-11 font-medium">
             {copy.done.again}
           </button>
         </div>
       ) : (
-        <form noValidate onSubmit={submit} className="relative grid max-w-3xl grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2">
+        <form noValidate onSubmit={submit} className="relative grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
           <Labelled id="audit-name" label={copy.labels.name}>
             <input
               id="audit-name"
@@ -527,25 +533,25 @@ export function AuditForm() {
                   set("email", typo);
                   setTypo(null);
                 }}
-                className="mt-2 text-left text-sm text-navy underline decoration-coral underline-offset-4"
+                className="link mt-2 text-left text-[0.9375rem]"
               >
                 {copy.didYouMean} <strong>{typo}</strong>?
               </button>
             )}
-            <p className="mt-2 text-xs text-soft">{copy.emailHint}</p>
+            <p className="mt-2 text-[0.9375rem] leading-snug text-soft">{copy.emailHint}</p>
           </Labelled>
 
           <div>
             <label htmlFor="audit-phone" className={LABEL}>
               {copy.labels.phone}
             </label>
-            <div className="flex items-end gap-3">
+            <div className="flex items-end gap-2">
               <select
                 id="audit-country"
                 aria-label={copy.labels.country}
                 value={v.country}
                 onChange={(e) => set("country", e.target.value as CountryCode)}
-                className={`${LINE} w-[8.5rem] shrink-0 cursor-pointer text-base`}
+                className={`${LINE} !w-[9.25rem] shrink-0 cursor-pointer`}
               >
                 {COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -562,7 +568,7 @@ export function AuditForm() {
                 placeholder={country.example}
                 value={v.phone}
                 onChange={(e) => set("phone", e.target.value)}
-                className={`${LINE} w-0 min-w-0 flex-1`}
+                className={`${LINE} !w-0 min-w-0 flex-1`}
                 {...aria("phone")}
               />
             </div>
@@ -661,14 +667,17 @@ export function AuditForm() {
               maxLength={2000}
               placeholder={copy.placeholders.website}
               value={v.website}
-              onChange={(e) => set("website", e.target.value)}
+              onChange={(e) => {
+                set("website", e.target.value);
+                onSite?.(e.target.value);
+              }}
               className={INPUT}
               {...aria("website")}
             />
             <Problem id="audit-website-error" text={problem("website")} />
-            <p className="mt-2 text-xs text-soft">
+            <p className="mt-2 text-[0.9375rem] text-soft">
               {copy.noWebsite}{" "}
-              <Link href="/contact" className="text-coral underline underline-offset-4 transition-opacity hover:opacity-70">
+              <Link href="/contact" className="link font-medium text-paper">
                 {copy.noWebsiteLink}
               </Link>
             </p>
@@ -676,9 +685,9 @@ export function AuditForm() {
 
           <fieldset className="sm:col-span-2">
             <legend className={LABEL}>{copy.labels.competitors}</legend>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
               {competitors.map((c, i) => (
-                <div key={i} className="flex items-end gap-4">
+                <div key={i} className="flex items-center gap-4">
                   <input
                     id={`audit-competitor-${i}`}
                     type="text"
@@ -695,13 +704,13 @@ export function AuditForm() {
                       setCompetitors((old) => old.map((x, j) => (j === i ? value : x)));
                       if (errors.competitors !== undefined) setErrors((old) => ({ ...old, competitors: undefined }));
                     }}
-                    className={`${LINE} w-0 min-w-0 flex-1`}
+                    className={`${LINE} !w-0 min-w-0 flex-1`}
                     {...aria("competitors")}
                   />
                   <button
                     type="button"
                     onClick={() => setCompetitors((old) => old.filter((_, j) => j !== i))}
-                    className="shrink-0 pb-3 font-mono text-xs text-soft transition-colors hover:text-coral"
+                    className="link min-h-11 shrink-0 text-[0.9375rem] font-medium"
                   >
                     {copy.remove}
                   </button>
@@ -717,24 +726,24 @@ export function AuditForm() {
                   const next = competitors.length;
                   requestAnimationFrame(() => document.getElementById(`audit-competitor-${next}`)?.focus());
                 }}
-                className="mt-4 border border-paper/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors duration-300 hover:border-coral hover:text-coral"
+                className={`btn btn-line !min-h-12 !px-5 !text-[1rem] ${competitors.length ? "mt-4" : ""}`}
               >
                 {copy.addCompetitor}
               </button>
             )}
             <Problem id="audit-competitors-error" text={problem("competitors")} />
-            <p className="mt-3 text-xs text-soft">{copy.competitorsHint}</p>
+            <p className="mt-3 text-[0.9375rem] leading-snug text-soft">{copy.competitorsHint}</p>
           </fieldset>
 
           <div className="flex flex-col gap-5 sm:col-span-2">
             <div>
-              <label className="flex cursor-pointer items-start gap-4 text-sm leading-relaxed text-muted">
+              <label className="flex cursor-pointer items-start gap-4 text-[1rem] leading-normal text-muted">
                 <input
                   id="audit-consent"
                   type="checkbox"
                   checked={v.consent}
                   onChange={(e) => set("consent", e.target.checked)}
-                  className="mt-0.5 size-5 shrink-0 cursor-pointer accent-coral"
+                  className="mt-0.5 size-6 shrink-0 cursor-pointer accent-navy"
                   {...aria("consent")}
                 />
                 <span>
@@ -744,7 +753,7 @@ export function AuditForm() {
                     href="/privacy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-coral underline underline-offset-4 transition-opacity hover:opacity-70"
+                    className="link font-medium text-paper"
                   >
                     {copy.privacy}
                   </Link>
@@ -752,13 +761,13 @@ export function AuditForm() {
               </label>
               <Problem id="audit-consent-error" text={problem("consent")} />
             </div>
-            <label className="flex cursor-pointer items-start gap-4 text-sm leading-relaxed text-muted">
+            <label className="flex cursor-pointer items-start gap-4 text-[1rem] leading-normal text-muted">
               <input
                 id="audit-marketing"
                 type="checkbox"
                 checked={v.marketing}
                 onChange={(e) => set("marketing", e.target.checked)}
-                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-coral"
+                className="mt-0.5 size-6 shrink-0 cursor-pointer accent-navy"
               />
               <span>{copy.marketing}</span>
             </label>
@@ -773,7 +782,7 @@ export function AuditForm() {
           <div className="flex flex-col gap-5 sm:col-span-2">
             <div ref={attachTurnstile} className="min-h-[65px]" />
             {(shown !== null || scriptFailed) && (
-              <p role="alert" className="max-w-xl text-sm leading-relaxed text-coral">
+              <p role="alert" className="max-w-xl text-[1rem] font-medium leading-snug text-[#b8330c]">
                 {copy.notices[shown ?? "blocked"]}
               </p>
             )}
@@ -781,11 +790,11 @@ export function AuditForm() {
               <button
                 type="submit"
                 disabled={sending}
-                className="bg-coral px-8 py-4 text-sm font-bold uppercase tracking-wide text-black transition-all duration-300 hover:bg-paper hover:text-void disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn btn-coral"
               >
                 {sending ? copy.sending : copy.submit}
               </button>
-              <span className="font-mono text-xs text-soft">{copy.onlyEmail}</span>
+              <span className="text-[0.9375rem] text-soft">{copy.onlyEmail}</span>
             </div>
           </div>
         </form>

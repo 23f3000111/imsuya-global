@@ -17,6 +17,8 @@ import { Handset, HANDSET } from "../objects/Handset";
  */
 
 const TURNS = 30;
+/** Turned so the earpiece looks past you rather than away. */
+const REST = 2.12;
 const UP = new THREE.Vector3(0, 1, 0);
 const up = new THREE.Vector3();
 const q1 = new THREE.Quaternion();
@@ -103,8 +105,8 @@ function Phone({
   const rigLinked = useRef(false);
   const twist = useRef<Spring | null>(null);
   if (!twist.current) {
-    twist.current = new Spring(still ? -0.75 : 2.6, 7, 1.5);
-    twist.current.target = -0.75;
+    twist.current = new Spring(still ? REST : REST - 3, 7, 1.5);
+    twist.current.target = REST;
   }
   const grip = useRef<Grip[]>([]);
 
@@ -168,7 +170,7 @@ function Phone({
         twist.current!.speed += THREE.MathUtils.clamp(h.vx, -18, 18) * (1 - near) * 0.014;
       }
       rig.push(2, Math.sin(t * 0.75) * 0.4, 0, Math.cos(t * 0.55) * 0.35);
-      twist.current!.target = -0.75 + Math.sin(t * 0.32) * 0.4;
+      twist.current!.target = REST + Math.sin(t * 0.32) * 0.34;
     }
     rig.advance(dt);
     restHand(h, dt);
