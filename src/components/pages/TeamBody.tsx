@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { Button } from "@/components/ui/Button";
 import { sized } from "@/lib/images";
 import { useStill } from "@/lib/motion";
@@ -75,7 +76,7 @@ export function TeamBody() {
           {/* The badges hang here. */}
           <div ref={spot} aria-hidden className="h-[min(50svh,26rem)] w-full max-lg:order-1 lg:h-[calc(100svh-9rem)] lg:self-center" />
         </div>
-        <Lanyards host={host} spot={spot} people={people} still={still} />
+        <Lanyards host={host} spot={spot} people={people} still={still} fallback={<SceneStill name="badges" />} />
       </section>
 
       <div className="shell flex flex-col gap-20 pb-24 pt-16 lg:gap-32 lg:pb-36 lg:pt-28">

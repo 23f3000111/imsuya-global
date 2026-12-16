@@ -15,6 +15,7 @@ import { ServiceRail } from "@/components/ui/ServiceRail";
 import { ProcessFlow } from "@/components/ui/ProcessFlow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { Button } from "@/components/ui/Button";
 import { useStill } from "@/lib/motion";
 import { useLang, useT } from "@/i18n";
@@ -161,7 +162,7 @@ export function ServiceBody({ service }: { service: Service }) {
             </div>
           </div>
         </div>
-        <Hang key={service.slug} host={host} spot={spot} items={items} still={still} />
+        <Hang key={service.slug} host={host} spot={spot} items={items} still={still} fallback={<SceneStill name={service.slug} />} />
       </section>
 
       {/*

@@ -1,6 +1,14 @@
 import * as THREE from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 
+/** Shapes already made, so thirteen identical pegs are cut once. */
+const cut = new Map<string, THREE.BufferGeometry>();
+function once(name: string, make: () => THREE.BufferGeometry) {
+  let g = cut.get(name);
+  if (!g) cut.set(name, (g = make()));
+  return g;
+}
+
 /** A rectangle with round corners, centred on the origin. */
 export function roundRect(w: number, h: number, r: number): THREE.Shape {
   const s = new THREE.Shape();
@@ -20,7 +28,9 @@ export function roundRect(w: number, h: number, r: number): THREE.Shape {
 }
 
 /** A flat panel with round corners, its picture filling it edge to edge. */
-export function roundPlane(w: number, h: number, r: number): THREE.BufferGeometry {
+export const roundPlane = (w: number, h: number, r: number) => once(`plane ${w} ${h} ${r}`, () => flat(w, h, r));
+
+function flat(w: number, h: number, r: number): THREE.BufferGeometry {
   const g = new THREE.ShapeGeometry(roundRect(w, h, r), 10);
   const pos = g.attributes.position;
   const uv = new Float32Array(pos.count * 2);
@@ -54,7 +64,25 @@ export function solid(
 
 /** A device body: a slab with round corners and a soft edge. */
 export const slab = (w: number, h: number, d: number, r: number, bevel = 0.02) =>
-  solid(roundRect(w, h, r), d, bevel, { curve: 12 });
+  once(`slab ${w} ${h} ${d} ${r} ${bevel}`, () => solid(roundRect(w, h, r), d, bevel, { curve: 12 }));
+
+/** A round slab facing the viewer: a disc with a soft edge, turned like a plate. */
+export const disc = (radius: number, depth: number, bevel: number, steps = 5) =>
+  once(`disc ${radius} ${depth} ${bevel} ${steps}`, () => {
+    const h = depth / 2;
+    // The extra point beside each rim keeps the faces shaded flat.
+    const edge = [new THREE.Vector2(0, -h), new THREE.Vector2(radius - bevel - 0.002, -h), new THREE.Vector2(radius - bevel, -h)];
+    for (let i = 1; i <= steps; i++) {
+      const a = (i / steps) * (Math.PI / 2);
+      edge.push(new THREE.Vector2(radius - bevel + Math.sin(a) * bevel, -h + bevel - Math.cos(a) * bevel));
+    }
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * (Math.PI / 2);
+      edge.push(new THREE.Vector2(radius - bevel + Math.cos(a) * bevel, h - bevel + Math.sin(a) * bevel));
+    }
+    edge.push(new THREE.Vector2(radius - bevel - 0.002, h), new THREE.Vector2(0, h));
+    return new THREE.LatheGeometry(edge, 96).rotateX(Math.PI / 2);
+  });
 
 /** A run of numbers [x0, y0, x1, y1, ...] as a closed shape. */
 export function polygon(flat: number[], scale = 1): THREE.Shape {

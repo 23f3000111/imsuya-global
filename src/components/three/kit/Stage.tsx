@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
+import { lightStudio } from "./studio";
+import { hasWebGL } from "@/lib/webgl";
 
 /** The visible height of every scene, in its own units, whatever the screen. */
 export const VIEW = 10;
@@ -12,15 +14,6 @@ const FOV = THREE.MathUtils.radToDeg(2 * Math.atan(VIEW / 2 / DISTANCE));
 
 /** How far behind the objects the white wall is. */
 export const WALL = -1.5;
-
-export function hasWebGL(): boolean {
-  try {
-    const c = document.createElement("canvas");
-    return Boolean(c.getContext("webgl2"));
-  } catch {
-    return false;
-  }
-}
 
 /**
  * A photographic studio: big soft lights reflected in the objects, one key
@@ -53,6 +46,7 @@ export function Stage({
   const [visible, setVisible] = useState(false);
   const [able, setAble] = useState<boolean | null>(null);
   const [dpr, setDpr] = useState<number>(1.5);
+  const [prepared, setPrepared] = useState(false);
 
   useEffect(() => {
     setAble(hasWebGL());
@@ -75,7 +69,7 @@ export function Stage({
         <Canvas
           shadows="variance"
           dpr={dpr}
-          frameloop={visible ? "always" : "never"}
+          frameloop={visible && prepared ? "always" : "never"}
           camera={{ position: [0, 0, DISTANCE], fov: FOV, near: 1, far: 60 }}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           style={{ pointerEvents: "none" }}
@@ -84,10 +78,11 @@ export function Stage({
             // means the orange and the navy stay the brand's.
             gl.toneMapping = THREE.NeutralToneMapping;
             gl.toneMappingExposure = 1;
+            // Asking for a shader's error log makes the page wait for it.
+            gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
           }}
         >
           <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(0.85, d * 0.78))} flipflops={2} />
-          <Studio ground={ground} />
           <directionalLight
             position={[-5.5, 9.5, 13]}
             intensity={ground === "light" ? 1.5 : 1.1}
@@ -110,23 +105,37 @@ export function Stage({
             </mesh>
           )}
           {children}
+          <Prepare lit={ground === "light"} onReady={() => setPrepared(true)} />
         </Canvas>
       )}
     </div>
   );
 }
 
-/** Soft boxes, baked once into what the objects reflect. */
-function Studio({ ground }: { ground: "light" | "dark" }) {
-  const light = ground === "light";
-  return (
-    <Environment resolution={256} frames={1}>
-      <color attach="background" args={[light ? "#d4d6da" : "#0a1c34"]} />
-      <Lightformer form="rect" intensity={light ? 3.2 : 2.4} position={[0, 9, 3]} rotation={[Math.PI / 2, 0, 0]} scale={[16, 8, 1]} />
-      <Lightformer form="rect" intensity={light ? 2.6 : 2.2} position={[-10, 2, 4]} rotation={[0, Math.PI / 2.3, 0]} scale={[5, 12, 1]} />
-      <Lightformer form="rect" intensity={light ? 1.4 : 1.2} position={[11, 1, 1]} rotation={[0, -Math.PI / 2, 0]} scale={[3, 12, 1]} />
-      <Lightformer form="rect" intensity={light ? 1.1 : 0.35} position={[0, 0, 14]} rotation={[0, Math.PI, 0]} scale={[18, 10, 1]} />
-      <Lightformer form="rect" intensity={light ? 0.5 : 0.2} position={[0, -9, 2]} rotation={[-Math.PI / 2, 0, 0]} scale={[16, 8, 1]} />
-    </Environment>
-  );
+/**
+ * Gets everything ready before the first frame: the studio's light, then the
+ * paints, which the graphics card prepares in the background. Drawing straight
+ * away would stop the whole page until they were done.
+ */
+function Prepare({ lit, onReady }: { lit: boolean; onReady: () => void }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const done = useRef(onReady);
+
+  useEffect(() => {
+    let here = true;
+    const patience = new Promise((go) => window.setTimeout(go, 5000));
+    void (async () => {
+      if (lit) await lightStudio(scene);
+      if (!here) return;
+      await Promise.race([gl.compileAsync(scene, camera).catch(() => {}), patience]);
+      if (here) done.current();
+    })();
+    return () => {
+      here = false;
+    };
+  }, [gl, scene, camera, lit]);
+
+  return null;
 }

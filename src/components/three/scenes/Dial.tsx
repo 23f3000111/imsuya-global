@@ -9,7 +9,7 @@ import { Stage, VIEW } from "../kit/Stage";
 import { useSpot } from "../kit/useSpot";
 import { finishes } from "../kit/finish";
 import { loadImage } from "../kit/pictures";
-import { roundPlane, solid } from "../kit/shapes";
+import { disc, roundPlane, solid } from "../kit/shapes";
 
 /*
  * The services header: one big selector dial with four stops. Turning it picks
@@ -21,12 +21,6 @@ const R = 2.15;
 const PLATE = 3.62;
 /** Degrees from twelve o'clock for each stop. */
 const STOPS = [-54, -18, 18, 54].map(THREE.MathUtils.degToRad);
-
-function round(radius: number, depth: number, bevel: number, steps = 5) {
-  const s = new THREE.Shape();
-  s.absarc(0, 0, radius, 0, Math.PI * 2, false);
-  return solid(s, depth, bevel, { steps, curve: 96, crease: 0.5 });
-}
 
 /** The grip: a ring of fine ridges, like the edge of a camera lens. */
 function grooved(radius: number, depth: number) {
@@ -84,10 +78,10 @@ function Knob({
 
   const shape = useMemo(
     () => ({
-      plate: round(PLATE, 0.36, 0.175, 9),
-      skirt: round(R + 0.12, 0.2, 0.06),
+      plate: disc(PLATE, 0.36, 0.175, 9),
+      skirt: disc(R + 0.12, 0.2, 0.06),
       grip: grooved(R, 0.95),
-      cap: round(R * 0.865, 0.2, 0.08, 6),
+      cap: disc(R * 0.865, 0.2, 0.08, 6),
       line: solid(
         (() => {
           const s = new THREE.Shape();

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { CheckIcon, CrossIcon } from "@/components/ui/Icons";
 import { AuditForm } from "@/components/audit/AuditForm";
 import { scrollToElement } from "@/components/providers/SmoothScroll";
@@ -149,7 +150,7 @@ export function FreeAuditBody() {
           <div ref={spot} aria-hidden className="h-[min(78vw,21rem)] w-full max-lg:mt-4 lg:h-[calc(100svh-8rem)] lg:self-center" />
         </div>
 
-        <Scan host={host} spot={spot} still={still} address={tidy(site) || copy.sample} pins={pins} />
+        <Scan host={host} spot={spot} still={still} address={tidy(site) || copy.sample} pins={pins} fallback={<SceneStill name="laptop" />} />
 
         {copy.pins.map((pin, i) => (
           <span

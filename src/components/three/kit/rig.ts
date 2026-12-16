@@ -45,10 +45,10 @@ export class Rig {
     if (weight !== undefined) this.inv[i] = weight > 0 ? 1 / weight : 0;
   }
 
-  /** Move the whole thing at once, keeping its shape and its swing. */
-  shift(dx: number, dy: number, dz: number) {
+  /** Move a run of points at once, all of them by default, keeping their shape and swing. */
+  shift(dx: number, dy: number, dz: number, first = 0, count = this.count) {
     const by = [dx, dy, dz];
-    for (let i = 0; i < this.p.length; i++) {
+    for (let i = first * 3; i < (first + count) * 3; i++) {
       this.p[i] += by[i % 3];
       this.q[i] += by[i % 3];
     }

@@ -93,7 +93,8 @@ function Passes({
   }
   const grip = useRef<Grip[]>([]);
   const rig = useRef<{ rig: Rig; key: string; scale: number; len: number } | null>(null);
-  const age = useRef(0);
+  /** How far above its place each badge still is as it is lowered in. */
+  const lifts = useRef<{ spring: Spring; by: number }[]>([]);
 
   const hand = useHand({
     host,
@@ -133,18 +134,29 @@ function Passes({
         // Not a parade: each one hangs at its own height.
         const drop = rest + [0.28, -0.34, 0.1][i % 3] * scale;
         const seg = (top - drop) / LINKS;
-        const raise = rig.current || still ? 0 : 7 + i * 1.6;
-        for (let j = 0; j <= LINKS; j++) r.place(i * per + j, x, top - j * seg + (j === 0 ? 0 : raise * (j / LINKS)), 0, j === 0 ? 0 : 0.12);
+        for (let j = 0; j <= LINKS; j++) r.place(i * per + j, x, top - j * seg, 0, j === 0 ? 0 : 0.12);
         const bottom = drop - (BADGE_H * scale) / 2 - 0.16 * scale;
-        r.place(i * per + LINKS + 1, x, bottom + raise, 0, 2.4);
+        r.place(i * per + LINKS + 1, x, bottom, 0, 2.4);
         for (let j = 0; j < LINKS; j++) r.link(i * per + j, i * per + j + 1, seg, 0);
         r.link(i * per + LINKS, i * per + LINKS + 1, drop - bottom);
       }
+      // Lowered in from above, one after the other, the first time only.
+      if (!rig.current) {
+        lifts.current = people.map((_, i) => {
+          const spring = new Spring(still ? 0 : 8.5 + i * 2.2, 22, 5.6);
+          spring.target = 0;
+          if (!still) r.kick(i * per + LINKS + 1, (i % 2 ? 1 : -1) * 1.8, 0, 1.2);
+          return { spring, by: 0 };
+        });
+      } else lifts.current.forEach((l) => (l.by = 0));
       rig.current = { rig: r, key, scale, len: top };
-      age.current = 0;
     }
-    age.current += dt;
     const r = rig.current.rig;
+    lifts.current.forEach((l, i) => {
+      const now = l.spring.advance(dt);
+      r.shift(0, now - l.by, 0, i * per, per);
+      l.by = now;
+    });
 
     for (let i = 0; i < n; i++) {
       const o = i * per + LINKS + 1;

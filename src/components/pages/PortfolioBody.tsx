@@ -7,6 +7,7 @@ import { projects } from "@/data/projects";
 import { ClientLogos } from "@/components/ui/ClientLogos";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { Button } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { useStill } from "@/lib/motion";
@@ -58,7 +59,7 @@ export function PortfolioBody() {
       <section ref={host} className="stage-host relative flex h-svh min-h-[580px] flex-col justify-end overflow-hidden">
         <div className="shell relative pb-7 lg:pb-10">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
-            <Headline as="h1" lines={copy.lines} accent={copy.accent} className="display-2" />
+            <Headline as="h1" lines={copy.lines} accent={copy.accent} className="display-2 md:whitespace-nowrap" />
             <div className="relative z-20 max-w-[27rem] max-md:pr-16 md:mb-2 lg:mr-44">
               <p className="lede !text-[1.0625rem]">{copy.intro(projects.length)}</p>
               <div className="mt-4 flex gap-2.5">
@@ -78,7 +79,7 @@ export function PortfolioBody() {
           </div>
         </div>
 
-        <ProofLine host={host} sheets={sheets} still={still} top={3.25} travel={travel} onPick={(slug) => router.push(`/portfolio/${slug}`)} />
+        <ProofLine host={host} sheets={sheets} still={still} top={3.25} travel={travel} onPick={(slug) => router.push(`/portfolio/${slug}`)} fallback={<SceneStill name="work" />} />
       </section>
 
       <section className="shell pb-24 pt-16 lg:pb-32 lg:pt-24">

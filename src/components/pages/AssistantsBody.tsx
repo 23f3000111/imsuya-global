@@ -12,6 +12,7 @@ import { Film } from "@/components/assistants/Film";
 import { Button } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { PlayIcon, StopIcon } from "@/components/ui/Icons";
 import { scrollToElement } from "@/components/providers/SmoothScroll";
 import { useVoice } from "@/lib/useVoice";
@@ -73,12 +74,30 @@ export function AssistantsBody() {
   const still = useStill();
   const host = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const words = useRef<(HTMLDivElement | null)[]>([]);
+  /** On a phone the liquid stops just above the tallest of the two texts. */
+  const split = useRef(0.5);
   const [id, setId] = useState<AssistantId>("zuri");
   /** Whose words are on the page. They change once the liquid has covered it. */
   const [shown, setShown] = useState<AssistantId>("zuri");
   const voice = useVoice("/assistants/maya-hello.mp3");
   const settled = shown === id;
   const now = assistants.find((a) => a.id === shown)!;
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const measure = () => {
+      const tops = words.current.slice(0, 2).map((w) => w?.offsetTop ?? el.clientHeight);
+      split.current = Math.min(0.56, Math.max(0.3, (Math.min(...tops) - 22) / Math.max(1, el.clientHeight)));
+      el.style.setProperty("--split", String(split.current));
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    words.current.forEach((w) => w && watch.observe(w));
+    return () => watch.disconnect();
+  }, []);
 
   // A link such as /ai-assistants#maya opens on that assistant.
   useEffect(() => {
@@ -104,13 +123,15 @@ export function AssistantsBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative isolate h-svh min-h-[600px] overflow-hidden bg-white">
+      <section ref={host} className="stage-host relative isolate h-svh min-h-[600px] overflow-hidden bg-white max-lg:[@media(max-height:660px)]:min-h-[44rem]">
         <Tide
           host={host}
           flow={FLOWS[id]}
           still={still}
           level={voice.level}
+          split={split}
           onTurn={() => setShown(id)}
+          fallback={<SceneStill name={id} fill />}
           onTap={() => {
             if (id === "maya") void (voice.playing ? voice.stop() : voice.play());
             else go(id === "zuri" ? "call" : "yara");
@@ -119,12 +140,15 @@ export function AssistantsBody() {
 
         <h1 className="sr-only">{copy.h1}</h1>
 
-        {assistants.map((a) => {
+        {assistants.map((a, i) => {
           const on = settled && a.id === id;
           const light = a.id === "yara";
           return (
             <div
               key={a.id}
+              ref={(el) => {
+                words.current[i] = el;
+              }}
               inert={!on}
               className={`absolute inset-x-0 bottom-[6.5rem] z-10 transition-[opacity,transform] lg:bottom-auto lg:top-1/2 lg:-translate-y-[47%] ${SIDES[a.id]} ${
                 on
@@ -155,9 +179,9 @@ export function AssistantsBody() {
                     </button>
                   )}
                   {a.id === "maya" && (
-                    <button type="button" onClick={voice.playing ? voice.stop : voice.play} className="btn btn-line bg-white">
+                    <button type="button" onClick={voice.playing ? voice.stop : voice.play} className="btn btn-line bg-white max-sm:!w-14 max-sm:!px-0">
                       {voice.playing ? <StopIcon /> : <PlayIcon />}
-                      {voice.playing ? copy.stop : copy.hear}
+                      <span className="max-sm:sr-only">{voice.playing ? copy.stop : copy.hear}</span>
                     </button>
                   )}
                   {a.id === "yara" && (

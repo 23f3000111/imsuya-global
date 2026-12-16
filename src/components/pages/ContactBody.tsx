@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ConversationalForm } from "@/components/contact/ConversationalForm";
 import { FaqList } from "@/components/ui/FaqList";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { site, socials, office, whatsappLink } from "@/data/site";
 import { SOCIAL_ICONS, WhatsAppIcon, MailIcon, OutIcon } from "@/components/ui/Icons";
 import { useStill } from "@/lib/motion";
@@ -66,7 +67,7 @@ export function ContactBody() {
           </div>
           <div ref={spot} aria-hidden className="h-[13.5rem] w-full max-lg:-order-1 max-lg:mb-5 lg:h-[calc(100svh-8rem)] lg:self-center" />
         </div>
-        <Receiver host={host} spot={spot} still={still} onPick={() => call.current?.focus()} />
+        <Receiver host={host} spot={spot} still={still} onPick={() => call.current?.focus()} fallback={<SceneStill name="receiver" />} />
       </section>
 
       <section className="shell grid gap-10 pb-20 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-32 lg:pt-20">

@@ -86,6 +86,7 @@ function Liquid({
   flow,
   still,
   level,
+  split,
   onTap,
   onTurn,
 }: {
@@ -93,6 +94,8 @@ function Liquid({
   flow: Flow;
   still: boolean;
   level: MutableRefObject<number>;
+  /** On a phone, how far down the page the liquid reaches: 0 to 1. */
+  split: RefObject<number>;
   onTap: () => void;
   /** The page is covered and the new colour is about to draw back. */
   onTurn: () => void;
@@ -147,7 +150,7 @@ function Liquid({
   );
   const grip = useRef<Grip[]>([]);
 
-  const settle = (f: Flow) => (f.side === "full" ? 1.14 : tall ? (f.side === "start" ? 0.5 : 0.5) : 0.5);
+  const settle = (f: Flow) => (f.side === "full" ? 1.14 : tall ? split.current : 0.5);
   const direction = (f: Flow) => (tall ? 1 : f.side === "end" ? -1 : 1);
 
   useEffect(() => {
@@ -168,6 +171,7 @@ function Liquid({
     if (still) {
       s.side = direction(flow);
       s.shown = flow;
+      tone.current = flow.orb;
       s.x.fill(s.side > 0 ? settle(flow) : 1 - settle(flow));
       s.v.fill(0);
       s.phase = "rest";
@@ -191,7 +195,7 @@ function Liquid({
       );
     }
     s.drops = s.drops.slice(-DROPS);
-  });  
+  });
 
   const hand = useHand({
     host,
@@ -286,11 +290,15 @@ function Liquid({
 
     // The orb floats in the middle of its liquid and is carried along with it.
     const f = s.to;
+    const menu = (84 / size.height) * VIEW;
     const rest =
       f.side === "full"
-        ? { x: tall ? 0 : W * 0.235, y: tall ? 2.05 : 0.15, r: tall ? Math.min(1.45, W * 0.3) : Math.min(2.5, W * 0.145) }
+        ? tall
+          ? { x: 0, y: 5 - (menu + split.current * VIEW) / 2, r: Math.min(1.45, W * 0.3, (split.current * VIEW - menu) / 2 + 0.1) }
+          : { x: W * 0.235, y: 0.15, r: Math.min(2.5, W * 0.145) }
         : tall
-          ? { x: 0, y: 2.0, r: Math.min(1.25, W * 0.26) }
+          ? // Between the menu and the edge of the liquid, as large as that allows.
+            { x: 0, y: 5 - (menu + split.current * VIEW) / 2, r: Math.min(1.25, W * 0.26, (split.current * VIEW - menu) / 2 - 0.2) }
           : { x: f.side === "start" ? -W * 0.25 : W * 0.25, y: 0.5, r: Math.min(1.95, W * 0.115) };
     if (!still) rest.y += Math.sin(t * 0.9) * 0.09;
     if (h.held === 0) {
@@ -341,6 +349,8 @@ export function Tide(props: {
   flow: Flow;
   still: boolean;
   level: MutableRefObject<number>;
+  /** On a phone, how far down the page the liquid reaches: 0 to 1. */
+  split: RefObject<number>;
   onTap: () => void;
   onTurn: () => void;
   fallback?: ReactNode;

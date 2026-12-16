@@ -78,8 +78,9 @@ const wide = (w: number): { root: Part; x: number; y: number } => {
 };
 
 /** And for a phone held upright: two sides, each with something tied below. */
-const tall = (w: number): { root: Part; x: number; y: number } => {
-  const k = THREE.MathUtils.clamp(w / 4.7, 0.85, 1.5);
+const tall = (w: number, short: boolean): { root: Part; x: number; y: number } => {
+  // A short phone has less room above the headline, so everything is smaller.
+  const k = THREE.MathUtils.clamp(w / 4.7, 0.85, short ? 1.06 : 1.5);
   return {
     x: -0.06 * k,
     y: 3.5,
@@ -87,7 +88,7 @@ const tall = (w: number): { root: Part; x: number; y: number } => {
       kind: "arm", cord: 2.6, span: 2.45 * k, rise: 0.4, yaw: 0,
       left: {
         kind: "thing", id: "brands", cord: 0.16, weight: 1.2, size: 1.28 * k,
-        below: { kind: "thing", id: "software", cord: 0.22, weight: 0.8, size: 2.25 },
+        below: { kind: "thing", id: "software", cord: 0.22, weight: 0.8, size: short ? 1.75 : 2.25 },
       },
       right: {
         kind: "thing", id: "websites", cord: 0.16, weight: 1.35, size: 2 * k,
@@ -206,7 +207,9 @@ function Sculpture({
   // Rounded, so a scrollbar or a phone's address bar doesn't rebuild the piece.
   const width = Math.round(aspect * VIEW * 2) / 2;
 
-  const built = useMemo(() => assemble(aspect < 0.85 ? tall(width) : wide(width)), [width, aspect < 0.85]); // eslint-disable-line react-hooks/exhaustive-deps
+  const upright = aspect < 0.85;
+  const short = size.height < 740;
+  const built = useMemo(() => assemble(upright ? tall(width, short) : wide(width)), [width, upright, short]);
   const wires = useMemo(() => built.arms.map((a) => wire(a.left, a.right, a.rise)), [built]);
   useEffect(() => () => wires.forEach((w) => w.dispose()), [wires]);
 

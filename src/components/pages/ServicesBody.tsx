@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { services } from "@/data/services";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { Headline } from "@/components/ui/Headline";
+import { SceneStill } from "@/components/ui/Stills";
 import { Button } from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
 import { FaqList } from "@/components/ui/FaqList";
@@ -121,7 +122,7 @@ export function ServicesBody() {
           </div>
         </div>
 
-        <Dial host={host} spot={spot} slugs={slugs} index={index} still={still} onTurn={setIndex} />
+        <Dial host={host} spot={spot} slugs={slugs} index={index} still={still} onTurn={setIndex} fallback={<SceneStill name="dial" />} />
       </section>
 
       <section className="shell pb-24 pt-14 lg:pb-36 lg:pt-24">

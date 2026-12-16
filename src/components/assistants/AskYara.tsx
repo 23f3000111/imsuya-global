@@ -5,8 +5,10 @@ import dynamic from "next/dynamic";
 import { yaraAnswers } from "@/data/assistants";
 import { Button } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
+import { OrbStill } from "@/components/ui/Stills";
 import { useStill } from "@/lib/motion";
 import { useNear } from "@/lib/useNear";
+import { useFlat } from "@/lib/webgl";
 import { useLang } from "@/i18n";
 
 const Presence = dynamic(() => import("@/components/three/scenes/Presence").then((m) => m.Presence), { ssr: false });
@@ -37,6 +39,7 @@ export function AskYara() {
   const { lang } = useLang();
   const copy = COPY[lang];
   const still = useStill();
+  const flat = useFlat();
   const host = useRef<HTMLElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const near = useNear(host);
@@ -135,8 +138,10 @@ export function AskYara() {
         <div
           ref={spot}
           aria-hidden
-          className="aspect-square w-full max-lg:order-first max-lg:mx-auto max-lg:mb-8 max-lg:max-w-[20rem] lg:max-h-[78svh] lg:self-center"
-        />
+          className="relative aspect-square w-full max-lg:order-first max-lg:mx-auto max-lg:mb-8 max-lg:max-w-[20rem] lg:max-h-[78svh] lg:self-center"
+        >
+          {flat && <OrbStill />}
+        </div>
       </div>
       {near && (
         <Presence

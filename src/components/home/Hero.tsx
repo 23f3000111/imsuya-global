@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { PauseButton } from "@/components/ui/PauseButton";
+import { SceneStill } from "@/components/ui/Stills";
 import { onPreloaderLift } from "@/lib/preloader";
 import { useStill } from "@/lib/motion";
 import { useLang } from "@/i18n";
@@ -38,7 +39,7 @@ const COPY = {
     weBuild: "Kami bina",
     things: { websites: "laman web.", assistants: "pembantu AI.", software: "perisian.", brands: "jenama." },
     whole: "Kami bina laman web, pembantu AI, perisian dan jenama.",
-    sub: "Pasukan idaman yang mengambil idea dan menjadikannya realiti digital anda. Berpangkalan di Malaysia, melayani audiens global.",
+    sub: "Pasukan idaman yang menjadikan idea anda realiti digital. Berpangkalan di Malaysia, melayani dunia.",
     start: "Mulakan projek",
     work: "Lihat kerja kami",
     hint: "Pegang satu. Lontar.",
@@ -119,6 +120,7 @@ export function Hero() {
         label={label}
         labels={labels}
         onPick={(id) => router.push(GOES[id])}
+        fallback={<SceneStill name="home" />}
       />
 
       <span
@@ -140,9 +142,9 @@ export function Hero() {
           </div>
           {/* The page's heading is the line people search for. The big words
               above make the same promise, one thing at a time. */}
-          <div className="max-w-[31rem] text-[0.9375rem] leading-snug max-lg:sm:pr-16">
+          <div className="max-w-[33rem] text-[0.9375rem] leading-snug max-lg:sm:pr-16">
             <h1 className="font-medium text-paper">{copy.h1}</h1>
-            <p className="mt-1 hidden text-muted md:block">{copy.sub}</p>
+            <p className="mt-1 hidden text-muted lg:block">{copy.sub}</p>
           </div>
           <div className="ml-auto hidden items-center gap-3 pr-48 text-[0.9375rem] text-muted xl:flex">
             <span className="whitespace-nowrap">{copy.hint}</span>

@@ -83,6 +83,8 @@ function Things({
   const say = useRef(0);
   const grip = useRef<Grip[]>([]);
   const rig = useRef<{ rig: Rig; key: string; scales: number[] } | null>(null);
+  /** How far above its place each thing still is as it is lowered in. */
+  const lifts = useRef<{ spring: Spring; by: number }[]>([]);
   const [turns, setTurns] = useState(() => items.map(() => 0));
 
   const twists = useRef<Spring[]>([]);
@@ -152,18 +154,30 @@ function Things({
         const y = p.y + item.y * p.h;
         const z = item.z ?? 0;
         const tie = y + b.eye * s;
-        // Dropped in from above, the first time only.
-        const raise = rig.current || still ? 0 : 7.5 + i * 1.9;
         const seg = Math.max(0.1, (top - tie) / LINKS);
-        for (let j = 0; j <= LINKS; j++) r.place(i * PER + j, x, top - j * seg + raise * (j / LINKS), z, j === 0 ? 0 : 0.1);
-        r.place(i * PER + LINKS + 1, x, y + raise, z, 2.6);
+        for (let j = 0; j <= LINKS; j++) r.place(i * PER + j, x, top - j * seg, z, j === 0 ? 0 : 0.1);
+        r.place(i * PER + LINKS + 1, x, y, z, 2.6);
         for (let j = 0; j < LINKS; j++) r.link(i * PER + j, i * PER + j + 1, seg);
         r.link(i * PER + LINKS, i * PER + LINKS + 1, b.eye * s);
         return s;
       });
+      // Lowered in from above, one after the other, the first time only.
+      if (!rig.current) {
+        lifts.current = items.map((_, i) => {
+          const spring = new Spring(still ? 0 : 9 + i * 2.5, 22, 5.6);
+          spring.target = 0;
+          if (!still) r.kick(i * PER + LINKS + 1, (i % 2 ? 1 : -1) * 2.4, 0, 1);
+          return { spring, by: 0 };
+        });
+      } else lifts.current.forEach((l) => (l.by = 0));
       rig.current = { rig: r, key, scales };
     }
     const { rig: r, scales } = rig.current;
+    lifts.current.forEach((l, i) => {
+      const now = l.spring.advance(dt);
+      r.shift(0, now - l.by, 0, i * PER, PER);
+      l.by = now;
+    });
 
     items.forEach((item, i) => {
       const o = i * PER + LINKS + 1;

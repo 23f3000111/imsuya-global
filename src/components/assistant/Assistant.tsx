@@ -28,7 +28,7 @@ const COPY = {
     open: "Open the Imsuya Global assistant",
     close: "Close",
     title: "Imsuya Assistant",
-    status: "Instant answers, day and night",
+    status: "Instant answers",
     newChat: "New chat",
     label: "Imsuya assistant",
     you: "You",
@@ -279,7 +279,8 @@ export function Assistant() {
   // Follow the conversation down unless the visitor has scrolled up to read.
   useEffect(() => {
     const el = listRef.current;
-    if (el && stick.current) el.scrollTop = el.scrollHeight;
+    // The welcome screen reads from the top.
+    if (el && stick.current) el.scrollTop = messages.length ? el.scrollHeight : 0;
   }, [messages, busy, open]);
 
   const onScroll = () => {

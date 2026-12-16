@@ -7,6 +7,7 @@ import { screens } from "@/data/assistants";
 import { Headline } from "@/components/ui/Headline";
 import { useStill } from "@/lib/motion";
 import { useNear } from "@/lib/useNear";
+import { useFlat } from "@/lib/webgl";
 import { useLang, useT } from "@/i18n";
 
 const Screens = dynamic(() => import("@/components/three/scenes/Screens").then((m) => m.Screens), { ssr: false });
@@ -33,6 +34,7 @@ export function Dashboard() {
   const t = useT();
   const copy = COPY[lang];
   const still = useStill();
+  const flat = useFlat();
   const host = useRef<HTMLElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const near = useNear(host);
@@ -90,7 +92,7 @@ export function Dashboard() {
           alt={copy.alt(who === "zuri" ? "Zuri" : "Maya", t(now.label))}
           fill
           sizes="(max-width: 1200px) 100vw, 1200px"
-          className="pointer-events-none object-contain opacity-0"
+          className={`pointer-events-none object-contain ${flat ? "" : "opacity-0"}`}
         />
       </div>
       <p className="shell relative z-10 pb-20 text-center text-[0.9375rem] text-soft lg:pb-28">{copy.sample}</p>
