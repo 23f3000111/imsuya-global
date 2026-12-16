@@ -6,9 +6,10 @@ import type { L10n } from "@/i18n/types";
  * rich result and compete with each other.
  *
  * "services" answers what we do and how it works; "engagement" answers what it
- * costs, how long it takes and what happens after launch.
+ * costs, how long it takes and what happens after launch; "assistants" answers
+ * what Zuri, Maya and Yara do, on their own page.
  */
-export type FaqTopic = "services" | "engagement";
+export type FaqTopic = "services" | "engagement" | "assistants";
 
 export type Faq = { q: L10n; a: L10n; topic: FaqTopic };
 
@@ -217,6 +218,55 @@ export const faqs: Faq[] = [
     a: {
       en: "Projects start with a sixty second brief on the contact page, a direct WhatsApp message, or an email to info@imsuyaglobal.com. Imsuya Global replies within one business day with next steps and, where the scope is clear, a written proposal.",
       ms: "Projek bermula dengan taklimat enam puluh saat di halaman hubungi, mesej WhatsApp terus, atau emel ke info@imsuyaglobal.com. Imsuya Global membalas dalam satu hari bekerja dengan langkah seterusnya dan, jika skop sudah jelas, cadangan bertulis.",
+    },
+  },
+  /* ---------------- the AI assistants ---------------- */
+  {
+    topic: "assistants",
+    q: { en: "What is an AI receptionist?", ms: "Apakah itu penyambut tetamu AI?" },
+    a: {
+      en: "An AI receptionist is software that answers your business's phone and messages in a natural voice, day and night. Imsuya Global's two, Zuri and Maya, answer questions about your services and prices, check who is free, and book, move or cancel appointments while the customer is still there. Everything they do is logged in a dashboard.",
+      ms: "Penyambut tetamu AI ialah perisian yang menjawab telefon dan mesej perniagaan anda dengan suara semula jadi, siang dan malam. Dua daripada Imsuya Global, Zuri dan Maya, menjawab soalan tentang perkhidmatan dan harga anda, menyemak siapa yang lapang, dan menempah, mengubah atau membatalkan janji temu semasa pelanggan masih di situ. Semua yang mereka lakukan direkodkan dalam papan pemuka.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "What is the difference between Zuri and Maya?", ms: "Apakah perbezaan antara Zuri dan Maya?" },
+    a: {
+      en: "Zuri looks after your phone. Maya does everything Zuri does and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews, and updates the tools you already use, such as your CRM and calendar. If most of your customers call, Zuri is enough; if they message, choose Maya.",
+      ms: "Zuri menjaga telefon anda. Maya melakukan semua yang Zuri lakukan dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google, serta mengemas kini alat yang anda sudah guna, seperti CRM dan kalendar. Jika kebanyakan pelanggan anda menelefon, Zuri sudah memadai; jika mereka menghantar mesej, pilih Maya.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "Can I keep my own business number?", ms: "Bolehkah saya mengekalkan nombor perniagaan saya sendiri?" },
+    a: {
+      en: "Yes. You keep your number and forward its calls to your assistant, all the time or only when nobody picks up. We can also set up a new number for her instead.",
+      ms: "Ya. Anda mengekalkan nombor anda dan memajukan panggilannya kepada pembantu anda, sepanjang masa atau hanya apabila tiada sesiapa menjawab. Kami juga boleh menyediakan nombor baharu untuknya.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "Which languages do they speak?", ms: "Bahasa apakah yang mereka tuturkan?" },
+    a: {
+      en: "Maya speaks English and Bahasa Melayu, and switches to whichever one the customer uses. Zuri speaks English and Swahili. If your customers speak another language, ask us about it when you book a demo.",
+      ms: "Maya bertutur dalam bahasa Inggeris dan Bahasa Melayu, dan bertukar kepada bahasa yang digunakan pelanggan. Zuri bertutur dalam bahasa Inggeris dan Swahili. Jika pelanggan anda menggunakan bahasa lain, tanya kami semasa menempah demo.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "What happens when she can't answer something?", ms: "Apa yang berlaku apabila dia tidak dapat menjawab sesuatu?" },
+    a: {
+      en: "She says so, takes the details, and passes them to your team as a follow-up with the customer's name and number. She works only from your own services, prices, team and opening hours, so she doesn't guess.",
+      ms: "Dia berterus terang, mengambil butirannya, dan menyerahkannya kepada pasukan anda sebagai susulan bersama nama dan nombor pelanggan. Dia bekerja hanya berdasarkan perkhidmatan, harga, pasukan dan waktu operasi anda sendiri, jadi dia tidak meneka.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "When will Yara be ready?", ms: "Bilakah Yara akan siap?" },
+    a: {
+      en: "Yara is in development. She is the next version of Maya, with a page of the dashboard you can talk to: ask how the day went and she checks your records and answers. Tell us you're interested and we'll let you know as soon as you can try her.",
+      ms: "Yara sedang dibangunkan. Dia ialah versi seterusnya bagi Maya, dengan satu halaman papan pemuka yang boleh anda ajak berbual: tanya bagaimana hari anda dan dia menyemak rekod anda lalu menjawab. Beritahu kami jika anda berminat dan kami akan maklumkan sebaik sahaja anda boleh mencubanya.",
     },
   },
 ];

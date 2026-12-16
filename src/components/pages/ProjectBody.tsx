@@ -6,7 +6,7 @@ import { projects, type Project } from "@/data/projects";
 import { PageHero } from "@/components/ui/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { ProjectCard } from "@/components/home/Work";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useLang, useT } from "@/i18n";
 

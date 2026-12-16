@@ -380,7 +380,7 @@ function Sculpture({
       case "software":
         return <Phone height={t.size} />;
       case "assistants":
-        return <Orb radius={t.size} tone="maya" level={voice} />;
+        return <Orb radius={t.size} tone="night" level={voice} />;
       case "pointer":
         return <Pointer size={t.size} />;
     }

@@ -1,52 +1,33 @@
 "use client";
 
-import Link from "next/link";
 import { ConversationalForm } from "@/components/contact/ConversationalForm";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Headline } from "@/components/ui/Headline";
 import { useLang } from "@/i18n";
 
 const COPY = {
   en: {
-    eyebrow: "Say hello / 007",
-    heading: "No Forms!",
-    headingSoft: "Let's Communicate.",
-    before: "Four quick questions, then it lands directly on our phone. ",
-    link: "or visit the contact page",
+    lines: ["Let's build", "what's next."],
+    sub: "No forms, let's communicate. Four quick questions, then it lands directly on our phone.",
   },
   ms: {
-    eyebrow: "Tegur kami / 007",
-    heading: "Tiada Borang!",
-    headingSoft: "Mari Berhubung.",
-    before: "Empat soalan ringkas, terus sampai ke telefon kami. ",
-    link: "atau lawati halaman hubungi",
+    lines: ["Mari bina", "langkah seterusnya."],
+    sub: "Tiada borang, mari berhubung. Empat soalan ringkas, terus sampai ke telefon kami.",
   },
 };
 
+/** The last thing on the home page: the ask, and a way to answer it there and then. */
 export function ContactSection() {
   const { lang } = useLang();
   const copy = COPY[lang];
 
   return (
-    <section className="relative border-t border-paper/[0.06] bg-void py-20 lg:py-24">
-      <div className="relative z-10 mx-auto grid max-w-[1600px] gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        <div className="lg:col-span-4">
-          <Eyebrow variant="c" className="mb-4">
-            {copy.eyebrow}
-          </Eyebrow>
-          <h2 className="text-display text-4xl uppercase lg:text-5xl">
-            {copy.heading} <span className="text-soft">{copy.headingSoft}</span>
-          </h2>
-          <p className="mt-6 max-w-xs text-muted">
-            {copy.before}
-            <Link href="/contact" className="text-coral underline-offset-4 hover:underline">
-              {copy.link}
-            </Link>
-            .
-          </p>
+    <section data-ground="navy" className="bg-navy text-white">
+      <div className="shell grid gap-12 py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16 lg:py-36">
+        <div>
+          <Headline lines={copy.lines} className="display-1" />
+          <p className="mt-7 max-w-[30rem] text-[1.1875rem] leading-normal text-white/80">{copy.sub}</p>
         </div>
-        <div className="lg:col-span-8">
-          <ConversationalForm />
-        </div>
+        <ConversationalForm tone="dark" />
       </div>
     </section>
   );

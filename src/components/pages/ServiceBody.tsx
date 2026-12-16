@@ -15,7 +15,7 @@ import { ServiceRail } from "@/components/ui/ServiceRail";
 import { ProcessFlow } from "@/components/ui/ProcessFlow";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { ProjectCard } from "@/components/home/Work";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useLang, useT } from "@/i18n";
 

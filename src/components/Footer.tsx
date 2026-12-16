@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { site, socials, office, whatsappLink } from "@/data/site";
 import { FaqList } from "@/components/ui/FaqList";
+import { Logo } from "@/components/ui/Logo";
 import { SOCIAL_ICONS, WhatsAppIcon, MailIcon } from "@/components/ui/Icons";
 import { scrollToTop } from "./providers/SmoothScroll";
 import { useLang } from "@/i18n";
@@ -15,14 +15,13 @@ const COPY = {
     menu: "Menu",
     faqLabel: "Questions we get asked",
     faqAll: "Read all the answers",
-    followLabel: "Follow",
-    visitLabel: "Visit us",
     links: [
       { href: "/", label: "Home" },
       { href: "/portfolio", label: "Work" },
       { href: "/services", label: "Services" },
       { href: "/team", label: "Team" },
       { href: "/free-audit", label: "Free audit" },
+      { href: "/ai-assistants", label: "AI assistants" },
       { href: "/contact", label: "Contact" },
     ],
     privacy: "Privacy notice",
@@ -35,14 +34,13 @@ const COPY = {
     menu: "Menu",
     faqLabel: "Soalan yang sering ditanya",
     faqAll: "Baca semua jawapan",
-    followLabel: "Ikuti",
-    visitLabel: "Lawati kami",
     links: [
       { href: "/", label: "Laman Utama" },
       { href: "/portfolio", label: "Kerja" },
       { href: "/services", label: "Perkhidmatan" },
       { href: "/team", label: "Pasukan" },
       { href: "/free-audit", label: "Audit percuma" },
+      { href: "/ai-assistants", label: "Pembantu AI" },
       { href: "/contact", label: "Hubungi" },
     ],
     privacy: "Notis privasi",
@@ -56,49 +54,31 @@ export function Footer() {
   const copy = COPY[lang];
 
   return (
-    <footer className="relative overflow-hidden border-t border-paper/[0.06] bg-void">
-      <div className="relative z-10 mx-auto max-w-[1600px] px-6 py-16 lg:px-12 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <footer data-ground="navy" className="relative overflow-hidden border-t border-white/15 bg-navy text-white">
+      <div className="shell pb-10 pt-16 lg:pt-24">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Image
-              src="/brand/logo.png"
-              alt="Imsuya Global"
-              width={450}
-              height={100}
-              className="mb-7 h-9 w-auto"
-            />
-            <p className="text-display max-w-sm text-2xl uppercase lg:text-3xl">{copy.tagline}</p>
+            <Logo tone="white" className="h-11" />
+            <p className="display-4 mt-7 max-w-[18rem]">{copy.tagline}</p>
 
-            <div className="mt-7 flex flex-col gap-2.5 font-mono text-sm text-muted">
-              <a
-                href={`mailto:${site.email}`}
-                className="flex w-fit items-center gap-2.5 transition-colors hover:text-coral"
-              >
-                <MailIcon className="size-3.5" />
+            <div className="mt-8 flex flex-col items-start text-[1.0625rem]">
+              <a href={`mailto:${site.email}`} className="link flex min-h-11 items-center gap-3">
+                <MailIcon className="!size-5" />
                 {site.email}
               </a>
-              <a
-                href={whatsappLink(copy.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-fit items-center gap-2.5 transition-colors hover:text-coral"
-              >
-                <WhatsAppIcon className="size-3.5" />
-                {site.whatsappDisplay} ↗
+              <a href={whatsappLink(copy.whatsapp)} target="_blank" rel="noopener noreferrer" className="link flex min-h-11 items-center gap-3">
+                <WhatsAppIcon className="!size-5" />
+                {site.whatsappDisplay}
               </a>
             </div>
-
-            <p className="text-eyebrow mb-3 mt-8 text-soft">{copy.visitLabel}</p>
-            <address className="not-italic font-mono text-xs leading-relaxed text-muted">
+            <address className="mt-4 text-[1rem] not-italic leading-relaxed text-white/75">
               {office.lines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
-
-            <p className="text-eyebrow mb-3 mt-8 text-soft">{copy.followLabel}</p>
-            <ul className="flex flex-wrap gap-3">
+            <ul className="mt-6 flex gap-2">
               {socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.name];
                 return (
@@ -107,10 +87,10 @@ export function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 border border-paper/15 px-4 py-2 font-mono text-[11px] tracking-[0.15em] text-muted transition-colors duration-300 hover:border-coral hover:text-coral"
+                      aria-label={s.name}
+                      className="flex size-12 items-center justify-center rounded-full bg-white/10 transition-colors duration-200 hover:bg-white hover:text-navy"
                     >
-                      {Icon && <Icon className="size-3.5" />}
-                      {s.name.toUpperCase()}
+                      {Icon && <Icon className="!size-5" />}
                     </a>
                   </li>
                 );
@@ -118,74 +98,39 @@ export function Footer() {
             </ul>
           </div>
 
-          {/*
-            The old Services column repeated the Services page link by link, so
-            it went. Menu is the only navigation the footer needs.
-          */}
-          <div className="lg:col-span-3">
-            <p className="text-eyebrow mb-6 text-soft">{copy.menu}</p>
-            <ul className="flex flex-col gap-3 text-sm text-paper/70">
+          <nav aria-label={copy.menu} className="lg:col-span-3">
+            <ul className="flex flex-col items-start">
               {copy.links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
                     onClick={l.href === "/" ? () => scrollToTop() : undefined}
-                    className="transition-colors hover:text-coral"
+                    className="inline-flex min-h-11 items-center text-[1.375rem] font-medium tracking-[-0.025em] transition-colors duration-200 hover:text-coral"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           <div className="lg:col-span-5">
-            <p className="text-eyebrow mb-4 text-soft">{copy.faqLabel}</p>
-            <FaqList limit={4} />
-            <Link
-              href="/contact#faq"
-              className="mt-5 inline-flex items-center gap-3 font-mono text-xs tracking-[0.15em] text-coral transition-opacity hover:opacity-70"
-            >
-              {copy.faqAll.toUpperCase()}
-              <span className="inline-block size-1.5 bg-coral" />
+            <p className="mb-4 text-[1.0625rem] text-white/75">{copy.faqLabel}</p>
+            <FaqList limit={4} tone="dark" />
+            <Link href="/contact#faq" className="link mt-4 inline-flex min-h-11 items-center font-medium">
+              {copy.faqAll}
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-paper/[0.06] pt-7 font-mono text-xs text-soft sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 text-[0.9375rem] text-white/70 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <p>{copy.credit}</p>
-          <Link href="/privacy" className="transition-colors hover:text-coral">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             {copy.privacy}
           </Link>
           <p>{copy.strap}</p>
         </div>
       </div>
-
-      {/*
-        Giant ghost wordmark. textLength pins it to the viewBox width, so the
-        final L can never fall off the edge whatever the viewport does.
-      */}
-      <svg
-        aria-hidden
-        viewBox="0 0 1000 108"
-        preserveAspectRatio="xMidYMax meet"
-        className="ghost-text pointer-events-none relative z-0 block w-full select-none"
-      >
-        <text
-          x="0"
-          y="100"
-          textLength="1000"
-          lengthAdjust="spacingAndGlyphs"
-          fill="currentColor"
-          style={{
-            fontFamily: "var(--font-rubik), system-ui, sans-serif",
-            fontSize: "116px",
-            fontWeight: 900,
-          }}
-        >
-          IMSUYA GLOBAL
-        </text>
-      </svg>
     </footer>
   );
 }

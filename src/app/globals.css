@@ -284,6 +284,18 @@ body {
   user-select: none;
 }
 
+/* ---------- a new page ---------- */
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-in {
+  animation: page-in 0.35s ease-out;
+}
+
 /* ---------- marquee ---------- */
 
 @keyframes marquee {
@@ -310,6 +322,25 @@ body {
 
 .caret-blink {
   animation: caret-blink 1.1s steps(1, end) infinite;
+}
+
+/* ---------- the recorded call ---------- */
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
 }
 
 /* ---------- website assistant ---------- */

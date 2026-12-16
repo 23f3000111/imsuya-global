@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site, office, socials } from "@/data/site";
 import { services } from "@/data/services";
+import { assistants } from "@/data/assistants";
 import { faqsFor, type FaqTopic } from "@/data/faqs";
 import type { Project } from "@/data/projects";
 import type { Service } from "@/data/services";
@@ -127,6 +128,7 @@ export function organizationSchema(): Json {
       "AI products and systems",
       "AI automation and AI agents",
       "AI chatbots",
+      "AI receptionists and voice assistants",
       "AI design",
       "Brand identity and graphic design",
       "UI and UX design",
@@ -229,6 +231,28 @@ export function projectSchema(project: Project): Json {
       ...(live ? { url: project.url } : {}),
     },
   };
+}
+
+/**
+ * The two assistants a business can have today. Yara is on the page but not
+ * here: nothing is marked up as on offer until it is.
+ */
+export function assistantsSchema(): Json[] {
+  return assistants
+    .filter((a) => !a.soon)
+    .map((a) => ({
+      "@type": "Service",
+      "@id": `${absoluteUrl("/ai-assistants")}#${a.id}`,
+      name: `${a.name}, AI receptionist`,
+      serviceType: "AI receptionist",
+      url: absoluteUrl("/ai-assistants"),
+      description: a.body.en,
+      provider: { "@id": ORG_ID },
+      areaServed: [
+        { "@type": "Country", name: "Malaysia" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
+    }));
 }
 
 /**

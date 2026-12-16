@@ -3,9 +3,9 @@ import { Hero } from "@/components/home/Hero";
 import { Story } from "@/components/home/Story";
 import { ClientLogos } from "@/components/ui/ClientLogos";
 import { Services } from "@/components/home/Services";
+import { MeetMaya } from "@/components/home/MeetMaya";
 import { Work } from "@/components/home/Work";
 import { WhyUs } from "@/components/home/WhyUs";
-import { FinalCTA } from "@/components/home/FinalCTA";
 import { FreeAuditSection } from "@/components/home/FreeAuditSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { pageMetadata } from "@/lib/seo";
@@ -23,8 +23,6 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-// The team preview lives on /team only; it was cut from the homepage because
-// the nav already carries people as a destination.
 export default function Home() {
   return (
     <>
@@ -33,10 +31,10 @@ export default function Home() {
       <ClientLogos />
       <Story />
       <Services />
+      <MeetMaya />
       <Work />
       <WhyUs />
       <FreeAuditSection />
-      <FinalCTA />
       <ContactSection />
     </>
   );

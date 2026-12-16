@@ -51,11 +51,13 @@ uniform float uTime; uniform float uLevel; uniform float uDim;
 uniform vec3 uDeep; uniform vec3 uEdge; uniform vec3 uGlow; uniform vec3 uCore;
 varying vec3 vN; varying vec3 vV; varying vec3 vP;
 
-// One strand of the voice: a line across the glass that bends as it speaks.
+// One strand of the voice: a line across the glass, busy like a sound wave
+// rather than a single curve, taller in the middle than at the ends.
 float strand(vec2 p,float speed,float waves,float shift,float tall){
-  float swell=pow(max(1.-p.x*p.x*.92,0.),1.6);
-  float y=sin(p.x*waves+uTime*speed+shift)*swell*tall;
-  y+=sin(p.x*waves*2.3-uTime*speed*1.4+shift*1.7)*swell*tall*.35;
+  float swell=pow(max(1.-p.x*p.x*1.02,0.),1.35);
+  float beat=.62+.38*sin(p.x*2.3+shift*2.+uTime*speed*.45);
+  float y=sin(p.x*waves+uTime*speed+shift)*swell*beat*tall;
+  y+=sin(p.x*waves*1.83-uTime*speed*1.3+shift*1.7)*swell*tall*.38;
   return abs(p.y-y);
 }
 
@@ -66,17 +68,17 @@ void main(){
 
   // Thick glass magnifies what is inside it, most at the middle.
   vec2 p=n.xy*(1.22-.26*facing);
-  float tall=.10+.30*uLevel;
+  float tall=.20+.30*uLevel;
 
   vec3 col=mix(uDeep,uEdge,pow(rim,1.7)*.9);
   col=mix(col,uEdge,smoothstep(.1,-1.1,p.y)*.35);
 
-  float d1=strand(p,1.5,2.6,0.,tall);
-  float d2=strand(p,-1.1,3.3,2.1,tall*.82);
-  float d3=strand(p,.8,2.1,4.2,tall*1.12);
+  float d1=strand(p,1.9,7.4,0.,tall);
+  float d2=strand(p,-1.5,5.6,2.1,tall*.86);
+  float d3=strand(p,1.1,9.2,4.2,tall*.6);
   float fade=smoothstep(1.,.35,abs(p.x));
-  float halo=(exp(-d1*9.)+exp(-d2*11.)*.75+exp(-d3*8.)*.6)*fade;
-  float hot=(exp(-d1*58.)+exp(-d2*66.)*.6+exp(-d3*60.)*.4)*fade;
+  float halo=(exp(-d1*12.)+exp(-d2*14.)*.7+exp(-d3*13.)*.5)*fade;
+  float hot=(exp(-d1*64.)+exp(-d2*74.)*.65+exp(-d3*80.)*.5)*fade;
   col=mix(col,uGlow,clamp(halo*(.5+.5*uLevel),0.,.96));
   col=mix(col,uCore,clamp(hot*(.75+.5*uLevel),0.,1.));
 
@@ -92,13 +94,13 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
-export type OrbTone = "zuri" | "maya" | "yara";
+export type OrbTone = "ember" | "night" | "pearl";
 
 /** Glass, its edge, the voice and its hottest line: the brand's three colours, dealt differently. */
 const TONES: Record<OrbTone, [string, string, string, string]> = {
-  zuri: ["#ee4413", "#ff8a5f", "#ffd2bf", "#ffffff"],
-  maya: ["#04132a", "#1d4379", "#f04e23", "#ffe4d8"],
-  yara: ["#ffffff", "#bccbe2", "#f58257", "#f04e23"],
+  ember: ["#ee4413", "#ff8a5f", "#ffd2bf", "#ffffff"],
+  night: ["#04132a", "#1d4379", "#f04e23", "#ffe4d8"],
+  pearl: ["#ffffff", "#c3cfe3", "#f58257", "#f04e23"],
 };
 
 /**
@@ -107,12 +109,15 @@ const TONES: Record<OrbTone, [string, string, string, string]> = {
  */
 export function Orb({
   radius = 1,
-  tone = "maya",
+  tone = "night",
+  toneRef,
   level,
   dim = 0,
 }: {
   radius?: number;
   tone?: OrbTone;
+  /** For a scene that decides the moment of the change itself. */
+  toneRef?: MutableRefObject<OrbTone>;
   level?: MutableRefObject<number>;
   dim?: number;
 }) {
@@ -126,15 +131,15 @@ export function Orb({
           uTime: { value: 0 },
           uLevel: { value: 0 },
           uDim: { value: 0 },
-          uDeep: { value: new THREE.Color(TONES.maya[0]) },
-          uEdge: { value: new THREE.Color(TONES.maya[1]) },
-          uGlow: { value: new THREE.Color(TONES.maya[2]) },
-          uCore: { value: new THREE.Color(TONES.maya[3]) },
+          uDeep: { value: new THREE.Color(TONES.night[0]) },
+          uEdge: { value: new THREE.Color(TONES.night[1]) },
+          uGlow: { value: new THREE.Color(TONES.night[2]) },
+          uCore: { value: new THREE.Color(TONES.night[3]) },
         },
       }),
     []
   );
-  const want = useMemo(() => TONES[tone].map((c) => new THREE.Color(c)), [tone]);
+  const want = useRef({ tone: "" as OrbTone | "", colors: TONES.night.map((c) => new THREE.Color(c)) });
   const first = useRef(true);
 
   useEffect(() => () => material.dispose(), [material]);
@@ -144,14 +149,17 @@ export function Orb({
     const dt = Math.min(delta, 1 / 20);
     const k = first.current ? 1 : 1 - Math.pow(0.015, dt);
     first.current = false;
+    const now = toneRef ? toneRef.current : tone;
+    if (want.current.tone !== now) want.current = { tone: now, colors: TONES[now].map((c) => new THREE.Color(c)) };
+    const to = want.current.colors;
     heard.current += ((level?.current ?? 0) - heard.current) * (1 - Math.pow(0.0005, dt));
     u.uTime.value = clock.elapsedTime + heard.current * 0.4;
     u.uLevel.value = heard.current;
     u.uDim.value += (dim - u.uDim.value) * k;
-    (u.uDeep.value as THREE.Color).lerp(want[0], k);
-    (u.uEdge.value as THREE.Color).lerp(want[1], k);
-    (u.uGlow.value as THREE.Color).lerp(want[2], k);
-    (u.uCore.value as THREE.Color).lerp(want[3], k);
+    (u.uDeep.value as THREE.Color).lerp(to[0], k);
+    (u.uEdge.value as THREE.Color).lerp(to[1], k);
+    (u.uGlow.value as THREE.Color).lerp(to[2], k);
+    (u.uCore.value as THREE.Color).lerp(to[3], k);
   });
 
   return (

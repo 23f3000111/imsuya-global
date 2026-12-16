@@ -1,212 +1,174 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import {
-  projects,
-  pickProjects,
-  defaultPicks,
-  HOMEPAGE_PICKS,
-  type Project,
-} from "@/data/projects";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useRouter } from "next/navigation";
+import { animate, motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { projects, type Project } from "@/data/projects";
+import { Headline } from "@/components/ui/Headline";
+import { Button } from "@/components/ui/Button";
+import { ArrowIcon } from "@/components/ui/Icons";
+import { useStill } from "@/lib/motion";
 import { useLang, useT } from "@/i18n";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const CARD_COPY = {
-  en: { soon: "Preview coming soon", live: "LIVE SITE" },
-  ms: { soon: "Pratonton akan datang", live: "LAMAN HIDUP" },
-};
-
-export function ProjectCard({
-  project,
-  className = "",
-  eager = false,
-}: {
-  project: Project;
-  className?: string;
-  eager?: boolean;
-}) {
-  const t = useT();
-  const { lang } = useLang();
-  const copy = CARD_COPY[lang];
-
-  // The card always opens our own project page. The live site is reachable
-  // from there, so a click never leaves the site unexpectedly.
-  const hasLive = project.url !== "#" && project.url.startsWith("http");
-
-  return (
-    <Link
-      href={`/portfolio/${project.slug}`}
-      className={`work-card group block ${className}`}
-      data-cursor
-    >
-      <div className="card relative flex h-full flex-col overflow-hidden border border-paper/[0.08] transition-colors duration-500 group-hover:border-coral/50">
-        {/*
-          The frame matches the captures' own 1600x748 ratio and the image is
-          contained inside it, so every site is shown whole at its true
-          proportions. No crop, no zoom, and nothing scales on hover.
-        */}
-        <div className="relative aspect-[1600/748] overflow-hidden bg-white">
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`${project.name} website by Imsuya Global`}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              loading={eager ? "eager" : "lazy"}
-              className="object-contain"
-            />
-          ) : (
-            // Holding frame: brand furniture rather than a broken image, so the
-            // grid stays even until the capture arrives.
-            <div className="panel-navy absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <span className="text-display text-[clamp(2rem,4vw,3rem)] uppercase text-white/85">
-                {project.name}
-              </span>
-              <span className="font-mono text-[10px] tracking-[0.25em] text-white/40">
-                {copy.soon}
-              </span>
-              <span aria-hidden className="mt-1 grid grid-cols-4 gap-1.5">
-                {Array.from({ length: 8 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`size-1.5 ${i % 3 === 0 ? "bg-coral" : "bg-white/25"}`}
-                  />
-                ))}
-              </span>
-            </div>
-          )}
-          {/* coral glow */}
-          <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(ellipse_at_50%_120%,rgba(240,78,35,0.25)_0%,transparent_60%)]" />
-        </div>
-        <div className="flex flex-1 items-center justify-between gap-4 px-5 py-4">
-          <div>
-            <h3 className="text-lg font-bold tracking-tight">{project.name}</h3>
-            {/* Brands with more than one build carry the version on the label. */}
-            <p className="font-mono text-xs text-soft">
-              {project.variant ? `${t(project.variant)} · ` : ""}
-              {t(project.sector)}
-            </p>
-            {hasLive && (
-              <p className="mt-1 font-mono text-[10px] tracking-[0.15em] text-coral/80">
-                {copy.live}
-              </p>
-            )}
-          </div>
-          <span className="flex size-9 shrink-0 items-center justify-center border border-paper/15 text-muted transition-all duration-300 group-hover:border-coral group-hover:bg-coral group-hover:text-black">
-            →
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-// Drawn once per page load and cached, so getSnapshot keeps returning the same
-// reference and React never loops.
-let drawn: Project[] | null = null;
-const clientPicks = () => (drawn ??= pickProjects(HOMEPAGE_PICKS));
-const subscribeToNothing = () => () => {};
 
 const COPY = {
   en: {
-    eyebrow: "Selected work / 003",
-    heading: "Built by",
-    counter: (n: string) => `${n} live projects`,
-    viewAll: "View all projects",
-    marquee: "Selected Work · Selected Work · Selected Work ·",
+    lines: ["Built by", "Imsuya."],
+    hint: "Throw the top one to see the next.",
+    open: "See the project",
+    all: (n: number) => `See all ${n} projects`,
+    next: "Next project",
+    prev: "Previous project",
+    of: (a: number, b: number) => `${a} of ${b}`,
   },
   ms: {
-    eyebrow: "Kerja pilihan / 003",
-    heading: "Dibina oleh",
-    counter: (n: string) => `${n} projek hidup`,
-    viewAll: "Lihat semua projek",
-    marquee: "Kerja Pilihan · Kerja Pilihan · Kerja Pilihan ·",
+    lines: ["Dibina oleh", "Imsuya."],
+    hint: "Lontar yang teratas untuk melihat yang seterusnya.",
+    open: "Lihat projek ini",
+    all: (n: number) => `Lihat semua ${n} projek`,
+    next: "Projek seterusnya",
+    prev: "Projek sebelumnya",
+    of: (a: number, b: number) => `${a} daripada ${b}`,
   },
 };
 
-export function Work() {
-  const ref = useRef<HTMLElement>(null);
-  const { lang } = useLang();
-  const copy = COPY[lang];
+const pictured = projects.filter((p) => p.image);
+/** How the pile sits: never quite square, the way prints land on a table. */
+const LIE = [
+  { r: -1.6, x: 0, y: 0 },
+  { r: 2.6, x: 14, y: 10 },
+  { r: -4.2, x: -16, y: 18 },
+  { r: 5.4, x: 22, y: 24 },
+];
 
-  // The server snapshot is the stable slice so the markup hydrates cleanly;
-  // the client snapshot is a shuffle drawn once per page load, so a different
-  // five greet every visit. React swaps between them itself, which keeps the
-  // randomness out of render and out of an effect.
-  const picks = useSyncExternalStore(subscribeToNothing, clientPicks, () => defaultPicks);
+/** The print on top of the pile: pull it, throw it, or tap it. */
+function TopPrint({ project, still, onGone }: { project: Project; still: boolean; onGone: () => void }) {
+  const t = useT();
+  const router = useRouter();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotate = useTransform(x, [-500, 500], [-19, 16]);
+  const moved = useRef(false);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".work-card",
-        { y: 90, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.1,
-          stagger: 0.12,
-          ease: "expo.out",
-          scrollTrigger: { trigger: ".work-grid", start: "top 82%", once: true },
-        }
-      );
-    },
-    { scope: ref }
-  );
+  const end = (_: unknown, info: PanInfo) => {
+    const { offset, velocity } = info;
+    const speed = Math.hypot(velocity.x, velocity.y);
+    if (speed > 480 || Math.abs(offset.x) > 190 || Math.abs(offset.y) > 170) {
+      // It leaves at the speed it left the hand.
+      const a = Math.atan2(velocity.y || offset.y, velocity.x || offset.x);
+      const far = window.innerWidth * 1.15;
+      const took = Math.min(0.55, Math.max(0.24, far / Math.max(speed, 2200)));
+      void animate(y, y.get() + Math.sin(a) * far * 0.7, { duration: still ? 0 : took, ease: "easeOut" });
+      animate(x, x.get() + Math.cos(a) * far, { duration: still ? 0 : took, ease: "easeOut" }).then(onGone);
+    } else {
+      animate(x, 0, { type: "spring", bounce: 0.35, duration: 0.5, velocity: velocity.x });
+      animate(y, 0, { type: "spring", bounce: 0.35, duration: 0.5, velocity: velocity.y });
+    }
+  };
 
   return (
-    <section ref={ref} className="relative bg-void pb-12 pt-24 lg:pb-16 lg:pt-32">
-      {/* marquee backdrop — decorative, below content */}
-      <div aria-hidden className="pointer-events-none relative z-0 select-none overflow-hidden whitespace-nowrap">
-        <div className="animate-marquee inline-block">
-          {[0, 1].map((n) => (
-            <span key={n} className="ghost-text text-display text-[10vw] uppercase">
-              {copy.marquee}&nbsp;
-            </span>
-          ))}
+    <motion.div
+      drag
+      dragMomentum={false}
+      style={{ x, y, rotate, touchAction: "pan-y" }}
+      initial={false}
+      onPointerDown={() => (moved.current = false)}
+      onDragStart={() => (moved.current = true)}
+      onDragEnd={end}
+      onClick={() => {
+        if (!moved.current) router.push(`/portfolio/${project.slug}`);
+      }}
+      whileTap={{ scale: 1.015 }}
+      className="absolute inset-0 z-10 cursor-grab select-none active:cursor-grabbing"
+    >
+      <Print project={project} alt={`${project.name}, ${t(project.sector)}`} eager />
+    </motion.div>
+  );
+}
+
+function Print({ project, alt, eager = false }: { project: Project; alt: string; eager?: boolean }) {
+  return (
+    <div className="h-full w-full rounded-[10px] bg-white p-2 shadow-[0_0_0_1px_rgba(8,29,56,0.08),0_34px_60px_-26px_rgba(8,29,56,0.5)] lg:rounded-[14px] lg:p-3.5">
+      <div className="relative h-full w-full overflow-hidden rounded-[4px] bg-mist">
+        <Image
+          src={project.image!}
+          alt={alt}
+          fill
+          draggable={false}
+          loading={eager ? "eager" : "lazy"}
+          sizes="(max-width: 1024px) 92vw, 60vw"
+          className="pointer-events-none object-cover"
+        />
+      </div>
+    </div>
+  );
+}
+
+export function Work() {
+  const { lang } = useLang();
+  const t = useT();
+  const copy = COPY[lang];
+  const still = useStill();
+  const [at, setAt] = useState(0);
+  const n = pictured.length;
+  const now = pictured[at];
+  const step = (by: number) => setAt((i) => (i + by + n) % n);
+
+  return (
+    <section className="overflow-hidden py-24 lg:py-36">
+      <div className="shell grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] lg:gap-16">
+        <div className="max-lg:contents">
+          <Headline lines={copy.lines} className="display-2" />
+          <div className="max-lg:order-3 lg:mt-16">
+            <div aria-live="polite" className="min-h-[8.75rem]">
+              <p className="text-[0.9375rem] tabular-nums text-soft">{copy.of(at + 1, n)}</p>
+              <p className="display-4 mt-1">{now.name}</p>
+              <p className="mt-2 max-w-[24rem] text-[1.0625rem] leading-normal text-muted">{t(now.summary)}</p>
+            </div>
+            <Link href={`/portfolio/${now.slug}`} className="link mt-3 inline-flex min-h-11 items-center text-[1.0625rem] font-medium">
+              {copy.open}
+              <span className="sr-only">: {now.name}</span>
+            </Link>
+            <div className="mt-5 flex items-center gap-2.5">
+              <button type="button" onClick={() => step(-1)} aria-label={copy.prev} className="btn btn-line !min-h-12 !w-12 !px-0">
+                <ArrowIcon className="rotate-180" />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label={copy.next} className="btn btn-line !min-h-12 !w-12 !px-0">
+                <ArrowIcon />
+              </button>
+              <p className="ml-2 max-w-[13rem] text-[0.9375rem] leading-snug text-soft">{copy.hint}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative mx-2 aspect-[1600/790] lg:mx-0 lg:mb-6">
+          {[3, 2, 1].map((depth) => {
+            const p = pictured[(at + depth) % n];
+            const lie = LIE[depth];
+            return (
+              <motion.div
+                key={p.slug}
+                aria-hidden
+                initial={depth === 3 ? { opacity: 0, rotate: lie.r, x: lie.x, y: lie.y } : false}
+                animate={{ opacity: 1, rotate: lie.r, x: lie.x, y: lie.y }}
+                transition={{ type: "spring", bounce: 0.2, duration: still ? 0 : 0.5 }}
+                className="absolute inset-0"
+              >
+                <Print project={p} alt="" />
+              </motion.div>
+            );
+          })}
+          <motion.div key={now.slug} initial={still ? false : { rotate: LIE[1].r, x: LIE[1].x, y: LIE[1].y }} animate={{ rotate: LIE[0].r, x: 0, y: 0 }} transition={{ type: "spring", bounce: 0.28, duration: 0.5 }} className="absolute inset-0 z-10">
+            <TopPrint project={now} still={still} onGone={() => step(1)} />
+          </motion.div>
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto -mt-[4vw] max-w-[1600px] px-6 lg:px-12">
-        <div className="mb-12 flex items-end justify-between">
-          <div>
-            <Eyebrow variant="c" className="mb-4">
-              {copy.eyebrow}
-            </Eyebrow>
-            <h2 className="text-display text-4xl uppercase lg:text-6xl">
-              {copy.heading} <span className="text-coral">Imsuya</span>
-            </h2>
-          </div>
-          <p className="hidden font-mono text-xs text-soft lg:block">
-            {copy.counter(String(projects.length).padStart(2, "0"))}
-          </p>
-        </div>
-
-        {/* even grid: every project gets the same frame */}
-        <div className="work-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {picks.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} eager={i < 3} />
-          ))}
-        </div>
-
-        <div className="mt-14 text-center lg:mt-16">
-          <Link
-            href="/portfolio"
-            className="group inline-flex items-center gap-4 text-2xl font-black uppercase tracking-tight lg:text-3xl"
-            data-cursor
-          >
-            <span className="transition-colors duration-300 group-hover:text-coral">
-              {copy.viewAll}
-            </span>
-            <span className="inline-block size-3 bg-coral transition-transform duration-300 group-hover:translate-x-3" />
-          </Link>
-        </div>
+      <div className="shell mt-12 lg:mt-20">
+        <Button href="/portfolio" tone="navy">
+          {copy.all(projects.length)}
+        </Button>
       </div>
     </section>
   );

@@ -5,39 +5,46 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
 import { useLang } from "@/i18n";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const COPY = {
+/** A word, an orange word, or a piece of the work itself set among them. */
+type Piece = string | { lit: string } | { show: string; from?: string };
+
+const COPY: Record<"en" | "ms", { pieces: Piece[]; plain: string; body: string; stats: { value: string; label: string }[] }> = {
   en: {
-    eyebrow: "The Agency / 001",
-    statement:
-      "We don't just build websites. We build systems, brands, software and growth engines.",
-    accent: new Set(["systems,", "brands,", "software", "growth"]),
+    plain: "We don't just build websites. We build systems, brands, software and growth engines.",
+    pieces: [
+      "We", "don't", "just", "build", "websites.", { show: "/work/twinkle-kidz.jpg", from: "0% 0%" },
+      "We", "build", { lit: "systems," }, { show: "/services/demos/safeeds-auto-transport.jpg", from: "90% 30%" },
+      { lit: "brands," }, { show: "/merchandise/evas-racing-team.jpg", from: "28% 20%" },
+      { lit: "software" }, { show: "/assistants/maya-overview.webp", from: "46% 34%" },
+      "and", { lit: "growth" }, "engines.",
+    ],
     body: "Imsuya Global is an AI creative agency and website development studio in Malaysia. We have experts covering every aspect of the company from strategy, design, engineering, production, development and more.",
-    photoAlt: "The Imsuya Global studio in Kuala Lumpur",
     stats: [
-      { value: "15+", label: "Projects shipped" },
-      { value: "04", label: "Service lines" },
-      { value: "03", label: "Countries served" },
-      { value: "100%", label: "In house team" },
+      { value: "15+", label: "projects shipped" },
+      { value: "4", label: "service lines" },
+      { value: "3", label: "countries served" },
+      { value: "100%", label: "in-house team" },
     ],
   },
   ms: {
-    eyebrow: "Agensi / 001",
-    statement:
-      "Kami bukan sekadar membina laman web. Kami membina sistem, jenama, perisian dan enjin pertumbuhan.",
-    accent: new Set(["sistem,", "jenama,", "perisian", "pertumbuhan"]),
+    plain: "Kami bukan sekadar membina laman web. Kami membina sistem, jenama, perisian dan enjin pertumbuhan.",
+    pieces: [
+      "Kami", "bukan", "sekadar", "membina", "laman", "web.", { show: "/work/twinkle-kidz.jpg", from: "0% 0%" },
+      "Kami", "membina", { lit: "sistem," }, { show: "/services/demos/safeeds-auto-transport.jpg", from: "90% 30%" },
+      { lit: "jenama," }, { show: "/merchandise/evas-racing-team.jpg", from: "28% 20%" },
+      { lit: "perisian" }, { show: "/assistants/maya-overview.webp", from: "46% 34%" },
+      "dan", "enjin", { lit: "pertumbuhan." },
+    ],
     body: "Imsuya Global ialah agensi kreatif AI dan studio pembangunan laman web di Malaysia. Kami mempunyai pakar merangkumi setiap aspek syarikat dari strategi, reka bentuk, kejuruteraan, produksi, pembangunan dan banyak lagi.",
-    photoAlt: "Studio Imsuya Global di Kuala Lumpur",
     stats: [
-      { value: "15+", label: "Projek disiapkan" },
-      { value: "04", label: "Barisan perkhidmatan" },
-      { value: "03", label: "Negara dilayani" },
-      { value: "100%", label: "Pasukan dalaman" },
+      { value: "15+", label: "projek disiapkan" },
+      { value: "4", label: "barisan perkhidmatan" },
+      { value: "3", label: "negara dilayani" },
+      { value: "100%", label: "pasukan dalaman" },
     ],
   },
 };
@@ -49,141 +56,57 @@ export function Story() {
 
   useGSAP(
     () => {
-      // Words ignite as you read — a scrubbed focus sweep.
-      gsap.fromTo(
-        ".story-word",
-        { opacity: 0.13 },
-        {
-          opacity: 1,
-          stagger: 0.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".story-statement",
-            start: "top 82%",
-            end: "bottom 55%",
-            scrub: 0.4,
-          },
-        }
-      );
-
-      // Parallax on the pixel cluster.
-      gsap.fromTo(
-        ".story-pixels",
-        { y: 60 },
-        {
-          y: -60,
-          ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true },
-        }
-      );
-
-      // Studio photo: clip-path curtain reveal, then a slow parallax drift.
-      gsap.fromTo(
-        ".story-photo",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.4,
-          ease: "expo.inOut",
-          scrollTrigger: { trigger: ".story-photo", start: "top 85%", once: true },
-        }
-      );
-      gsap.fromTo(
-        ".story-photo img",
-        { yPercent: -6, scale: 1.1 },
-        {
-          yPercent: 6,
-          scale: 1.1,
-          ease: "none",
-          scrollTrigger: { trigger: ".story-photo", start: "top bottom", end: "bottom top", scrub: true },
-        }
-      );
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // The sentence is read out by the scroll: each word comes up to full
+        // ink, and each piece of work opens as its word is reached.
+        const line = gsap.timeline({
+          scrollTrigger: { trigger: ".story-line", start: "top 78%", end: "bottom 52%", scrub: 0.4 },
+        });
+        gsap.utils.toArray<HTMLElement>(".story-piece").forEach((el, i) => {
+          if (el.dataset.show) line.fromTo(el, { width: "0em", marginRight: "0em" }, { width: "1.75em", marginRight: "0.22em", ease: "power2.out", duration: 2.4 }, i);
+          else line.fromTo(el, { opacity: 0.16 }, { opacity: 1, ease: "none", duration: 1.4 }, i);
+        });
+      });
+      return () => mm.revert();
     },
     { scope: ref, dependencies: [lang], revertOnUpdate: true }
   );
 
   return (
-    <section
-      ref={ref}
-      /* min-h rather than h: the block is centred in a full screen when it
-         fits, and is still allowed to grow past it if a translation runs
-         long, instead of clipping. */
-      className="relative bg-void py-24 lg:flex lg:min-h-[100svh] lg:items-center lg:py-24"
-    >
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 lg:px-12">
-        <Eyebrow variant="a" className="mb-10 lg:mb-6">
-          {copy.eyebrow}
-        </Eyebrow>
-
-        {/*
-          Headline and body share the left column, and the photo starts level
-          with them. The statement is held to that column width so it no longer
-          runs across the full page and over the image.
-        */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="lg:col-span-6">
-            <p className="story-statement text-[clamp(1.75rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-tight">
-              {copy.statement.split(" ").map((word, i) => (
-                <span
-                  key={`${lang}-${i}`}
-                  className={`story-word inline-block ${copy.accent.has(word) ? "text-coral" : ""}`}
-                >
-                  {word}&nbsp;
-                </span>
-              ))}
-            </p>
-
-            <Reveal y={40}>
-              <p className="mt-10 max-w-md text-base leading-relaxed text-muted lg:mt-7">{copy.body}</p>
-            </Reveal>
-          </div>
-
-          {/* the studio, mid work — top aligned with the headline beside it */}
-          <div className="relative lg:col-span-6">
-            <div className="story-photo img-veil card relative z-[1] aspect-[16/10] overflow-hidden border border-paper/[0.1] lg:aspect-auto lg:h-[min(40vh,380px)]">
-              <Image
-                src="/about/studio.jpg"
-                alt={copy.photoAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="img-cinematic object-cover"
-              />
-            </div>
-            <div
-              aria-hidden
-              className="story-pixels absolute -right-6 -top-10 z-0 grid w-40 grid-cols-6 gap-2 opacity-90"
+    <section ref={ref} className="shell py-24 lg:py-40">
+      <p className="sr-only">{copy.plain}</p>
+      <p
+        aria-hidden
+        className="story-line text-[clamp(2.2rem,6.3vw,6.75rem)] font-semibold leading-[1.06] tracking-[-0.05em]"
+      >
+        {copy.pieces.map((p, i) =>
+          typeof p === "object" && "show" in p ? (
+            <span
+              key={`${lang}-${i}`}
+              data-show="1"
+              className="story-piece relative mr-[0.22em] inline-block h-[0.82em] w-[1.75em] overflow-hidden rounded-full bg-mist align-[-0.1em]"
             >
-              {Array.from({ length: 24 }).map((_, i) => {
-                const r = (i * 2654435761) % 100;
-                const cls =
-                  r < 16
-                    ? "bg-coral"
-                    : r < 42
-                      ? "bg-navy"
-                      : r < 58
-                        ? "bg-navy/20"
-                        : "bg-transparent";
-                return <span key={i} className={`aspect-square ${cls}`} />;
-              })}
-            </div>
-          </div>
-        </div>
+              <Image src={p.show} alt="" fill sizes="240px" className="object-cover" style={{ objectPosition: p.from }} />
+            </span>
+          ) : (
+            <span key={`${lang}-${i}`} className={`story-piece mr-[0.22em] inline-block ${typeof p === "object" ? "text-coral" : ""}`}>
+              {typeof p === "object" ? p.lit : p}
+            </span>
+          )
+        )}
+      </p>
 
-        {/* The counter, laid out as one horizontal band under both columns and
-            centred — each figure sits over the middle of its own column, so
-            the four read as a balanced row across the page rather than as
-            four left-aligned starts. */}
-        <Reveal
-          stagger={0.08}
-          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-paper/[0.08] pt-10 text-center lg:mt-10 lg:grid-cols-4 lg:gap-y-0 lg:pt-8"
-        >
+      <div className="mt-14 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+        <p className="lede lg:col-span-5">{copy.body}</p>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:col-span-6 lg:col-start-7">
           {copy.stats.map((s) => (
-            <div key={s.label} className="flex flex-col items-center">
-              <p className="text-display text-4xl lg:text-5xl">{s.value}</p>
-              <p className="text-eyebrow mt-2 text-soft">{s.label}</p>
+            <div key={s.label} className="flex flex-col-reverse border-t-[3px] border-navy pt-4">
+              <dt className="text-[1.0625rem] text-muted">{s.label}</dt>
+              <dd className="display-3">{s.value}</dd>
             </div>
           ))}
-        </Reveal>
+        </dl>
       </div>
     </section>
   );

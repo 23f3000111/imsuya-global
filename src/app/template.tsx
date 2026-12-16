@@ -1,16 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-// Route transition: every page rises out of the void.
+/**
+ * Each page comes in with a short fade. It is CSS, so the page is never hidden
+ * waiting for a script: if one fails to load, everything is still there.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }
