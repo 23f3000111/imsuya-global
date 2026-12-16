@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Rubik } from "next/font/google";
+import { Rubik } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { ScrollReset } from "@/components/providers/ScrollReset";
-import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -13,11 +12,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, graph, organizationSchema, websiteSchema } from "@/lib/seo";
 
 /*
- * Rubik is Imsuya Global's official typeface, so it carries everything on the
- * site that is not a technical label. The variable cut covers 300–900, which
- * the display slabs need at the top end and the body copy at the bottom;
- * asking for a weight list here would ship several static files instead.
- * It replaces Satoshi, which was a stand-in.
+ * Rubik is Imsuya Global's official typeface, and the only one on the site.
+ * The variable cut covers 300–900, so one file carries the headlines and the
+ * body copy; asking for a weight list here would ship several instead.
  */
 const rubik = Rubik({
   variable: "--font-rubik",
@@ -25,12 +22,11 @@ const rubik = Rubik({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+/*
+ * Runs before the first paint: the loader plays once per visit, so any later
+ * page load is marked here and CSS never shows the panel.
+ */
+const SEEN_LOADER = `try{if(sessionStorage.getItem("imsuya-loaded"))document.documentElement.setAttribute("data-loaded","")}catch(e){}`;
 
 /*
  * Written around the searches the studio wants to be found for in Malaysia:
@@ -103,15 +99,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-MY" className={`${rubik.variable} ${jetbrains.variable} antialiased`}>
+    // The script below adds an attribute to <html> before React takes over.
+    <html lang="en-MY" className={`${rubik.variable} antialiased`} suppressHydrationWarning>
       <body className="bg-void text-paper">
+        <script dangerouslySetInnerHTML={{ __html: SEEN_LOADER }} />
         {/* The studio as an entity, declared once for every page. */}
         <JsonLd json={graph([organizationSchema(), websiteSchema()])} />
         <LanguageProvider>
           <SmoothScroll>
             <ScrollReset />
             <Preloader />
-            <CustomCursor />
             <Nav />
             <main>{children}</main>
             <Footer />

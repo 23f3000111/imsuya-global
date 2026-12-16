@@ -1,31 +1,39 @@
 "use client";
 
+import { useMemo, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { PageHero } from "@/components/ui/PageHero";
-import { CubeAssembly } from "@/components/ui/Cubes";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { Headline } from "@/components/ui/Headline";
+import { Button } from "@/components/ui/Button";
+import { sized } from "@/lib/images";
+import { useStill } from "@/lib/motion";
 import { useLang } from "@/i18n";
 import { team } from "@/data/team";
 
+const Lanyards = dynamic(() => import("@/components/three/scenes/Lanyards").then((m) => m.Lanyards), { ssr: false });
 
+/** Where each face is in its photograph, so every badge is framed alike. */
+const FRAMING: Record<string, { focusX: number; focusY: number; zoom: number }> = {
+  Imran: { focusX: 0.44, focusY: 0.16, zoom: 1 },
+  Rishikesh: { focusX: 0.5, focusY: 0.1, zoom: 1.08 },
+  Sumaiya: { focusX: 0.5, focusY: 0.1, zoom: 1 },
+};
 
 const COPY = {
   en: {
-    eyebrow: "The team / 03 people",
     lines: ["People you can", "actually reach."],
-    intro:
-      "No account managers between you and the people doing the work. When you work with Imsuya Global, you work with us directly.",
-    want: "Want us on your project?",
+    intro: "No account managers between you and the people doing the work. When you work with Imsuya Global, you work with us directly.",
+    hint: "Go on, grab a badge. Tap it to turn it over.",
+    ask: "Ask me about",
+    want: ["Want us on", "your project?"],
     cta: "Work with the team",
   },
   ms: {
-    eyebrow: "Pasukan / 03 insan",
-    lines: ["Insan yang benar benar", "boleh dihubungi."],
-    intro:
-      "Tiada pengurus akaun antara anda dan orang yang membuat kerja. Bila anda bekerja dengan Imsuya Global, anda bekerja terus dengan kami.",
-    want: "Mahu kami dalam projek anda?",
+    lines: ["Insan yang benar-benar", "boleh dihubungi."],
+    intro: "Tiada pengurus akaun antara anda dan orang yang membuat kerja. Bila anda bekerja dengan Imsuya Global, anda bekerja terus dengan kami.",
+    hint: "Silakan, pegang satu pas. Ketik untuk membalikkannya.",
+    ask: "Tanya saya tentang",
+    want: ["Mahu kami dalam", "projek anda?"],
     cta: "Bekerja dengan pasukan",
   },
 };
@@ -33,61 +41,73 @@ const COPY = {
 export function TeamBody() {
   const { lang } = useLang();
   const copy = COPY[lang];
+  const still = useStill();
+  const host = useRef<HTMLElement>(null);
+  const spot = useRef<HTMLDivElement>(null);
+
+  const people = useMemo(
+    () =>
+      team.map((m) => ({
+        name: m.name,
+        role: m.role[lang],
+        years: m.years[lang],
+        focus: m.focus[lang],
+        photo: sized(m.image, 1080),
+        askLabel: COPY[lang].ask,
+        ...(FRAMING[m.name] ?? { focusX: 0.5, focusY: 0.15, zoom: 1 }),
+      })),
+    [lang]
+  );
 
   return (
     <>
-      <PageHero
-        eyebrow={copy.eyebrow}
-        lines={copy.lines}
-        intro={copy.intro}
-        visual={<CubeAssembly className="w-full" />}
-      />
-
-      <section className="bg-void px-6 pb-20 lg:px-12 lg:pb-24">
-        <div className="relative z-10 mx-auto max-w-[1600px]">
-          {team.map((m, i) => (
-            <Reveal
-              key={m.name}
-              className="border-t border-paper/[0.08] py-12 last:border-b lg:py-14"
-            >
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-                <div className={`lg:col-span-4 ${i % 2 === 1 ? "lg:order-2 lg:col-start-9" : ""}`}>
-                  <div className="img-veil card relative aspect-[4/5] w-full max-w-[340px] overflow-hidden border border-paper/[0.1]">
-                    <Image
-                      src={m.image}
-                      alt={`${m.name}, ${m.role[lang]} of Imsuya Global`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 340px"
-                      className={`img-cinematic object-cover ${m.position}`}
-                    />
-                    {/* pixel corner accent */}
-                    <span className="absolute right-4 top-4 z-10 grid grid-cols-2 gap-1">
-                      {[0, 1, 2].map((n) => (
-                        <span key={n} className={`size-1.5 ${n === 0 ? "bg-coral" : "bg-white/40"}`} />
-                      ))}
-                    </span>
-                  </div>
-                </div>
-                <div
-                  className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-6"}`}
-                >
-                  <Eyebrow className="mb-5">{`0${i + 1} / ${m.focus[lang]}`}</Eyebrow>
-                  <h2 className="text-display text-3xl uppercase lg:text-5xl">{m.name}</h2>
-                  <p className="mt-3 font-mono text-xs tracking-[0.2em] text-coral">
-                    {m.role[lang].toUpperCase()} · {m.years[lang]}
-                  </p>
-                  <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-                    {m.bio[lang]}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-
-          <div className="mt-16 text-center lg:mt-20">
-            <p className="text-eyebrow mb-6 text-soft">{copy.want}</p>
-            <MagneticButton href="/contact">{copy.cta}</MagneticButton>
+      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-svh">
+        <div className="shell relative grid flex-1 grid-cols-1 content-end gap-y-4 pb-8 pt-[5.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:content-center lg:gap-x-8 lg:pb-6">
+          <div className="max-lg:order-2 max-lg:pr-14 lg:self-center">
+            <Headline
+              as="h1"
+              lines={copy.lines}
+              className="text-[clamp(2.6rem,min(5.9vw,13vh),6.75rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
+            />
+            <p className="mt-4 max-w-[31rem] text-pretty text-[1.0625rem] leading-normal text-muted lg:mt-6">{copy.intro}</p>
+            <p className="mt-3 text-[0.9375rem] text-soft lg:mt-6">{copy.hint}</p>
           </div>
+          {/* The badges hang here. */}
+          <div ref={spot} aria-hidden className="h-[min(50svh,26rem)] w-full max-lg:order-1 lg:h-[calc(100svh-9rem)] lg:self-center" />
+        </div>
+        <Lanyards host={host} spot={spot} people={people} still={still} />
+      </section>
+
+      <div className="shell flex flex-col gap-20 pb-24 pt-16 lg:gap-32 lg:pb-36 lg:pt-28">
+        {team.map((m, i) => (
+          <section key={m.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+            <div className={`relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist lg:col-span-5 lg:rounded-[40px] ${i % 2 === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
+              <Image
+                src={m.image}
+                alt={`${m.name}, ${m.role[lang]}, Imsuya Global`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className={`object-cover ${m.position}`}
+              />
+            </div>
+            <div className={i % 2 === 1 ? "lg:order-1 lg:col-span-6 lg:col-start-1" : "lg:col-span-6 lg:col-start-7"}>
+              <h2 className="display-2">{m.name}</h2>
+              <p className="mt-4 text-[1.1875rem] font-medium">
+                {m.role[lang]}, {m.focus[lang].toLowerCase().replace(/\bit\b/, "IT")}
+              </p>
+              <p className="text-[1.0625rem] text-muted">{m.years[lang]}</p>
+              <p className="lede mt-6 max-w-[36rem]">{m.bio[lang]}</p>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section className="bg-navy text-white">
+        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-28">
+          <Headline lines={copy.want} className="display-2" />
+          <Button href="/contact" tone="coral">
+            {copy.cta}
+          </Button>
         </div>
       </section>
     </>

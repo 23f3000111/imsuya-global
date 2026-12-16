@@ -1,247 +1,153 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { SplitChars } from "@/components/ui/SplitChars";
-import { PixelGlyph } from "@/components/ui/PixelGlyph";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/Button";
+import { PauseButton } from "@/components/ui/PauseButton";
 import { onPreloaderLift } from "@/lib/preloader";
+import { useStill } from "@/lib/motion";
 import { useLang } from "@/i18n";
+import type { MobileId } from "@/components/three/scenes/Mobile";
 
-gsap.registerPlugin(useGSAP);
+const Mobile = dynamic(() => import("@/components/three/scenes/Mobile").then((m) => m.Mobile), { ssr: false });
 
-const ParticleField = dynamic(
-  () => import("@/components/three/ParticleField").then((m) => m.ParticleField),
-  { ssr: false }
-);
+/** What each thing on the mobile is, in the order the headline names them. */
+const ORDER: MobileId[] = ["websites", "assistants", "software", "brands"];
+const GOES: Record<MobileId, string> = {
+  websites: "/services/website-design-development",
+  assistants: "/ai-assistants",
+  software: "/services/custom-web-applications",
+  brands: "/services/custom-digital-design",
+};
 
 const COPY = {
   en: {
     h1: "AI creative agency & website development studio in Malaysia",
-    weBuild: "WE BUILD",
-    phrases: [
-      "DIGITAL FUTURES",
-      "CREATIVE DESIGNS",
-      "CUSTOM AI PROGRAMS",
-      "CUSTOM AI SOFTWARES",
-    ],
-    sub: "We pride ourselves to be the dream team that takes an idea and converts it into your digital reality. Based in Malaysia, servicing a global audience. We are Imsuya Global.",
+    weBuild: "We build",
+    things: { websites: "websites.", assistants: "AI assistants.", software: "software.", brands: "brands." },
+    whole: "We build websites, AI assistants, software and brands.",
+    sub: "The dream team that takes an idea and converts it into your digital reality. Based in Malaysia, servicing a global audience.",
     start: "Start a project",
     work: "See our work",
-    base: "Petaling Jaya, Malaysia · Working worldwide",
-    scroll: "SCROLL",
+    hint: "Grab one. Throw it.",
+    labels: { websites: "Website design", assistants: "Meet the AI assistants", software: "Web apps & software", brands: "Brand & design" },
   },
   ms: {
     h1: "Agensi kreatif AI & studio pembangunan laman web di Malaysia",
-    weBuild: "KAMI MEMBINA",
-    phrases: [
-      "MASA DEPAN DIGITAL",
-      "REKA BENTUK KREATIF",
-      "PROGRAM AI TERSUAI",
-      "PERISIAN AI TERSUAI",
-    ],
-    sub: "Kami berbangga menjadi pasukan idaman yang mengambil idea dan menjadikannya realiti digital anda. Berpangkalan di Malaysia, melayani audiens global. Kami Imsuya Global.",
+    weBuild: "Kami bina",
+    things: { websites: "laman web.", assistants: "pembantu AI.", software: "perisian.", brands: "jenama." },
+    whole: "Kami bina laman web, pembantu AI, perisian dan jenama.",
+    sub: "Pasukan idaman yang mengambil idea dan menjadikannya realiti digital anda. Berpangkalan di Malaysia, melayani audiens global.",
     start: "Mulakan projek",
     work: "Lihat kerja kami",
-    base: "Petaling Jaya, Malaysia · Bekerja di seluruh dunia",
-    scroll: "SKROL",
+    hint: "Pegang satu. Lontar.",
+    labels: { websites: "Reka bentuk laman web", assistants: "Kenali pembantu AI", software: "Aplikasi web & perisian", brands: "Jenama & reka bentuk" },
   },
 };
 
-// Seconds each headline holds before the next one takes over.
-const HOLD = 2.4;
-
-/**
- * Splits a headline so its final word can carry the brand orange — the same
- * rule every page hero follows. Both halves are SplitChars, so the carousel
- * still finds every `.char` in the phrase and animates it as one line.
- */
-function Phrase({ text }: { text: string }) {
-  const cut = text.lastIndexOf(" ");
-  if (cut === -1) return <SplitChars text={text} className="text-coral" />;
-  return (
-    <>
-      <SplitChars text={text.slice(0, cut + 1)} />
-      <SplitChars text={text.slice(cut + 1)} className="text-coral" />
-    </>
-  );
-}
+/** How long the headline names each thing. */
+const HOLD = 3600;
 
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const host = useRef<HTMLElement>(null);
+  const label = useRef<HTMLSpanElement>(null);
   const { lang } = useLang();
   const copy = COPY[lang];
+  const router = useRouter();
+  const still = useStill();
 
-  useGSAP(
-    (_, contextSafe) => {
-      const section = sectionRef.current!;
-      const phrases = gsap.utils.toArray<HTMLElement>(".hero-phrase");
-      const markers = gsap.utils.toArray<HTMLElement>(".hero-marker");
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [index, setIndex] = useState(0);
+  const [ready, setReady] = useState(false);
+  const active = useRef<MobileId>(ORDER[0]);
 
-      const chars0 = section.querySelectorAll(".hero-static .char");
-      const firstChars = phrases[0].querySelectorAll(".char");
+  useEffect(() => onPreloaderLift(() => setReady(true)), []);
 
-      // Everything after the first headline waits below the mask line.
-      phrases.forEach((p, i) => {
-        if (i > 0) gsap.set(p.querySelectorAll(".char"), { yPercent: 120 });
-      });
+  useEffect(() => {
+    active.current = ORDER[index];
+  }, [index]);
 
-      const markerRest =
-        markers.length > 1 ? getComputedStyle(markers[1]).backgroundColor : "rgba(8,29,56,0.2)";
-      gsap.set(markers[0], { backgroundColor: "#f04e23" });
+  // The headline moves on only while someone can see it.
+  useEffect(() => {
+    if (!ready || still) return;
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.35 });
+    if (host.current) io.observe(host.current);
+    const timer = window.setInterval(() => {
+      if (onScreen && !document.hidden) setIndex((i) => (i + 1) % ORDER.length);
+    }, HOLD);
+    return () => {
+      io.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [ready, still]);
 
-      if (reduced) {
-        // Hold on the first headline; no looping motion.
-        gsap.set([".hero-canvas", ".hero-fade-in"], { opacity: 1 });
-        return;
-      }
-
-      // --- entrance, held until the loader curtain starts to lift ---
-      // fromTo renders its start state at once, so the copy is already tucked
-      // below its mask while the loader is still on screen.
-      const intro = gsap
-        .timeline({ paused: true, defaults: { ease: "expo.out" } })
-        .fromTo(".hero-canvas", { opacity: 0 }, { opacity: 1, duration: 2 }, 0)
-        .fromTo(chars0, { yPercent: 120 }, { yPercent: 0, duration: 1.2, stagger: 0.035 }, 0.3)
-        .fromTo(firstChars, { yPercent: 120 }, { yPercent: 0, duration: 1.2, stagger: 0.025 }, 0.55)
-        .fromTo(
-          ".hero-fade-in",
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 1, stagger: 0.1 },
-          0.9
-        );
-
-      // --- the headline carousel, running on its own clock ---
-      // Each pass hands off to the next phrase; the final pass returns to the
-      // first, which leaves the timeline in its start state so it can repeat.
-      const loop = gsap.timeline({ repeat: -1, paused: true });
-
-      copy.phrases.forEach((_, i) => {
-        const next = (i + 1) % copy.phrases.length;
-        const label = `swap${i}`;
-
-        loop.addLabel(label, i === 0 ? 0 : `+=${HOLD}`);
-        // Exit as one block: staggering here strands the last letter alone.
-        loop.to(
-          phrases[i].querySelectorAll(".char"),
-          { yPercent: -120, duration: 0.5, ease: "power3.in" },
-          label
-        );
-        loop.fromTo(
-          phrases[next].querySelectorAll(".char"),
-          { yPercent: 120 },
-          { yPercent: 0, duration: 0.6, stagger: 0.02, ease: "power3.out" },
-          `${label}+=0.34`
-        );
-        loop.to(markers[i], { backgroundColor: markerRest, duration: 0.25 }, label);
-        loop.to(markers[next], { backgroundColor: "#f04e23", duration: 0.25 }, label);
-      });
-
-      // Let the last headline breathe before the loop restarts.
-      loop.to({}, { duration: HOLD });
-
-      // contextSafe, so the delayed calls belong to this context and are
-      // cleaned up with it — on unmount, and on a language switch.
-      const start = contextSafe!(() => {
-        gsap.delayedCall(0.15, () => intro.play());
-        gsap.delayedCall(1.75, () => loop.play());
-      });
-
-      return onPreloaderLift(start);
-    },
-    { scope: sectionRef, dependencies: [lang], revertOnUpdate: true }
-  );
+  const labels = useMemo(() => copy.labels, [copy]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative flex h-svh min-h-[640px] flex-col justify-center overflow-hidden bg-void"
-    >
-      {/* decorative layers, all beneath the copy */}
-      {/* The motion lives on the right of the frame. Wide on purpose — at 58%
-          the network was squeezed into the corner. The mask dissolves it before
-          it can reach the headline column, so no pixel ever crosses the type. */}
-      <div className="hero-canvas hero-motion absolute inset-y-0 right-0 z-0 w-full lg:w-[64%]">
-        <ParticleField />
-      </div>
-
-      {/* Solid paper under the nav and the copy column; clear glass on the right. */}
-      <div className="motion-scrim" aria-hidden />
-
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 lg:px-12">
-        {/*
-          The page's one real heading. The rotating slab below is the hero
-          visually, but as a heading it was four brand slogans stacked into a
-          single run-on string with no subject and no place in it. This line
-          carries the primary topic — the searches the studio wants to be
-          found for — in the eyebrow treatment every other section opens with.
-        */}
-        <h1 className="hero-fade-in text-eyebrow mb-6 flex max-w-lg items-start gap-3 text-muted lg:mb-8 lg:max-w-none lg:items-center">
-          <PixelGlyph variant="a" />
-          {copy.h1}
-        </h1>
-
-        {/* No max-width here: the rotating band below clips overflow on both
-            axes, so a narrower block would shear the longest headline. */}
-        <p className="text-display text-[clamp(1.5rem,5.6vw,5.6rem)] uppercase">
-          <span className="hero-static text-outline block whitespace-nowrap">
-            <SplitChars text={copy.weBuild} />
-          </span>
-          {/*
-            All four headlines live in the DOM at once so the carousel can hand
-            off between them. Only the first is exposed to assistive tech —
-            otherwise the slab is announced as four unrelated slogans run
-            together into one sentence. Each one ends on a word in orange.
-          */}
-          <span className="relative block h-[1.05em] overflow-hidden">
-            {copy.phrases.map((phrase, i) => (
-              <span
-                key={phrase}
-                aria-hidden={i > 0 || undefined}
-                className="hero-phrase absolute inset-x-0 top-0 whitespace-nowrap"
-              >
-                <Phrase text={phrase} />
-              </span>
-            ))}
+    <section ref={host} className="stage-host relative flex h-svh min-h-[580px] flex-col justify-end overflow-hidden bg-void">
+      <div className="shell relative pb-[10.4rem] sm:pb-36 md:pb-32 lg:pb-[7.75rem]">
+        <p className="sr-only">{copy.whole}</p>
+        <p aria-hidden className="display-1">
+          <span className="block">{copy.weBuild}</span>
+          <span className="relative -mx-[0.1em] -mb-[0.16em] block h-[1.12em] overflow-hidden px-[0.1em] text-coral">
+            {ORDER.map((id, i) => {
+              const state = i === index ? 0 : i === (index + ORDER.length - 1) % ORDER.length ? -1 : 1;
+              return (
+                <span
+                  key={id}
+                  className="absolute inset-x-[0.1em] top-0 whitespace-nowrap"
+                  style={{
+                    transform: `translateY(${state * 1.3}em)`,
+                    // The next word waits below without being seen to travel there.
+                    transition: state === 1 ? "none" : `transform 0.75s cubic-bezier(0.16,1,0.3,1) ${state === 0 ? "0.12s" : "0s"}`,
+                  }}
+                >
+                  {copy.things[id]}
+                </span>
+              );
+            })}
           </span>
         </p>
-
-        <p className="hero-fade-in mt-8 max-w-xl text-base leading-relaxed text-muted lg:mt-10 lg:text-lg">
-          {copy.sub}
-        </p>
-
-        {/* The next step, in the hero rather than three sections down. */}
-        <div className="hero-fade-in mt-8 flex flex-wrap items-center gap-3 lg:mt-10 lg:gap-4">
-          <MagneticButton href="/contact">
-            {copy.start}
-            <span aria-hidden>→</span>
-          </MagneticButton>
-          <MagneticButton href="/portfolio" variant="ghost">
-            {copy.work}
-          </MagneticButton>
-        </div>
       </div>
 
-      {/* story progress rail */}
-      <div className="absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-3 lg:flex xl:right-[3vw]">
-        {copy.phrases.map((p) => (
-          <span key={p} className="hero-marker size-2 bg-paper/20 transition-colors" />
-        ))}
-      </div>
+      <Mobile
+        host={host}
+        active={active}
+        ready={ready}
+        still={still}
+        label={label}
+        labels={labels}
+        onPick={(id) => router.push(GOES[id])}
+      />
 
-      <div className="hero-fade-in absolute inset-x-0 bottom-8 z-10 flex items-end px-6 lg:px-12">
-        {/* Wraps before it can reach the scroll cue in the middle. */}
-        <p className="hidden max-w-[calc(50%-4.5rem)] items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-soft sm:flex">
-          <span aria-hidden className="block size-1.5 shrink-0 bg-coral" />
-          {copy.base.toUpperCase()}
-        </p>
-        {/* Centred: the bottom-right corner belongs to the assistant's launcher. */}
-        <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
-          <span className="font-mono text-[11px] tracking-[0.25em] text-soft">{copy.scroll}</span>
-          <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-coral to-transparent" />
+      <span
+        ref={label}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 z-20 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[0.9375rem] font-medium text-white opacity-0 transition-opacity duration-200"
+      />
+
+      <div className="absolute inset-x-0 bottom-0 z-20">
+        <div className="shell flex flex-col-reverse gap-5 pb-6 sm:flex-row sm:items-center sm:gap-7 lg:gap-9 lg:pb-9">
+          {/* On a phone the corner belongs to the chat button. */}
+          <div className="flex items-center gap-2.5 max-sm:pr-[4.75rem]">
+            <Button href="/contact" tone="coral" className="max-sm:flex-1">
+              {copy.start}
+            </Button>
+            <Button href="/portfolio" tone="line" className="bg-white/70 max-sm:hidden">
+              {copy.work}
+            </Button>
+          </div>
+          {/* The page's heading is the line people search for. The big words
+              above make the same promise, one thing at a time. */}
+          <div className="max-w-[31rem] text-[0.9375rem] leading-snug max-lg:sm:pr-16">
+            <h1 className="font-medium text-paper">{copy.h1}</h1>
+            <p className="mt-1 hidden text-muted md:block">{copy.sub}</p>
+          </div>
+          <div className="ml-auto hidden items-center gap-3 pr-48 text-[0.9375rem] text-muted xl:flex">
+            <span className="whitespace-nowrap">{copy.hint}</span>
+            <PauseButton />
+          </div>
         </div>
       </div>
     </section>

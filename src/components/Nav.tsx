@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { LangToggle } from "./LangToggle";
-import { scrollToTop } from "./providers/SmoothScroll";
+import { Logo } from "./ui/Logo";
+import { scrollToTop, setScrollLocked } from "./providers/SmoothScroll";
 import { useLang } from "@/i18n";
 
 const LINKS = {
@@ -16,6 +16,7 @@ const LINKS = {
     { href: "/services", label: "Services" },
     { href: "/team", label: "Team" },
     { href: "/free-audit", label: "Free audit" },
+    { href: "/ai-assistants", label: "AI assistants", fresh: true },
     { href: "/contact", label: "Contact" },
   ],
   ms: [
@@ -24,164 +25,148 @@ const LINKS = {
     { href: "/services", label: "Perkhidmatan" },
     { href: "/team", label: "Pasukan" },
     { href: "/free-audit", label: "Audit percuma" },
+    { href: "/ai-assistants", label: "Pembantu AI", fresh: true },
     { href: "/contact", label: "Hubungi" },
   ],
 };
 
-const CTA = { en: "Start a project", ms: "Mulakan projek" };
-
-const TAGLINE = {
-  en: "Building Your Digital Future",
-  ms: "Membina Masa Depan Digital Anda",
+const COPY = {
+  en: { cta: "Start a project", open: "Open the menu", close: "Close the menu", tagline: "Building your digital future", fresh: "new" },
+  ms: { cta: "Mulakan projek", open: "Buka menu", close: "Tutup menu", tagline: "Membina masa depan digital anda", fresh: "baharu" },
 };
 
+/**
+ * A bar that floats over the page instead of being part of it, so it reads the
+ * same over white, navy and orange.
+ */
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { lang } = useLang();
   const links = LINKS[lang];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const copy = COPY[lang];
 
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    setScrollLocked(open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // "/" would prefix match every route, so home needs an exact test.
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-  // Home always lands at the top, even when you are already on the homepage.
+  // "/" would match every route, so home needs an exact test.
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const onHome = (href: string) => (href === "/" ? () => scrollToTop() : undefined);
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[100] transition-[background-color,border-color,backdrop-filter,box-shadow] duration-500 ${
-          scrolled && !open
-            ? "border-b border-paper/[0.06] bg-void/80 shadow-[0_10px_40px_-20px_rgba(8,29,56,0.2)] backdrop-blur-xl"
-            : "border-b border-transparent"
-        }`}
-      >
-        <nav className="mx-auto flex h-[80px] max-w-[1600px] items-center justify-between px-6 lg:h-[96px] lg:px-12">
-          {/* items-start is load-bearing: a stretched flex item would force the
-              logo to the tagline's width and distort it */}
-          <Link
-            href="/"
-            onClick={() => scrollToTop()}
-            className="flex flex-col items-start justify-center gap-1.5"
-            aria-label="Imsuya Global"
-          >
-            <Image
-              src="/brand/logo.png"
-              alt="Imsuya Global"
-              width={450}
-              height={100}
-              priority
-              className="h-9 w-auto lg:h-[42px]"
-            />
-            {/* Short enough now to hold its place on a phone too. */}
-            <span className="block font-mono text-[8px] font-medium leading-none tracking-[0.14em] text-soft sm:text-[10px] sm:tracking-[0.18em]">
-              {TAGLINE[lang]}
-            </span>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] px-3 pt-3 lg:px-5 lg:pt-4">
+        <nav
+          aria-label={lang === "en" ? "Main" : "Utama"}
+          className={`pointer-events-auto mx-auto flex h-[62px] max-w-[1480px] items-center justify-between gap-4 rounded-full pl-5 pr-2.5 transition-colors duration-300 lg:h-[66px] lg:pl-7 ${
+            open ? "bg-transparent" : "bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_0_0_1px_rgba(8,29,56,0.07),0_18px_40px_-24px_rgba(8,29,56,0.35)] backdrop-blur-xl backdrop-saturate-150"
+          }`}
+        >
+          <Link href="/" onClick={() => scrollToTop()} aria-label="Imsuya Global" className="shrink-0">
+            <Logo tone={open ? "white" : "navy"} className="h-[27px] lg:h-[30px]" />
           </Link>
 
-          {/*
-            Six links, the language toggle and the button need about 1,260px
-            in Bahasa Malaysia at this gap, so the row starts at xl and
-            smaller screens use the full-screen menu.
-          */}
-          <div className="hidden items-center gap-5 xl:flex 2xl:gap-8">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={onHome(l.href)}
-                className={`text-eyebrow transition-colors duration-300 hover:text-coral ${
-                  isActive(l.href) ? "text-coral" : "text-muted"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-            <LangToggle />
-            <Link
-              href="/contact"
-              className="border border-paper/20 px-5 py-2.5 text-eyebrow text-paper transition-all duration-300 hover:border-coral hover:bg-coral hover:text-black"
-            >
-              {CTA[lang]}
-            </Link>
+          <div className="hidden items-center lg:flex">
+            {links.map((l) => {
+              const active = isActive(l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={onHome(l.href)}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative whitespace-nowrap rounded-full px-3 py-2.5 text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors duration-200 xl:px-4 ${
+                    active ? "text-paper" : "text-muted hover:text-paper"
+                  }`}
+                >
+                  {l.label}
+                  {"fresh" in l && l.fresh && !active && (
+                    <>
+                      <span aria-hidden className="absolute right-1 top-2 size-1.5 rounded-full bg-coral xl:right-2" />
+                      <span className="sr-only"> ({copy.fresh})</span>
+                    </>
+                  )}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden
+                      className="absolute inset-x-3 bottom-1 h-[3px] rounded-full bg-coral xl:inset-x-4"
+                      transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
 
-          <button
-            onClick={() => setOpen(!open)}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            <span className={`h-px w-6 bg-paper transition-transform duration-300 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
-            <span className={`h-px w-6 bg-paper transition-transform duration-300 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
-          </button>
+          <div className="flex items-center gap-2">
+            <LangToggle className={open ? "hidden" : "hidden sm:flex"} />
+            <Link
+              href="/contact"
+              className={`btn btn-navy hidden !min-h-[46px] !px-5 !py-2 !text-[0.9375rem] ${open ? "" : "xl:inline-flex"}`}
+            >
+              {copy.cta}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              className={`flex size-[46px] items-center justify-center rounded-full lg:hidden ${open ? "bg-white text-navy" : "bg-navy text-white"}`}
+              aria-label={open ? copy.close : copy.open}
+              aria-expanded={open}
+              aria-controls="site-menu"
+            >
+              <span aria-hidden className="relative block h-3.5 w-5">
+                <span className={`absolute inset-x-0 top-0.5 h-[2.5px] rounded-full bg-current transition-transform duration-300 ${open ? "translate-y-[4px] rotate-45" : ""}`} />
+                <span className={`absolute inset-x-0 bottom-0.5 h-[2.5px] rounded-full bg-current transition-transform duration-300 ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
+              </span>
+            </button>
+          </div>
         </nav>
       </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-[99] flex flex-col justify-center bg-void px-8 xl:hidden"
+            id="site-menu"
+            initial={{ clipPath: "circle(0% at calc(100% - 46px) 43px)" }}
+            animate={{ clipPath: "circle(150% at calc(100% - 46px) 43px)" }}
+            exit={{ clipPath: "circle(0% at calc(100% - 46px) 43px)" }}
+            transition={{ duration: 0.55, ease: [0.77, 0, 0.175, 1] }}
+            className="fixed inset-0 z-[99] flex flex-col overflow-y-auto bg-navy px-6 pb-8 pt-28 text-white lg:hidden"
           >
-            <nav className="flex flex-col gap-2">
-              {links.map((l, i) => (
-                <motion.div
-                  key={l.href}
-                  initial={{ y: 40, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.08 * i + 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <Link
-                    href={l.href}
-                    onClick={onHome(l.href)}
-                    className="text-display block py-3 text-4xl uppercase"
-                  >
-                    {l.label}
-                  </Link>
-                </motion.div>
-              ))}
-              <motion.div
-                initial={{ y: 40, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.45, duration: 0.5 }}
-                className="mt-8 flex items-center gap-8"
-              >
+            <nav aria-label={lang === "en" ? "Menu" : "Menu"} className="flex flex-col">
+              {links.map((l) => (
                 <Link
-                  href="/contact"
-                  className="bg-coral px-8 py-4 text-sm font-bold uppercase tracking-wide text-black"
+                  key={l.href}
+                  href={l.href}
+                  onClick={onHome(l.href)}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`flex items-center gap-3 py-2 text-[clamp(1.9rem,9vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.04em] ${
+                    isActive(l.href) ? "text-coral" : ""
+                  }`}
                 >
-                  {CTA[lang]}
+                  {l.label}
+                  {"fresh" in l && l.fresh && <span className="rounded-full bg-coral px-2.5 py-1 text-[0.8125rem] font-bold leading-none tracking-normal text-navy">{copy.fresh}</span>}
                 </Link>
-                <LangToggle />
-              </motion.div>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.55, duration: 0.5 }}
-                className="mt-10 max-w-xs font-mono text-[10px] leading-relaxed tracking-[0.1em] text-soft"
-              >
-                {TAGLINE[lang]}
-              </motion.p>
+              ))}
             </nav>
+            <div className="mt-auto flex flex-wrap items-center gap-4 pt-10">
+              <Link href="/contact" className="btn btn-coral">
+                {copy.cta}
+              </Link>
+              <LangToggle tone="white" />
+            </div>
+            <p className="mt-6 text-[0.9375rem] text-white/70">{copy.tagline}</p>
           </motion.div>
         )}
       </AnimatePresence>

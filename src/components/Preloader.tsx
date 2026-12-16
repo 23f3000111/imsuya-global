@@ -54,12 +54,12 @@ const fill = (p: LogoPart) => (p.color === "navy" ? "var(--paper)" : "var(--cora
  * logoParts.ts), and it plays the mark's own idea in reverse: pixels stream
  * in and are absorbed, the bracket draws, the G sweeps round, the seven
  * detached squares land in their places, then IMSUYA rises and GLOBAL opens
- * out between its rules. A progress line and counter run underneath, and the
- * whole panel lifts away on an orange edge.
+ * out between its rules. Then the panel lifts away and the page's own objects
+ * come down into the space it leaves.
  *
- * About 2.5s end to end. It only runs on a full page load, it is skipped
- * entirely under reduced motion, and a CSS failsafe clears it if the script
- * never runs so the site can never be left behind a white screen.
+ * About two seconds, once per visit: the script in the document head marks any
+ * later page load before it paints. It is skipped under reduced motion, and a
+ * CSS failsafe clears it if the script never runs.
  */
 export function Preloader() {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,16 +67,18 @@ export function Preloader() {
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const seen = document.documentElement.hasAttribute("data-loaded");
+      if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         markPreloaderLifted();
         setGone(true);
         return;
       }
-
-      const counter = ref.current!.querySelector<HTMLElement>(".pre-count");
-      const progress = { v: 0 };
+      try {
+        sessionStorage.setItem("imsuya-loaded", "1");
+      } catch {}
 
       const tl = gsap.timeline({ onComplete: () => setGone(true) });
+      tl.timeScale(1.2);
 
       tl
         // Pixels stream in from all round the frame and dissolve into the G.
@@ -155,22 +157,7 @@ export function Preloader() {
           { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.04 },
           1.05
         )
-        .fromTo(".pre-tagline", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.1)
 
-        // Progress runs the length of the build.
-        .to(
-          progress,
-          {
-            v: 100,
-            duration: 1.6,
-            ease: "power2.inOut",
-            onUpdate: () => {
-              if (counter) counter.textContent = String(Math.round(progress.v)).padStart(3, "0");
-            },
-          },
-          0
-        )
-        .fromTo(".pre-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power2.inOut" }, 0)
 
         // Hold a beat on the finished logo, then lift the whole panel away.
         // The logo rides the curtain up a little faster than the panel, so it
@@ -190,8 +177,6 @@ export function Preloader() {
       aria-hidden
       className="preloader fixed inset-0 z-[300] flex items-center justify-center bg-void"
     >
-      {/* A soft warm glow behind the mark — atmosphere, not a panel. */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_36%_at_50%_46%,rgba(240,78,35,0.07),transparent_70%)]" />
 
       <div className="pre-stage relative flex flex-col items-center">
         <div
@@ -282,20 +267,8 @@ export function Preloader() {
           })}
         </div>
 
-        {/* Progress: a hairline the width of the logo, and a counter. */}
-        <div className="mt-10 flex w-[clamp(260px,34vw,500px)] items-center gap-4">
-          <span className="relative block h-px flex-1 overflow-hidden bg-paper/10">
-            <span className="pre-bar absolute inset-0 origin-left bg-coral" style={{ transform: "scaleX(0)" }} />
-          </span>
-          <span className="pre-count font-mono text-[11px] tabular-nums tracking-[0.2em] text-soft">000</span>
-        </div>
-        <p className="pre-tagline mt-4 font-mono text-[10px] tracking-[0.32em] text-soft" style={{ opacity: 0 }}>
-          BUILDING YOUR DIGITAL FUTURE
-        </p>
       </div>
 
-      {/* The orange edge that leads the panel off the top of the screen. */}
-      <span className="absolute inset-x-0 bottom-0 block h-[3px] bg-coral" />
     </div>
   );
 }

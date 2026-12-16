@@ -47,6 +47,66 @@ export function MailIcon({ className = "" }: IconProps) {
   );
 }
 
+/** Line icons share one weight and round ends, to match the typeface. */
+const line = "size-5 shrink-0 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.1]";
+
+export function ArrowIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`${line} ${className}`}>
+      <path d="M4.500 12h15M13 5.500l6.500 6.500-6.500 6.500" />
+    </svg>
+  );
+}
+
+/** Opens somewhere else. */
+export function OutIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`${line} ${className}`}>
+      <path d="M7.500 16.500 17 7M9 6.500h8.500V15" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`${line} ${className}`}>
+      <path d="m5 12.800 4.600 4.600L19.200 7.200" />
+    </svg>
+  );
+}
+
+export function CrossIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`${line} ${className}`}>
+      <path d="M6.500 6.500l11 11M17.500 6.500l-11 11" />
+    </svg>
+  );
+}
+
+export function PhoneIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`${line} ${className}`}>
+      <path d="M8.300 4.300 5.800 4.900c-.800.200-1.300.900-1.200 1.700.800 6.800 6 12 12.800 12.800.800.100 1.500-.400 1.700-1.200l.600-2.500c.200-.700-.200-1.400-.800-1.700l-2.700-1.300c-.600-.300-1.300-.100-1.700.400l-.900 1.200a12 12 0 0 1-4.900-4.900l1.200-.900c.500-.400.700-1.100.400-1.700L9.900 5.100c-.300-.600-1-1-1.600-.800Z" />
+    </svg>
+  );
+}
+
+export function PlayIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`size-5 shrink-0 fill-current ${className}`}>
+      <path d="M7 4.800v14.400c0 1 1.100 1.600 1.900 1l11-7.200c.800-.500.800-1.600 0-2.100l-11-7.200c-.800-.500-1.900 0-1.900 1.100Z" />
+    </svg>
+  );
+}
+
+export function StopIcon({ className = "" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={`size-5 shrink-0 fill-current ${className}`}>
+      <rect x="6" y="6" width="12" height="12" rx="2" />
+    </svg>
+  );
+}
+
 /** Social marks keyed by the name used in `site.socials`. */
 export const SOCIAL_ICONS: Record<string, (p: IconProps) => React.ReactElement> = {
   Facebook: FacebookIcon,

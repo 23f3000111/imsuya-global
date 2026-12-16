@@ -2,18 +2,15 @@
 
 import Image from "next/image";
 import { clients, logoBox } from "@/data/clients";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { useLang } from "@/i18n";
 
 const COPY = {
   en: {
-    eyebrow: (n: string) => `Trusted by / ${n} brands`,
-    line: "From Kuala Lumpur to Mombasa — brands we have designed, built and produced for.",
+    line: (n: number) => `From Kuala Lumpur to Mombasa: ${n} brands we have designed, built and produced for.`,
     list: "Brands Imsuya Global has worked with",
   },
   ms: {
-    eyebrow: (n: string) => `Dipercayai oleh / ${n} jenama`,
-    line: "Dari Kuala Lumpur ke Mombasa — jenama yang telah kami reka, bina dan hasilkan.",
+    line: (n: number) => `Dari Kuala Lumpur ke Mombasa: ${n} jenama yang telah kami reka, bina dan hasilkan.`,
     list: "Jenama yang pernah bekerja dengan Imsuya Global",
   },
 };
@@ -31,7 +28,6 @@ const COPY = {
 export function ClientLogos({ className = "" }: { className?: string }) {
   const { lang } = useLang();
   const copy = COPY[lang];
-  const count = String(clients.length).padStart(2, "0");
 
   const row = (hidden: boolean) => (
     <ul
@@ -61,16 +57,12 @@ export function ClientLogos({ className = "" }: { className?: string }) {
   );
 
   return (
-    <section className={`relative border-y border-paper/[0.07] bg-void py-12 lg:py-14 ${className}`}>
-      <div className="mx-auto mb-9 flex max-w-[1600px] flex-col gap-3 px-6 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:px-12">
-        <Eyebrow variant="b">{copy.eyebrow(count)}</Eyebrow>
-        <p className="max-w-md text-sm leading-relaxed text-muted">{copy.line}</p>
-      </div>
-
-      {/* Feathered at both ends so logos slide in and out rather than being
-          cut off by the edge of the window. */}
-      <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:[mask-image:none]">
-        <div className="flex w-max motion-safe:animate-[marquee_48s_linear_infinite] motion-safe:group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:justify-center motion-reduce:px-6">
+    <section className={`overflow-hidden py-14 lg:py-20 ${className}`}>
+      <p className="shell mb-10 text-center text-[1.0625rem] text-muted lg:mb-12">{copy.line(clients.length)}</p>
+      {/* Feathered at both ends, so a logo slides in and out instead of being
+          cut off by the window. */}
+      <div className="group [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none]">
+        <div className="flex w-max motion-safe:animate-[marquee_52s_linear_infinite] motion-safe:group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:justify-center motion-reduce:px-6">
           {row(false)}
           {row(true)}
         </div>
