@@ -184,7 +184,7 @@ export function FreeAuditBody() {
             <AuditForm site={site} onSite={setSite} />
           </div>
 
-          <aside className="flex flex-col gap-10 lg:col-span-5 lg:pl-6">
+          <div className="flex flex-col gap-10 lg:col-span-5 lg:pl-6">
             <div>
               <h3 className="display-4">{copy.checksLabel}</h3>
               <ul className="mt-5 flex flex-col">
@@ -216,7 +216,7 @@ export function FreeAuditBody() {
                 </Link>
               </p>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
     </>
