@@ -17,7 +17,6 @@ export type Assistant = {
   /** Two lines; the second carries the orange. */
   title: { en: string[]; ms: string[] };
   body: L10n;
-  soon?: boolean;
 };
 
 export const assistants: Assistant[] = [
@@ -42,7 +41,6 @@ export const assistants: Assistant[] = [
   {
     id: "yara",
     name: "Yara",
-    soon: true,
     title: { en: ["Just ask", "your business."], ms: ["Tanya sahaja", "perniagaan anda."] },
     body: {
       en: "Everything Maya does, plus a voice for you. Ask Yara how today went and she checks your own records and tells you, with no dashboard to dig through.",
@@ -51,8 +49,8 @@ export const assistants: Assistant[] = [
   },
 ];
 
-/** The comparison. A value of "soon" is Yara's own page. */
-export const compare: { label: L10n; has: Record<AssistantId, boolean | "soon"> }[] = [
+/** The comparison. "request" is something we add for the clients who ask for it. */
+export const compare: { label: L10n; has: Record<AssistantId, boolean | "request"> }[] = [
   {
     label: { en: "Answers every phone call, day and night", ms: "Menjawab setiap panggilan telefon, siang dan malam" },
     has: { zuri: true, maya: true, yara: true },
@@ -62,8 +60,9 @@ export const compare: { label: L10n; has: Record<AssistantId, boolean | "soon"> 
     has: { zuri: true, maya: true, yara: true },
   },
   {
+    // Not in the demos: built in for a client who wants it (owner, 16 Dec 2026).
     label: { en: "Calls your customers for you", ms: "Menelefon pelanggan bagi pihak anda" },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: "request", maya: "request", yara: "request" },
   },
   {
     label: {
@@ -97,7 +96,7 @@ export const compare: { label: L10n; has: Record<AssistantId, boolean | "soon"> 
   },
   {
     label: { en: "Answers your own questions, out loud", ms: "Menjawab soalan anda sendiri, dengan suara" },
-    has: { zuri: false, maya: false, yara: "soon" },
+    has: { zuri: false, maya: false, yara: true },
   },
 ];
 

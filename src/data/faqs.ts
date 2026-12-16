@@ -225,16 +225,24 @@ export const faqs: Faq[] = [
     topic: "assistants",
     q: { en: "What is an AI receptionist?", ms: "Apakah itu penyambut tetamu AI?" },
     a: {
-      en: "An AI receptionist is software that answers your business's phone and messages in a natural voice, day and night. Imsuya Global's two, Zuri and Maya, answer questions about your services and prices, check who is free, and book, move or cancel appointments while the customer is still there. Everything they do is logged in a dashboard.",
-      ms: "Penyambut tetamu AI ialah perisian yang menjawab telefon dan mesej perniagaan anda dengan suara semula jadi, siang dan malam. Dua daripada Imsuya Global, Zuri dan Maya, menjawab soalan tentang perkhidmatan dan harga anda, menyemak siapa yang lapang, dan menempah, mengubah atau membatalkan janji temu semasa pelanggan masih di situ. Semua yang mereka lakukan direkodkan dalam papan pemuka.",
+      en: "An AI receptionist is software that answers your business's phone and messages in a natural voice, day and night. Imsuya Global makes three: Zuri, Maya and Yara. They answer questions about your services and prices, check who is free, and book, move or cancel appointments while the customer is still there. Everything they do is logged in a dashboard.",
+      ms: "Penyambut tetamu AI ialah perisian yang menjawab telefon dan mesej perniagaan anda dengan suara semula jadi, siang dan malam. Imsuya Global membina tiga: Zuri, Maya dan Yara. Mereka menjawab soalan tentang perkhidmatan dan harga anda, menyemak siapa yang lapang, dan menempah, mengubah atau membatalkan janji temu semasa pelanggan masih di situ. Semua yang mereka lakukan direkodkan dalam papan pemuka.",
     },
   },
   {
     topic: "assistants",
-    q: { en: "What is the difference between Zuri and Maya?", ms: "Apakah perbezaan antara Zuri dan Maya?" },
+    q: { en: "What is the difference between Zuri, Maya and Yara?", ms: "Apakah perbezaan antara Zuri, Maya dan Yara?" },
     a: {
-      en: "Zuri looks after your phone. Maya does everything Zuri does and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews, and updates the tools you already use, such as your CRM and calendar. If most of your customers call, Zuri is enough; if they message, choose Maya.",
-      ms: "Zuri menjaga telefon anda. Maya melakukan semua yang Zuri lakukan dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google, serta mengemas kini alat yang anda sudah guna, seperti CRM dan kalendar. Jika kebanyakan pelanggan anda menelefon, Zuri sudah memadai; jika mereka menghantar mesej, pilih Maya.",
+      en: "Zuri looks after your phone. Maya does everything Zuri does and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews, and updates the tools you already use, such as your CRM and calendar. Yara does everything Maya does and also answers you: ask her out loud how the day went and she reads it from your own records. If most of your customers call, Zuri is enough. If they message, choose Maya. If you want to talk to your own dashboard too, choose Yara.",
+      ms: "Zuri menjaga telefon anda. Maya melakukan semua yang Zuri lakukan dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google, serta mengemas kini alat yang anda sudah guna, seperti CRM dan kalendar. Yara melakukan semua yang Maya lakukan dan turut menjawab anda: tanya dia bagaimana hari anda dan dia membacanya daripada rekod anda sendiri. Jika kebanyakan pelanggan anda menelefon, Zuri sudah memadai. Jika mereka menghantar mesej, pilih Maya. Jika anda juga mahu berbual dengan papan pemuka anda, pilih Yara.",
+    },
+  },
+  {
+    topic: "assistants",
+    q: { en: "Can she call my customers too?", ms: "Bolehkah dia menelefon pelanggan saya juga?" },
+    a: {
+      en: "Yes, on request. She answers your calls as standard. If you also want her to call your customers, we build that in for you. Tell us who she should call and what about when you book a demo.",
+      ms: "Ya, atas permintaan. Menjawab panggilan anda adalah fungsi standardnya. Jika anda juga mahu dia menelefon pelanggan anda, kami bina fungsi itu untuk anda. Beritahu kami siapa yang perlu dihubungi dan tentang apa semasa menempah demo.",
     },
   },
   {
@@ -263,10 +271,10 @@ export const faqs: Faq[] = [
   },
   {
     topic: "assistants",
-    q: { en: "When will Yara be ready?", ms: "Bilakah Yara akan siap?" },
+    q: { en: "How do I get one for my business?", ms: "Bagaimana saya boleh mendapatkannya untuk perniagaan saya?" },
     a: {
-      en: "Yara is in development. She is the next version of Maya, with a page of the dashboard you can talk to: ask how the day went and she checks your records and answers. Tell us you're interested and we'll let you know as soon as you can try her.",
-      ms: "Yara sedang dibangunkan. Dia ialah versi seterusnya bagi Maya, dengan satu halaman papan pemuka yang boleh anda ajak berbual: tanya bagaimana hari anda dan dia menyemak rekod anda lalu menjawab. Beritahu kami jika anda berminat dan kami akan maklumkan sebaik sahaja anda boleh mencubanya.",
+      en: "Book a demo or message us on WhatsApp. We set her up with your own services, prices, team and opening hours. If you need something extra, such as calls out to your customers, tell us and we build it in.",
+      ms: "Tempah demo atau hantar mesej kepada kami di WhatsApp. Kami menyediakannya dengan perkhidmatan, harga, pasukan dan waktu operasi anda sendiri. Jika anda perlukan sesuatu yang tambahan, seperti panggilan keluar kepada pelanggan anda, beritahu kami dan kami akan membinanya.",
     },
   },
 ];

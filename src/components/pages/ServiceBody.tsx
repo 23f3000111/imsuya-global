@@ -45,7 +45,7 @@ const COPY = {
     allProjects: "See all projects",
     ready: ["Ready when", "you are."],
     cta: "Start this project",
-    assistants: "Meet Zuri and Maya",
+    assistants: "Meet the AI assistants",
     others: "Our other services",
   },
   ms: {
@@ -69,7 +69,7 @@ const COPY = {
     allProjects: "Lihat semua projek",
     ready: ["Sedia bila", "anda sedia."],
     cta: "Mulakan projek ini",
-    assistants: "Kenali Zuri dan Maya",
+    assistants: "Kenali pembantu AI",
     others: "Perkhidmatan kami yang lain",
   },
 };

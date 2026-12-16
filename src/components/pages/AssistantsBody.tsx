@@ -40,12 +40,10 @@ const COPY = {
   en: {
     h1: "AI assistants that answer for your business",
     pick: "Choose an assistant",
-    soon: "Soon",
     demo: "Book a free demo",
     call: "Hear her take a call",
     hear: "Hear Maya",
     stop: "Stop",
-    ready: "Tell me when she's ready",
     ask: "Ask her something",
     faq: ["Before you", "take one on."],
     end: ["Stop missing", "calls."],
@@ -54,12 +52,10 @@ const COPY = {
   ms: {
     h1: "Pembantu AI yang menjawab bagi pihak perniagaan anda",
     pick: "Pilih seorang pembantu",
-    soon: "Akan datang",
     demo: "Tempah demo percuma",
     call: "Dengar dia menjawab",
     hear: "Dengar Maya",
     stop: "Berhenti",
-    ready: "Beritahu saya bila dia siap",
     ask: "Tanya dia sesuatu",
     faq: ["Sebelum anda", "mengambilnya."],
     end: ["Jangan terlepas", "panggilan lagi."],
@@ -171,7 +167,7 @@ export function AssistantsBody() {
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-2.5 lg:mt-7">
                   <Button href="/contact?about=assistants" tone={light ? "white" : "coral"}>
-                    {a.soon ? copy.ready : copy.demo}
+                    {copy.demo}
                   </Button>
                   {a.id === "zuri" && (
                     <button type="button" onClick={() => go("call")} className="btn btn-line bg-white max-sm:hidden">
@@ -234,15 +230,6 @@ export function AssistantsBody() {
                 }`}
               >
                 {a.name}
-                {a.soon && (
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[0.8125rem] font-semibold leading-tight tracking-normal text-navy max-sm:hidden ${
-                      a.id === id ? "bg-coral" : "bg-coral/25"
-                    }`}
-                  >
-                    {copy.soon}
-                  </span>
-                )}
               </button>
             ))}
           </div>

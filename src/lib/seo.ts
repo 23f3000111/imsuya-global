@@ -238,9 +238,7 @@ export function projectSchema(project: Project): Json {
  * here: nothing is marked up as on offer until it is.
  */
 export function assistantsSchema(): Json[] {
-  return assistants
-    .filter((a) => !a.soon)
-    .map((a) => ({
+  return assistants.map((a) => ({
       "@type": "Service",
       "@id": `${absoluteUrl("/ai-assistants")}#${a.id}`,
       name: `${a.name}, AI receptionist`,

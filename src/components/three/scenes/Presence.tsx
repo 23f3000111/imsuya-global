@@ -10,7 +10,7 @@ import { Orb, type OrbTone } from "../objects/Orb";
 
 /*
  * A voice in a room: the orb, with instrument rings turning round it if asked.
- * Used for Yara, who isn't out yet, and for the assistants on the home page.
+ * Used for Yara, and for the assistants on the home page.
  */
 
 const ring = (radius: number, arc: number, start: number, thick: number) => new THREE.RingGeometry(radius, radius + thick, 160, 1, start, arc);

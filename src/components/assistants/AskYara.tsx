@@ -15,20 +15,18 @@ const Presence = dynamic(() => import("@/components/three/scenes/Presence").then
 
 const COPY = {
   en: {
-    soon: "Coming soon",
     lines: ["Meet Yara.", "Ask her anything."],
-    body: "Yara is the next version of Maya, with one new page in the dashboard: the one you talk to. No menus and no reports. You ask, she checks your records, and she tells you.",
+    body: "Yara is Maya with a voice for you. Her dashboard has a page you talk to, with no menus and no reports. You ask, she checks your records, and she tells you.",
     try: "Try a question",
     sample: "A preview, answered from the sample salon above.",
-    cta: "Tell me when Yara is ready",
+    cta: "Book a free demo",
   },
   ms: {
-    soon: "Akan datang",
     lines: ["Kenali Yara.", "Tanya dia apa sahaja."],
-    body: "Yara ialah versi seterusnya bagi Maya, dengan satu halaman baharu dalam papan pemuka: halaman yang anda ajak berbual. Tiada menu dan tiada laporan. Anda bertanya, dia menyemak rekod anda, dan dia memberitahu anda.",
+    body: "Yara ialah Maya dengan suara untuk anda. Papan pemukanya mempunyai halaman yang boleh anda ajak berbual, tanpa menu dan tanpa laporan. Anda bertanya, dia menyemak rekod anda, dan dia memberitahu anda.",
     try: "Cuba satu soalan",
     sample: "Pratonton, dijawab daripada salon contoh di atas.",
-    cta: "Beritahu saya bila Yara siap",
+    cta: "Tempah demo percuma",
   },
 };
 
@@ -93,8 +91,7 @@ export function AskYara() {
     <section ref={host} id="yara" className="stage-host relative overflow-hidden bg-navy text-white">
       <div className="shell relative grid min-h-[max(38rem,100svh)] items-center gap-x-10 py-20 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:py-24">
         <div className="relative z-10">
-          <p className="inline-flex rounded-full bg-coral px-4 py-1.5 text-[1rem] font-semibold text-navy">{copy.soon}</p>
-          <Headline lines={copy.lines} className="display-2 mt-5" />
+          <Headline lines={copy.lines} className="display-2" />
           <p className="mt-6 max-w-[34rem] text-[1.125rem] leading-normal text-white/80">{copy.body}</p>
 
           <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label={copy.try}>

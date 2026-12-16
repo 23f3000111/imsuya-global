@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/ai-assistants",
   title: "AI Assistants · AI Receptionist for Calls, Chats & Bookings",
   description:
-    "Meet Zuri and Maya, Imsuya Global's AI receptionists in Malaysia. They answer every call, day and night, book appointments and log it all in one dashboard. Maya also answers WhatsApp, Instagram, Messenger and website chat.",
+    "Meet Zuri, Maya and Yara, Imsuya Global's AI receptionists in Malaysia. They answer every call, day and night, book appointments and log it all in one dashboard. Maya and Yara also answer WhatsApp, Instagram, Messenger and website chat.",
 });
 
 export default function AssistantsPage() {

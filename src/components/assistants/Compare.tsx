@@ -1,13 +1,35 @@
 "use client";
 
 import { assistants, compare, type AssistantId } from "@/data/assistants";
+import { whatsappLink } from "@/data/site";
+import { Button } from "@/components/ui/Button";
 import { CheckIcon } from "@/components/ui/Icons";
 import { Headline } from "@/components/ui/Headline";
 import { useLang, useT } from "@/i18n";
 
 const COPY = {
-  en: { lines: ["Pick the one", "you need."], does: "What she does", now: "Available now", soon: "Coming soon", yes: "Yes", no: "No" },
-  ms: { lines: ["Pilih yang", "anda perlukan."], does: "Apa yang dia lakukan", now: "Tersedia", soon: "Akan datang", yes: "Ya", no: "Tidak" },
+  en: {
+    lines: ["Pick the one", "you need."],
+    does: "What she does",
+    yes: "Yes",
+    no: "No",
+    request: "On request",
+    note: "All three are available for your business. We set yours up with your own services, prices and opening hours, and build in calls to your customers if you want them.",
+    demo: "Book a free demo",
+    chat: "Chat on WhatsApp",
+    hello: "Hi Imsuya Global, I'd like to know more about your AI assistants.",
+  },
+  ms: {
+    lines: ["Pilih yang", "anda perlukan."],
+    does: "Apa yang dia lakukan",
+    yes: "Ya",
+    no: "Tidak",
+    request: "Atas permintaan",
+    note: "Ketiga-tiganya tersedia untuk perniagaan anda. Kami menyediakannya dengan perkhidmatan, harga dan waktu operasi anda sendiri, dan membina fungsi menelefon pelanggan jika anda mahu.",
+    demo: "Tempah demo percuma",
+    chat: "Sembang di WhatsApp",
+    hello: "Hai Imsuya Global, saya ingin tahu lebih lanjut tentang pembantu AI anda.",
+  },
 };
 
 const IDS: AssistantId[] = ["zuri", "maya", "yara"];
@@ -35,9 +57,6 @@ export function Compare() {
               return (
                 <th key={id} role="columnheader" scope="col" className="pb-4 text-center lg:w-[15%] lg:pb-6">
                   <span className="block text-[1.5rem] font-semibold leading-none tracking-[-0.04em] lg:text-[2.25rem]">{a.name}</span>
-                  <span className={`mt-1.5 block text-[0.8125rem] font-medium leading-tight lg:text-[0.9375rem] ${a.soon ? "text-[#b8330c]" : "text-muted"}`}>
-                    {a.soon ? copy.soon : copy.now}
-                  </span>
                 </th>
               );
             })}
@@ -53,14 +72,12 @@ export function Compare() {
                 const has = row.has[id];
                 return (
                   <td key={id} role="cell" className="text-center align-middle max-lg:self-center">
-                    {has ? (
-                      <span
-                        className={`mx-auto flex size-9 items-center justify-center rounded-full ${
-                          has === "soon" ? "text-[#b8330c] shadow-[inset_0_0_0_2px_var(--coral)]" : "bg-navy text-white"
-                        }`}
-                      >
+                    {has === "request" ? (
+                      <span className="inline-block text-[0.9375rem] font-medium leading-tight lg:text-[1.0625rem]">{copy.request}</span>
+                    ) : has ? (
+                      <span className="mx-auto flex size-9 items-center justify-center rounded-full bg-navy text-white">
                         <CheckIcon className="!size-[1.15rem] ![stroke-width:2.8]" />
-                        <span className="sr-only">{has === "soon" ? copy.soon : copy.yes}</span>
+                        <span className="sr-only">{copy.yes}</span>
                       </span>
                     ) : (
                       <span className="mx-auto block h-[3px] w-4 rounded-full bg-navy/20">
@@ -74,6 +91,17 @@ export function Compare() {
           ))}
         </tbody>
       </table>
+      <div className="mt-10 flex flex-col gap-7 border-t border-line pt-8 lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14 lg:border-t-0 lg:pt-0">
+        <p className="max-w-[44rem] text-pretty text-[1.1875rem] leading-normal lg:text-[1.3125rem]">{copy.note}</p>
+        <div className="flex flex-wrap gap-2.5 lg:flex-nowrap">
+          <Button href="/contact?about=assistants" tone="coral">
+            {copy.demo}
+          </Button>
+          <Button href={whatsappLink(copy.hello)} external tone="line">
+            {copy.chat}
+          </Button>
+        </div>
+      </div>
     </section>
   );
 }

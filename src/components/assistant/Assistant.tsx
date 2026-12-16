@@ -38,7 +38,7 @@ const COPY = {
     suggestions: [
       { label: "What do you build?", value: "intent:services" },
       { label: "Show me your work", value: "intent:work" },
-      { label: "Who are Zuri and Maya?", value: "intent:assistants" },
+      { label: "Who are the AI assistants?", value: "intent:assistants" },
       { label: "How much does a website cost?", value: "intent:pricing" },
       { label: "I want to start a project", value: "intent:start" },
     ],
@@ -70,7 +70,7 @@ const COPY = {
     suggestions: [
       { label: "Apa yang anda bina?", value: "intent:services" },
       { label: "Tunjukkan kerja anda", value: "intent:work" },
-      { label: "Siapa Zuri dan Maya?", value: "intent:assistants" },
+      { label: "Siapa pembantu AI anda?", value: "intent:assistants" },
       { label: "Berapa kos sebuah laman web?", value: "intent:pricing" },
       { label: "Saya mahu mulakan projek", value: "intent:start" },
     ],
