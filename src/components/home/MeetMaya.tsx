@@ -40,11 +40,11 @@ export function MeetMaya() {
 
   return (
     // The panel before this one is navy, and this slides up over it.
-    <section ref={host} className="stage-host relative -mt-10 overflow-hidden rounded-t-[40px] bg-white lg:mt-0 lg:rounded-t-[64px]">
+    <section ref={host} className="stage-host relative z-10 -mt-10 overflow-hidden rounded-t-[40px] bg-white lg:-mt-16 lg:rounded-t-[64px]">
       <div className="shell relative grid items-center gap-10 py-20 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16 lg:py-28">
         <div ref={spot} aria-hidden className="mx-auto aspect-square w-[min(72vw,19rem)] lg:w-[min(100%,66svh)]" />
         <div className="relative z-10">
-          <Headline lines={copy.lines} accent={lang === "en" ? ["answers"] : ["menjawab"]} className="display-2" />
+          <Headline lines={copy.lines} accent={lang === "en" ? ["answers"] : ["menjawab"]} className="text-[clamp(2.7rem,min(5.9vw,12vh),6.75rem)] font-semibold leading-[0.97] tracking-[-0.05em]" />
           <p className="lede mt-6 max-w-[34rem]">{copy.body}</p>
           <div className="mt-8 flex flex-wrap gap-2.5">
             <Button href="/ai-assistants" tone="coral">

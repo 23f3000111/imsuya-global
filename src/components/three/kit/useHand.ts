@@ -134,7 +134,16 @@ export function useHand({
     const press = (e: PointerEvent) => {
       if (e.button !== 0 || control(e)) return;
       const g = find(e);
-      if (!g) return;
+      if (!g) {
+        // A near miss on the empty part of the page shouldn't sweep up the
+        // words next to it. Pressing on the words still selects them.
+        const t = e.target as HTMLElement;
+        if (e.pointerType === "mouse" && (t === el || t.getAttribute("aria-hidden") === "true")) {
+          e.preventDefault();
+          (document.activeElement as HTMLElement | null)?.blur?.();
+        }
+        return;
+      }
       const p = at(e, g.z);
       down = { x: e.clientX, y: e.clientY, t: performance.now(), pointer: e.pointerId, dx: g.x - p.x, dy: g.y - p.y, z: g.z };
       h.held = g.id;

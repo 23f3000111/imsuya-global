@@ -80,8 +80,8 @@ function Desk({
     return () => kept.forEach((t) => t.dispose());
   }, []);
 
-  const from = useMemo(() => get(pair.from), [pair.from]); // eslint-disable-line react-hooks/exhaustive-deps
-  const to = useMemo(() => get(pair.to), [pair.to]); // eslint-disable-line react-hooks/exhaustive-deps
+  const from = useMemo(() => get(pair.from), [pair.from]);  
+  const to = useMemo(() => get(pair.to), [pair.to]);  
 
   const hand = useHand({
     host,

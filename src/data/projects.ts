@@ -173,30 +173,3 @@ export const projects: Project[] = [
     url: "https://23f3000111.github.io/myfrenchfactory-website/option-b/",
   },
 ];
-
-/** Homepage shows five, reshuffled on every visit. */
-export const HOMEPAGE_PICKS = 5;
-
-function shuffled(list: Project[]): Project[] {
-  const pool = [...list];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool;
-}
-
-/**
- * Projects that already have a capture go into the hat first, so the homepage
- * never fills up with holding frames.
- */
-export function pickProjects(count: number, from: Project[] = projects): Project[] {
-  return [...shuffled(from.filter((p) => p.image)), ...shuffled(from.filter((p) => !p.image))]
-    .slice(0, count);
-}
-
-/** Stable server side selection, matched on the first client render. */
-export const defaultPicks: Project[] = [
-  ...projects.filter((p) => p.image),
-  ...projects.filter((p) => !p.image),
-].slice(0, HOMEPAGE_PICKS);

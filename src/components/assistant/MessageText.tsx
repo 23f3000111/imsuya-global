@@ -40,7 +40,7 @@ function safeHref(href: string): { href: string; internal: boolean } | null {
 function A({ href, children }: { href: string; children: ReactNode }) {
   const safe = safeHref(href);
   if (!safe) return <>{children}</>;
-  const cls = "font-medium text-coral underline decoration-coral/40 underline-offset-2 hover:decoration-coral";
+  const cls = "link font-medium text-paper";
   if (safe.internal) {
     return (
       <Link href={safe.href} className={cls}>
@@ -71,7 +71,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
     const key = `${keyBase}-${i++}`;
     if (token.startsWith("**")) {
       out.push(
-        <strong key={key} className="font-bold text-paper">
+        <strong key={key} className="font-semibold text-paper">
           {token.slice(2, -2)}
         </strong>
       );
@@ -138,7 +138,7 @@ export function MessageText({ text }: { text: string }) {
             <ul key={ri} className="my-1.5 space-y-1 first:mt-0 last:mb-0">
               {run.lines.map((l, li) => (
                 <li key={li} className="flex gap-2.5">
-                  <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 bg-coral" />
+                  <span aria-hidden className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-coral" />
                   <span>{inline(l.replace(BULLET, ""), `${ri}-${li}`)}</span>
                 </li>
               ))}
@@ -149,7 +149,7 @@ export function MessageText({ text }: { text: string }) {
           return (
             <ol
               key={ri}
-              className="my-1.5 list-decimal space-y-1 pl-5 first:mt-0 last:mb-0 marker:font-mono marker:text-xs marker:text-coral"
+              className="my-1.5 list-decimal space-y-1 pl-5 first:mt-0 last:mb-0 marker:font-medium marker:text-muted"
             >
               {run.lines.map((l, li) => (
                 <li key={li}>{inline(l.replace(NUMBER, ""), `${ri}-${li}`)}</li>

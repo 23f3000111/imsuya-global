@@ -191,7 +191,7 @@ function Liquid({
       );
     }
     s.drops = s.drops.slice(-DROPS);
-  }); // eslint-disable-line react-hooks/exhaustive-deps
+  });  
 
   const hand = useHand({
     host,

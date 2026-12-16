@@ -165,6 +165,11 @@ const en = {
   merch: (work: string) =>
     `Yes — merchandise is part of our **Digital Design** service: apparel, team kits, venue branding and packaging, designed and produced in-house. Recent work includes ${work}.`,
   seo: "Yes — SEO is built into every website we make, not sold as an extra: structured data, clean URLs, sitemaps, fast performance and answer-shaped content, so you're found on Google and in AI tools like ChatGPT and Google AI Overviews.",
+  assistants:
+    "We make two AI receptionists:\n- **Zuri** answers your phone day and night, books the appointment and logs every call in a dashboard.\n- **Maya** does all of that, and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews and updates the tools you already use.\n\n**Yara**, who answers your own questions out loud from your records, is coming soon. You can listen to Maya take a call on their page.",
+  assistantsPrice: "The price depends on your calls, your channels and the tools she connects to, so we quote it after a short demo.",
+  audit:
+    "Yes, it's free. Type your website's address and we check it the way your customers meet it, then email you a score and what to fix first in about 5 minutes.",
   bot: "I'm Imsuya Global's automated website assistant, not a person. I can answer common questions and pass your brief to the team. If you'd rather talk to someone, WhatsApp the team — a person will reply.",
   thanks: "You're welcome! Anything else I can help with?",
   bye: "Thanks for stopping by! Whenever you're ready, the team is one WhatsApp message away.",
@@ -298,6 +303,11 @@ const ms: Copy = {
   merch: (work) =>
     `Ya — barangan ialah sebahagian daripada perkhidmatan **Reka Bentuk Digital** kami: pakaian, kit pasukan, penjenamaan premis dan pembungkusan, direka dan dihasilkan secara dalaman. Antara kerja terkini: ${work}.`,
   seo: "Ya — SEO dibina dalam setiap laman web kami, bukan dijual sebagai tambahan: data berstruktur, URL yang kemas, peta laman, prestasi pantas dan kandungan berbentuk jawapan, supaya anda ditemui di Google dan dalam alat AI seperti ChatGPT dan Google AI Overviews.",
+  assistants:
+    "Kami membina dua penyambut tetamu AI:\n- **Zuri** menjawab telefon anda siang dan malam, menempah janji temu dan merekodkan setiap panggilan dalam papan pemuka.\n- **Maya** melakukan semua itu, dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google serta mengemas kini alat yang anda sudah guna.\n\n**Yara**, yang menjawab soalan anda sendiri dengan suara daripada rekod anda, akan datang tidak lama lagi. Anda boleh mendengar Maya menjawab panggilan di halaman mereka.",
+  assistantsPrice: "Harganya bergantung pada panggilan, saluran dan alat yang disambungkan, jadi kami beri sebut harga selepas demo ringkas.",
+  audit:
+    "Ya, ia percuma. Taip alamat laman web anda dan kami menyemaknya seperti pelanggan melihatnya, kemudian menghantar skor serta perkara yang perlu dibaiki dahulu melalui e-mel dalam kira-kira 5 minit.",
   bot: "Saya pembantu laman web automatik Imsuya Global, bukan manusia. Saya boleh menjawab soalan lazim dan menghantar taklimat anda kepada pasukan. Jika anda mahu bercakap dengan seseorang, WhatsApp pasukan kami — seorang ahli pasukan akan membalas.",
   thanks: "Sama-sama! Ada apa-apa lagi yang boleh saya bantu?",
   bye: "Terima kasih kerana singgah! Bila-bila masa anda bersedia, pasukan kami hanya satu mesej WhatsApp sahaja.",
@@ -387,6 +397,8 @@ type Intent =
   | "industries"
   | "merch"
   | "seo"
+  | "assistants"
+  | "audit"
   | "start"
   | "want";
 
@@ -496,6 +508,15 @@ const RULES: [Intent, RegExp, number][] = [
     /\b(merch|merchandise|apparel|t ?shirts?|tshirts?|tees|jerseys?|uniforms?|caps|hoodies?|packaging|souvenirs?|corporate gifts?|barangan|baju|pakaian|cenderamata|pembungkusan|hadiah korporat)\b/,
     3,
   ],
+  // Their names settle it; the general words only when nothing firmer matches,
+  // so "are you an AI assistant?" is still a question about this chat.
+  ["assistants", /\b(zuri|maya|yara)\b/, 7],
+  [
+    "assistants",
+    /\b(ai (phone |voice )?(assistants?|receptionists?)|receptionists?|voice (ai|agents?|bots?|assistants?)|phone (agents?|bots?|assistants?)|(answer|answers|answering|pick up) (my |our |the )?(phones?|calls?)|missed calls?|pembantu ai|penyambut tetamu|(jawab|menjawab) (panggilan|telefon)|panggilan (terlepas|tidak dijawab))\b/,
+    4,
+  ],
+  ["audit", /\b(audit|(check|review|test|score|semak) (my |our )?(web ?site|site|laman web))\b/, 5],
   ["seo", /\b(seo|geo|aeo|search engines?|google (ranking|search|results?)|rank(ing)? on google|found on google|ai overviews?)\b/, 3],
   [
     "start",
@@ -515,6 +536,8 @@ const PRIORITY: Intent[] = [
   "lang_en",
   "bot",
   "cancel",
+  "assistants",
+  "audit",
   "seo",
   "timeline",
   "pricing",
@@ -556,6 +579,8 @@ const INFO = new Set<Intent>([
   "industries",
   "merch",
   "seo",
+  "assistants",
+  "audit",
   "bot",
 ]);
 
@@ -1005,6 +1030,21 @@ function answer(intent: Intent, r: Composer, s: BrainState, ctx: Context, text: 
     }
     case "seo":
       seo(r, s, text);
+      break;
+    case "assistants": {
+      const yara = /\byara\b/.test(text) && !/\b(zuri|maya)\b/.test(text) && faqStarting("When will Yara be ready");
+      const price = /\b(price|prices|pricing|costs?|how much|charges?|fees?|rates?|harga|kos|berapa|caj)\b/.test(text);
+      const said = yara ? yara.a[r.lang] : c.assistants;
+      r.say(price ? `${said}\n\n${c.assistantsPrice}` : said)
+        .show({ kind: "links", links: [pageLink("/ai-assistants", r.lang)] })
+        .chips([chip(c.chip.start, "start:ai-products"), chip(c.chip.whatsapp, "intent:contact")]);
+      s.topic = "ai-products";
+      break;
+    }
+    case "audit":
+      r.say(c.audit)
+        .show({ kind: "links", links: [pageLink("/free-audit", r.lang)] })
+        .chips([chip(svcShort("website-design-development", r.lang), "svc:website-design-development"), chip(c.chip.start, "intent:start")]);
       break;
     case "bot":
       r.say(c.bot).show(contactAction(r.lang)).chips(basics(r.lang));

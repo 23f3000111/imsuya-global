@@ -1,0 +1,47 @@
+"use client";
+
+import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { Headline } from "@/components/ui/Headline";
+import { Button } from "@/components/ui/Button";
+import { useStill } from "@/lib/motion";
+import { useLang } from "@/i18n";
+import type { Hung } from "@/components/three/scenes/Hang";
+
+const Hang = dynamic(() => import("@/components/three/scenes/Hang").then((m) => m.Hang), { ssr: false });
+
+const COPY = {
+  en: { lines: ["This page", "isn't here."], body: "The link may be old, or the address mistyped. Give the logo a throw, then head back.", home: "Go to the home page", work: "See our work" },
+  ms: { lines: ["Halaman ini", "tiada di sini."], body: "Pautannya mungkin lama, atau alamatnya tersilap taip. Lontar logo ini, kemudian kembali.", home: "Ke laman utama", work: "Lihat kerja kami" },
+};
+
+const ITEMS: Hung[] = [{ id: "mark", kind: "mark", x: 0, y: 0, size: 0.72 }];
+
+export function NotFoundBody() {
+  const { lang } = useLang();
+  const copy = COPY[lang];
+  const still = useStill();
+  const host = useRef<HTMLElement>(null);
+  const spot = useRef<HTMLDivElement>(null);
+
+  return (
+    <section ref={host} className="stage-host relative overflow-hidden lg:h-svh lg:min-h-[580px]">
+      <div className="shell relative grid content-start gap-6 pb-24 pt-[6.5rem] lg:h-full lg:grid-cols-2 lg:content-center lg:items-center lg:gap-12 lg:pb-10 lg:pt-24">
+        <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.8] w-full max-w-[26rem] lg:order-2 lg:aspect-auto lg:h-[60svh] lg:max-w-none" />
+        <div className="relative z-10 lg:order-1">
+          <Headline as="h1" lines={copy.lines} className="display-2" />
+          <p className="lede mt-6 max-w-[30rem]">{copy.body}</p>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            <Button href="/" tone="coral">
+              {copy.home}
+            </Button>
+            <Button href="/portfolio" tone="line" className="bg-white/70">
+              {copy.work}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <Hang host={host} spot={spot} items={ITEMS} still={still} />
+    </section>
+  );
+}

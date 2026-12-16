@@ -22,6 +22,8 @@ export const PAGES: { path: string; label: L10n }[] = [
   ...services.map((s) => ({ path: `/services/${s.slug}`, label: s.short })),
   { path: "/portfolio", label: { en: "Our work", ms: "Kerja kami" } },
   { path: "/team", label: { en: "The team", ms: "Pasukan" } },
+  { path: "/ai-assistants", label: { en: "Meet the AI assistants", ms: "Kenali pembantu AI" } },
+  { path: "/free-audit", label: { en: "Free website audit", ms: "Audit laman web percuma" } },
   { path: "/contact", label: { en: "Contact", ms: "Hubungi" } },
   { path: "/contact#faq", label: { en: "FAQs", ms: "Soalan lazim" } },
 ];

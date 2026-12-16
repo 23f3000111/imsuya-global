@@ -123,6 +123,16 @@ body {
     padding-inline: clamp(1.25rem, 3.6vw, 3.5rem);
   }
 
+  /* On a service page the floating rail takes the left edge, so the content
+     moves over just enough to clear it, and not at all where the margin
+     already does. The inset is on the content, never on the section, so the
+     grounds still run edge to edge. */
+  @media (min-width: 1280px) {
+    .shell-rail {
+      padding-left: max(clamp(1.25rem, 3.6vw, 3.5rem), calc(6.75rem - max(0px, (100vw - 1560px) / 2)));
+    }
+  }
+
   /* ---------- buttons ---------- */
 
   .btn {

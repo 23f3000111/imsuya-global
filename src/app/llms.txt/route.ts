@@ -41,6 +41,11 @@ export function GET() {
       line(`- [${s.title.en}](${absoluteUrl(`/services/${s.slug}`)}): ${s.tagline.en}`)
     ),
     "",
+    "## Products",
+    "",
+    `- [AI assistants](${absoluteUrl("/ai-assistants")}): Zuri, an AI receptionist for the phone; Maya, who also answers WhatsApp, Instagram, Messenger and website chat; and Yara, coming soon.`,
+    `- [Free website audit](${absoluteUrl("/free-audit")}): type a website's address and get a score and a list of what to fix first by email, free.`,
+    "",
     "## Selected work",
     "",
     ...projects.map((p) =>

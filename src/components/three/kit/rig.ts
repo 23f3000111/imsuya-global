@@ -45,6 +45,15 @@ export class Rig {
     if (weight !== undefined) this.inv[i] = weight > 0 ? 1 / weight : 0;
   }
 
+  /** Move the whole thing at once, keeping its shape and its swing. */
+  shift(dx: number, dy: number, dz: number) {
+    const by = [dx, dy, dz];
+    for (let i = 0; i < this.p.length; i++) {
+      this.p[i] += by[i % 3];
+      this.q[i] += by[i % 3];
+    }
+  }
+
   /** Tie two points together. `give` lets a cord stretch a little like a spring. */
   link(a: number, b: number, len: number, give = 0) {
     this.links.push({ a, b, len, give });

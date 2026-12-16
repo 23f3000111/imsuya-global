@@ -70,27 +70,31 @@ export function Browser({
     };
   }, [width, height]);
 
-  const art = useMemo(
-    () => ({ front: screen(page(front.image, front.address)), back: screen(page(rear.image, rear.address)) }),
-    [front.image, front.address, rear.image, rear.address]
+  // Kept apart, so one side can be changed while the other is being looked at.
+  const artFront = useMemo(() => screen(page(front.image, front.address)), [front.image, front.address]);
+  const artBack = useMemo(() => screen(page(rear.image, rear.address)), [rear.image, rear.address]);
+  useEffect(
+    () => () => {
+      artFront.map?.dispose();
+      artFront.dispose();
+    },
+    [artFront]
   );
   useEffect(
     () => () => {
-      for (const m of [art.front, art.back]) {
-        m.map?.dispose();
-        m.dispose();
-      }
+      artBack.map?.dispose();
+      artBack.dispose();
     },
-    [art]
+    [artBack]
   );
 
   return (
     <group>
       <mesh geometry={shape.body} material={paint.white} castShadow />
-      <mesh geometry={shape.face} material={art.front} position-z={depth / 2 + 0.004} />
+      <mesh geometry={shape.face} material={artFront} position-z={depth / 2 + 0.004} />
       <mesh geometry={shape.face} material={paint.glass} position-z={depth / 2 + 0.008} />
       <group rotation-y={Math.PI}>
-        <mesh geometry={shape.face} material={art.back} position-z={depth / 2 + 0.004} />
+        <mesh geometry={shape.face} material={artBack} position-z={depth / 2 + 0.004} />
         <mesh geometry={shape.face} material={paint.glass} position-z={depth / 2 + 0.008} />
       </group>
       {/* The eye the cord is tied through. */}

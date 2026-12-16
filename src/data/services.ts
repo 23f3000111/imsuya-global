@@ -292,17 +292,3 @@ export const services: Service[] = [
     },
   },
 ];
-
-/**
- * Words inside a service heading that carry the brand orange. Matching is done
- * on the whole word, case insensitively, against the full `title`.
- */
-export const serviceAccent: Record<string, { en: string[]; ms: string[] }> = {
-  "website-design-development": { en: ["Development"], ms: ["Pembangunan"] },
-  "custom-web-applications": { en: ["Software"], ms: ["Perisian"] },
-  "ai-products": { en: ["Programme"], ms: ["Program"] },
-  "custom-digital-design": { en: ["Design"], ms: ["Digital"] },
-};
-
-// The homepage horizontal experience runs the full four, in list order.
-export const featuredSlugs = services.map((s) => s.slug);

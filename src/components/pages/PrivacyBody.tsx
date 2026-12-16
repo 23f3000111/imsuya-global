@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHero } from "@/components/ui/PageHero";
+import { Headline } from "@/components/ui/Headline";
 import { office, site } from "@/data/site";
 import { useLang } from "@/i18n";
 
@@ -16,9 +16,8 @@ type Part = { heading: string; paras?: string[]; points?: string[] };
 
 const UPDATED = { en: "30 November 2026", ms: "30 November 2026" };
 
-const COPY: Record<"en" | "ms", { eyebrow: string; lines: string[]; intro: string; parts: Part[]; address: string; updated: string }> = {
+const COPY: Record<"en" | "ms", { lines: string[]; intro: string; parts: Part[]; address: string; updated: string }> = {
   en: {
-    eyebrow: `Privacy notice / last updated ${UPDATED.en}`,
     lines: ["How we look after", "your data."],
     intro:
       "What we collect when you use our website, why, who else handles it, how long we keep it, and how to see, correct or delete it.",
@@ -114,7 +113,6 @@ const COPY: Record<"en" | "ms", { eyebrow: string; lines: string[]; intro: strin
     ],
   },
   ms: {
-    eyebrow: `Notis privasi / kemas kini terakhir ${UPDATED.ms}`,
     lines: ["Cara kami menjaga", "data anda."],
     intro:
       "Apa yang kami kumpul apabila anda menggunakan laman web kami, mengapa, siapa lagi yang mengendalikannya, berapa lama kami menyimpannya, dan cara melihat, membetulkan atau memadamnya.",
@@ -217,49 +215,46 @@ export function PrivacyBody() {
 
   return (
     <>
-      <PageHero eyebrow={copy.eyebrow} lines={copy.lines} intro={copy.intro} />
-
-      <section className="bg-void px-6 pb-24 lg:px-12 lg:pb-32">
-        <div className="relative z-10 mx-auto max-w-[1600px]">
-          <div className="max-w-3xl">
-            {copy.parts.map((part, i) => (
-              <section key={part.heading} className="border-t border-paper/[0.08] py-10">
-                <h2 className="text-display flex gap-5 text-2xl uppercase lg:text-3xl">
-                  <span className="pt-1 font-mono text-xs font-normal tracking-normal text-coral">{String(i + 1).padStart(2, "0")}</span>
-                  {part.heading}
-                </h2>
-                <div className="mt-6 flex flex-col gap-4 text-base leading-relaxed text-muted lg:pl-10">
-                  {part.paras?.map((p) => <p key={p}>{p}</p>)}
-                  {part.points && (
-                    <ul className="flex flex-col gap-3">
-                      {part.points.map((p) => (
-                        <li key={p} className="flex gap-3">
-                          <span aria-hidden className="mt-2.5 block size-1.5 shrink-0 bg-coral" />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {i === 0 && (
-                    <address className="not-italic font-mono text-xs leading-relaxed text-soft">
-                      <span className="mb-1 block">{copy.address}</span>
-                      {[site.name, ...office.lines].map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                      <a href={`mailto:${site.email}`} className="mt-1 block text-coral transition-opacity hover:opacity-70">
-                        {site.email}
-                      </a>
-                    </address>
-                  )}
-                </div>
-              </section>
-            ))}
-            <p className="border-t border-paper/[0.08] pt-8 font-mono text-xs text-soft">{copy.updated}</p>
-          </div>
-        </div>
+      <section className="shell pb-14 pt-36 lg:pb-24 lg:pt-52">
+        <Headline as="h1" lines={copy.lines} className="display-2" />
+        <p className="lede mt-7 max-w-[42rem]">{copy.intro}</p>
+        <p className="mt-5 text-[1.0625rem] text-soft">{copy.updated}</p>
       </section>
+
+      <div className="shell pb-24 lg:pb-36">
+        {copy.parts.map((part, i) => (
+          <section key={part.heading} className="grid gap-5 border-t border-line py-10 lg:grid-cols-12 lg:gap-16 lg:py-14">
+            <h2 className="display-4 lg:col-span-4">{part.heading}</h2>
+            <div className="flex max-w-[44rem] flex-col gap-4 text-pretty text-[1.0625rem] leading-relaxed lg:col-span-8">
+              {part.paras?.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              {part.points && (
+                <ul className="flex list-disc flex-col gap-3 pl-5 marker:text-coral">
+                  {part.points.map((p) => (
+                    <li key={p} className="pl-1.5">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i === 0 && (
+                <address className="not-italic text-muted">
+                  <span className="block">{copy.address}</span>
+                  {[site.name, ...office.lines].map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                  <a href={`mailto:${site.email}`} className="link mt-1 inline-flex min-h-11 items-center font-medium text-paper">
+                    {site.email}
+                  </a>
+                </address>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
     </>
   );
 }

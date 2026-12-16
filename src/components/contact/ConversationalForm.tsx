@@ -33,6 +33,7 @@ const COPY = {
     pressEnter: "or press Enter",
     back: "Back",
     step: (n: number, of: number) => `Question ${n} of ${of}`,
+    about: "about the AI assistants",
     thanks: (name: string) => `Thanks, ${name}. Send it our way.`,
     ready:
       "Your brief is ready. Deliver it on whichever channel you prefer. We reply within one business day.",
@@ -64,6 +65,7 @@ const COPY = {
     pressEnter: "atau tekan Enter",
     back: "Kembali",
     step: (n: number, of: number) => `Soalan ${n} daripada ${of}`,
+    about: "tentang pembantu AI",
     thanks: (name: string) => `Terima kasih, ${name}. Hantarkan kepada kami.`,
     ready:
       "Brief anda sedia. Hantar melalui saluran pilihan anda. Kami balas dalam satu hari bekerja.",
@@ -112,8 +114,17 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
     inputRef.current?.focus();
   }, [step]);
 
-  const total = copy.steps.length;
-  const current = copy.steps[step];
+  // Someone who pressed "book a demo" has already said what it is about, so
+  // that question is left out: /contact?about=assistants.
+  const [known, setKnown] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("about") === "assistants") setKnown(true);
+  }, []);
+  const steps = known ? copy.steps.filter((s) => s.key !== "service") : copy.steps;
+  const service = known ? copy.assistants : answers.service;
+
+  const total = steps.length;
+  const current = steps[step];
   const value = answers[current?.key as keyof Answers] ?? "";
   const canAdvance = value.trim().length > 0;
 
@@ -128,7 +139,7 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
       fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, lang }),
+        body: JSON.stringify({ ...answers, service, lang }),
       }).catch(() => {});
     }
   };
@@ -138,7 +149,7 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
     next();
   };
 
-  const summary = `${copy.waIntro}\n\n${copy.waName}: ${answers.name}\n${copy.waCompany}: ${answers.company}\n${copy.waInterest}: ${answers.service}\n\n${copy.waProject}: ${answers.details}`;
+  const summary = `${copy.waIntro}\n\n${copy.waName}: ${answers.name}\n${copy.waCompany}: ${answers.company}\n${copy.waInterest}: ${service}\n\n${copy.waProject}: ${answers.details}`;
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
     copy.mailSubject(answers.company || answers.name)
   )}&body=${encodeURIComponent(summary)}`;
@@ -163,7 +174,7 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
     <div className={`relative w-full max-w-[42rem] ${compact ? "min-h-[11.5rem]" : "min-h-[19rem]"}`}>
       <div className={`flex items-center gap-3 ${compact ? "mb-4" : "mb-7"}`}>
         <div aria-hidden className="flex gap-1.5">
-          {copy.steps.map((s, i) => (
+          {steps.map((s, i) => (
             <span
               key={s.key}
               className={`h-1.5 w-8 rounded-full transition-colors duration-300 ${
@@ -172,7 +183,7 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
             />
           ))}
         </div>
-        <span className={`text-[0.9375rem] ${quiet}`}>{done ? null : copy.step(step + 1, total)}</span>
+        <span className={`text-[0.9375rem] ${quiet}`}>{done ? null : `${copy.step(step + 1, total)}${known ? `, ${copy.about}` : ""}`}</span>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>

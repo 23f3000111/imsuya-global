@@ -12,7 +12,6 @@ import { Mark, type MarkHandle } from "../objects/Mark";
 import { Browser, BROWSER_RATIO } from "../objects/Browser";
 import { Phone } from "../objects/Phone";
 import { Orb } from "../objects/Orb";
-import { Pointer } from "../objects/Pointer";
 
 /*
  * The home page's sculpture: a balancing mobile of the things Imsuya makes.
@@ -24,7 +23,7 @@ export type MobileId = "brands" | "websites" | "software" | "assistants";
 
 type Thing = {
   kind: "thing";
-  id: MobileId | "pointer";
+  id: MobileId;
   cord: number;
   weight: number;
   size: number;
@@ -50,8 +49,6 @@ function measure(t: Thing): { rx: number; ry: number; drop: number } {
       return { rx: t.size * 0.25, ry: t.size / 2, drop: t.size / 2 + 0.14 };
     case "assistants":
       return { rx: t.size, ry: t.size, drop: t.size };
-    case "pointer":
-      return { rx: t.size * 0.42, ry: t.size * 0.55, drop: t.size * 0.42 };
   }
 }
 
@@ -84,7 +81,7 @@ const wide = (w: number): { root: Part; x: number; y: number } => {
 const tall = (w: number): { root: Part; x: number; y: number } => {
   const k = THREE.MathUtils.clamp(w / 4.7, 0.85, 1.5);
   return {
-    x: 0,
+    x: -0.06 * k,
     y: 3.5,
     root: {
       kind: "arm", cord: 2.6, span: 2.45 * k, rise: 0.4, yaw: 0,
@@ -93,7 +90,7 @@ const tall = (w: number): { root: Part; x: number; y: number } => {
         below: { kind: "thing", id: "software", cord: 0.22, weight: 0.8, size: 2.25 },
       },
       right: {
-        kind: "thing", id: "websites", cord: 0.16, weight: 1.35, size: 2.2 * k,
+        kind: "thing", id: "websites", cord: 0.16, weight: 1.35, size: 2 * k,
         below: { kind: "thing", id: "assistants", cord: 0.42, weight: 0.65, size: 0.56 * k },
       },
     },
@@ -226,6 +223,8 @@ function Sculpture({
   const hoist = useRef<Spring | null>(null);
   hoist.current ??= new Spring(still ? 0 : 9.5, 15, 4.1);
   const lowered = useRef(false);
+  /** Which rig has been raised, and by how much. */
+  const raised = useRef<{ rig: Rig | null; by: number }>({ rig: null, by: 0 });
 
   const armRefs = useRef<(THREE.Mesh | null)[]>([]);
   const armCords = useRef<(CordHandle | null)[]>([]);
@@ -241,7 +240,7 @@ function Sculpture({
     grips: () => grip.current,
     onPick: (i) => {
       const id = built.things[i]?.thing.id;
-      if (id && id !== "pointer") onPick(id);
+      if (id) onPick(id);
     },
     onLetGo: (i) => {
       const o = built.things[i]?.o;
@@ -263,12 +262,11 @@ function Sculpture({
       hoist.current!.value = still ? 0 : 9.5;
     } else if (!ready) hoist.current!.target = still ? 0 : 9.5;
     const lift = hoist.current!.advance(dt);
-    const root = built.points[built.anchor];
-    rig.place(built.anchor, root.x, root.y + lift, 0, 0);
-    if (Math.abs(lift) > 8) {
-      // Still above the frame: hold it together so it arrives in shape.
-      built.points.forEach((p, i) => rig.place(i, p.x, p.y + lift, 0));
-    }
+    // Lowered all in one piece. Moving only the top would outrun the rest on a
+    // slow frame, and the arms would turn over and tangle.
+    if (raised.current.rig !== rig) raised.current = { rig, by: 0 };
+    rig.shift(0, lift - raised.current.by, 0);
+    raised.current.by = lift;
 
     // Each arm drifts round its own balance point, slowly, and never so far
     // that one thing hides another.
@@ -362,7 +360,7 @@ function Sculpture({
     if (tag) {
       const b = h.over !== null && h.held === null ? built.things[h.over] : undefined;
       const id = b?.thing.id;
-      if (b && id && id !== "pointer") {
+      if (b && id) {
         v1.set(rig.x(b.o), rig.y(b.o) - b.ry - 0.12, rig.z(b.o)).project(camera);
         tag.textContent = labels[id];
         tag.style.opacity = "1";
@@ -381,8 +379,6 @@ function Sculpture({
         return <Phone height={t.size} />;
       case "assistants":
         return <Orb radius={t.size} tone="night" level={voice} />;
-      case "pointer":
-        return <Pointer size={t.size} />;
     }
   };
 
