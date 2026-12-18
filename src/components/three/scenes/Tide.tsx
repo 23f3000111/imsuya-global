@@ -5,14 +5,15 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { restHand, useHand, type Grip } from "../kit/useHand";
 import { Stage, VIEW } from "../kit/Stage";
-import { Orb, type OrbTone } from "../objects/Orb";
+import { PixelBot, type BotTone } from "../objects/PixelBot";
 
 /*
- * The assistants' header. Coloured liquid fills part of the page; choosing
- * another assistant sends it across, where it slops against the far side and
- * settles. The edge is a row of weights on springs, each tugging its
- * neighbours, so it moves the way a tray of water does, and a pointer dragged
- * through it leaves ripples.
+ * The assistants' header. Her colour fills part of the page as a field of
+ * squares; choosing another assistant sends it across, where it piles against
+ * the far side and settles. The edge is a row of weights on springs, each
+ * tugging its neighbours, so it sways, and a pointer dragged through it
+ * leaves a wave. Squares along the edge shrink and drift off the way the
+ * squares break away from the G.
  */
 
 export type Flow = {
@@ -21,7 +22,7 @@ export type Flow = {
   color: string;
   light: string;
   deep: string;
-  orb: OrbTone;
+  bot: BotTone;
 };
 
 const N = 40;
@@ -32,8 +33,9 @@ precision highp float;
 varying vec2 vUv;
 uniform float uEdge[${N}];
 uniform vec3 uDrop[${DROPS}];
-uniform float uSide; uniform float uAspect; uniform float uTall; uniform float uTime;
+uniform float uSide; uniform float uAspect; uniform float uTall; uniform float uTime; uniform float uRows;
 uniform vec3 uColor; uniform vec3 uLight; uniform vec3 uDeep;
+uniform vec3 uColor0; uniform vec3 uLight0; uniform vec3 uDeep0; uniform float uSwap;
 
 float edge(float y){
   float f=clamp(y,0.,1.)*float(${N - 1}); int i=int(floor(f)); float t=fract(f);
@@ -53,27 +55,40 @@ float field(vec2 uv){
   return d;
 }
 
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+
 void main(){
-  float d=field(vUv);
-  float px=fwidth(d);
-  float body=smoothstep(-px,px,d);
+  // The page as a grid of squares, each one in the colour or not.
+  vec2 P=vec2(vUv.x*uAspect,vUv.y)*uRows;
+  vec2 cell=floor(P);
+  vec2 local=fract(P)-.5;
+  vec2 mid=(cell+.5)/uRows; mid.x/=uAspect;
+  float d=field(mid);
+  float band=2.2/uRows;
+  float fill=smoothstep(-band,band*.6,d);
+  float n=hash(cell);
 
-  // Paper, with the soft shadow a thick liquid throws on it.
-  vec3 page=vec3(1.);
-  float near=field(vUv+vec2(-.010/uAspect,.018));
-  page=mix(page,vec3(.031,.114,.220),smoothstep(-.07,.03,near)*.2);
+  // At the edge the squares shrink and drift off, away from the colour.
+  vec2 away=uTall>.5?vec2(0.,-1.):vec2(uSide,0.);
+  float part=(1.-fill)*step(.02,fill);
+  vec2 off=away*part*(.25+.45*n)+vec2(sin(uTime*1.7+n*6.28),cos(uTime*1.3+n*4.))*.06*part;
+  vec2 qd=abs(local-off);
+  float inside=step(max(qd.x,qd.y),.5*fill-.035);
+  if(fill>.985) inside=1.;
 
-  // The liquid: slow broad light across it, a bright lip where it curves over.
-  float drift=sin(vUv.x*2.6+uTime*.21)*.5+sin(vUv.y*2.1-uTime*.17+vUv.x*1.4)*.5;
-  vec3 col=mix(uColor,uLight,smoothstep(.1,1.9,drift+vUv.y*.9)*.42);
-  col=mix(col,uDeep,smoothstep(.35,-.55,vUv.y+drift*.22)*.55);
-  float lip=exp(-pow((d-.017)/.0085,2.));
-  float shade=exp(-pow((d-.004)/.0065,2.));
-  col=mix(col,uDeep,shade*.4);
-  col+=mix(uLight*1.5,vec3(1.),.22)*lip*.34;
-  col+=uLight*exp(-max(d,0.)*16.)*.07;
+  // Light across it, worked out once per square, so it steps like pixels.
+  // A new colour arrives square by square, never as a blend of the two.
+  float now=step(hash(cell+17.3),uSwap);
+  vec3 c0=mix(uColor0,uColor,now); vec3 l0=mix(uLight0,uLight,now); vec3 d0=mix(uDeep0,uDeep,now);
+  float drift=sin(mid.x*2.6+uTime*.21)*.5+sin(mid.y*2.1-uTime*.17+mid.x*1.4)*.5;
+  vec3 col=mix(c0,l0,smoothstep(.1,1.9,drift+mid.y*.9)*.42);
+  col=mix(col,d0,smoothstep(.35,-.55,mid.y+drift*.22)*.55);
+  // A faint line between squares, so the field reads as squares.
+  float line=smoothstep(.465,.5,max(abs(local.x),abs(local.y)));
+  col=mix(col,d0,line*.16);
+  col=mix(col,l0*1.2,part*.35);
 
-  gl_FragColor=vec4(mix(page,col,body),1.);
+  gl_FragColor=vec4(mix(vec3(1.),col,inside),1.);
   #include <colorspace_fragment>
 }`;
 
@@ -118,9 +133,14 @@ function Liquid({
           uAspect: { value: 1 },
           uTall: { value: 0 },
           uTime: { value: 0 },
+          uRows: { value: 26 },
           uColor: { value: new THREE.Color(flow.color) },
           uLight: { value: new THREE.Color(flow.light) },
           uDeep: { value: new THREE.Color(flow.deep) },
+          uColor0: { value: new THREE.Color(flow.color) },
+          uLight0: { value: new THREE.Color(flow.light) },
+          uDeep0: { value: new THREE.Color(flow.deep) },
+          uSwap: { value: 1 },
         },
       }),
     [] // eslint-disable-line react-hooks/exhaustive-deps -- colours are eased in below
@@ -143,11 +163,9 @@ function Liquid({
     started: false,
   });
   const orb = useRef<THREE.Group>(null);
-  const tone = useRef<OrbTone>(flow.orb);
-  const colors = useMemo(
-    () => ({ c: new THREE.Color(flow.color), l: new THREE.Color(flow.light), d: new THREE.Color(flow.deep) }),
-    [] // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const tone = useRef<BotTone>(flow.bot);
+  const look = useRef({ x: 0, y: 0 });
+  const colors = useMemo(() => ({ c: new THREE.Color(flow.color) }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const grip = useRef<Grip[]>([]);
 
   const settle = (f: Flow) => (f.side === "full" ? 1.14 : tall ? split.current : 0.5);
@@ -171,7 +189,7 @@ function Liquid({
     if (still) {
       s.side = direction(flow);
       s.shown = flow;
-      tone.current = flow.orb;
+      tone.current = flow.bot;
       s.x.fill(s.side > 0 ? settle(flow) : 1 - settle(flow));
       s.v.fill(0);
       s.phase = "rest";
@@ -248,7 +266,7 @@ function Liquid({
       for (let i = 0; i < N; i++) least = Math.min(least, s.side > 0 ? s.x[i] : 1 - s.x[i]);
       if (least > 1.015) {
         s.shown = s.to;
-        tone.current = s.to.orb;
+        tone.current = s.to.bot;
         const next = direction(s.to);
         if (next !== s.side) {
           s.side = next;
@@ -260,13 +278,18 @@ function Liquid({
       }
     }
 
+    // When the colour changes, the old one is kept and the squares flip over to the new.
     colors.c.set(s.shown.color);
-    colors.l.set(s.shown.light);
-    colors.d.set(s.shown.deep);
-    const k = 1 - Math.pow(0.0008, dt);
-    (u.uColor.value as THREE.Color).lerp(colors.c, k);
-    (u.uLight.value as THREE.Color).lerp(colors.l, k);
-    (u.uDeep.value as THREE.Color).lerp(colors.d, k);
+    if (!(u.uColor.value as THREE.Color).equals(colors.c)) {
+      (u.uColor0.value as THREE.Color).copy(u.uColor.value as THREE.Color);
+      (u.uLight0.value as THREE.Color).copy(u.uLight.value as THREE.Color);
+      (u.uDeep0.value as THREE.Color).copy(u.uDeep.value as THREE.Color);
+      (u.uColor.value as THREE.Color).set(s.shown.color);
+      (u.uLight.value as THREE.Color).set(s.shown.light);
+      (u.uDeep.value as THREE.Color).set(s.shown.deep);
+      u.uSwap.value = still ? 1 : 0;
+    }
+    u.uSwap.value = Math.min(1, u.uSwap.value + dt / 0.45);
 
     s.drops.forEach((d) => {
       d.vy -= 1.5 * dt;
@@ -287,6 +310,8 @@ function Liquid({
     u.uAspect.value = aspect;
     u.uTall.value = tall ? 1 : 0;
     u.uTime.value = still ? 0 : t;
+    // Squares of about 30 pixels, whatever the screen.
+    u.uRows.value = THREE.MathUtils.clamp(Math.round(size.height / 30), 16, 34);
 
     // The orb floats in the middle of its liquid and is carried along with it.
     const f = s.to;
@@ -314,13 +339,15 @@ function Liquid({
     const g = orb.current;
     if (g) {
       g.position.set(s.at.x, s.at.y, 0);
-      // Stretched a touch along the way it is going.
-      const speed = Math.min(1, s.speed.length() / 40);
-      const a = Math.atan2(s.speed.y, s.speed.x);
-      g.rotation.z = a;
-      g.scale.set(s.size * (1 + speed * 0.22), s.size * (1 - speed * 0.14), s.size);
-      (g.children[0] as THREE.Object3D).rotation.z = -a;
+      g.scale.setScalar(s.size);
+      // Leaning into the way she is thrown.
+      g.rotation.z += (THREE.MathUtils.clamp(-s.speed.x * 0.02, -0.5, 0.5) - g.rotation.z) * (1 - Math.pow(0.01, dt));
     }
+    // She looks at the pointer.
+    const lx = h.inside && !still ? THREE.MathUtils.clamp((h.x - s.at.x) / (3 * s.size), -1, 1) : 0;
+    const ly = h.inside && !still ? THREE.MathUtils.clamp((h.y - s.at.y) / (3 * s.size), -1, 1) : 0;
+    look.current.x += (lx - look.current.x) * (1 - Math.pow(0.01, dt));
+    look.current.y += (ly - look.current.y) * (1 - Math.pow(0.01, dt));
     grip.current = [{ id: 0, x: s.at.x, y: s.at.y, z: 0, rx: s.size, ry: s.size }];
     restHand(h, dt);
   });
@@ -331,17 +358,10 @@ function Liquid({
         <planeGeometry args={[2, 2]} />
       </mesh>
       <group ref={orb}>
-        <group>
-          <Voice tone={tone} level={level} />
-        </group>
+        <PixelBot toneRef={tone} level={level} look={look} still={still} />
       </group>
     </>
   );
-}
-
-/** Follows the liquid's colour change rather than the click that started it. */
-function Voice({ tone, level }: { tone: MutableRefObject<OrbTone>; level: MutableRefObject<number> }) {
-  return <Orb radius={1} toneRef={tone} level={level} />;
 }
 
 export function Tide(props: {

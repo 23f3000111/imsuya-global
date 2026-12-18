@@ -1,6 +1,7 @@
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { faqs } from "@/data/faqs";
+import { VOICE_NAME } from "@/data/assistants";
 import { site, office } from "@/data/site";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -43,7 +44,7 @@ export function GET() {
     "",
     "## Products",
     "",
-    `- [AI assistants](${absoluteUrl("/ai-assistants")}): Zuri, an AI receptionist for the phone; Maya, who also answers WhatsApp, Instagram, Messenger and website chat; and Yara, who also answers the owner's own questions out loud from their records. Each is set up for the client's business. Outbound calls are built in on request.`,
+    `- [AI assistants](${absoluteUrl("/ai-assistants")}): Zuri, an AI receptionist for the phone; Maya, who also answers WhatsApp, Instagram, Messenger and website chat; and ${VOICE_NAME}, who also answers the owner's own questions out loud from their records. Each is set up for the client's business. Outbound calls are built in on request.`,
     `- [Free website audit](${absoluteUrl("/free-audit")}): type a website's address and get a score and a list of what to fix first by email, free.`,
     "",
     "## Selected work",

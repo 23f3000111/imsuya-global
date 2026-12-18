@@ -17,13 +17,14 @@ const Lanyards = dynamic(() => import("@/components/three/scenes/Lanyards").then
 const FRAMING: Record<string, { focusX: number; focusY: number; zoom: number }> = {
   Imran: { focusX: 0.44, focusY: 0.16, zoom: 1 },
   Rishikesh: { focusX: 0.5, focusY: 0.1, zoom: 1.08 },
-  Sumaiya: { focusX: 0.5, focusY: 0.1, zoom: 1 },
+  // Raised in Part 5 so her face sits where the others' do.
+  Sumaiya: { focusX: 0.5, focusY: 0.27, zoom: 1 },
 };
 
 const COPY = {
   en: {
     lines: ["People you can", "actually reach."],
-    intro: "No account managers between you and the people doing the work. When you work with Imsuya Global, you work with us directly.",
+    intro: "Our team has years' worth of experience in turning your ideas into reality, and in helping solve your company's most challenging pain points.",
     hint: "Go on, grab a badge. Tap it to turn it over.",
     ask: "Ask me about",
     want: ["Want us on", "your project?"],
@@ -31,7 +32,7 @@ const COPY = {
   },
   ms: {
     lines: ["Insan yang benar-benar", "boleh dihubungi."],
-    intro: "Tiada pengurus akaun antara anda dan orang yang membuat kerja. Bila anda bekerja dengan Imsuya Global, anda bekerja terus dengan kami.",
+    intro: "Pasukan kami mempunyai pengalaman bertahun-tahun dalam merealisasikan idea anda, dan membantu menyelesaikan masalah paling mencabar syarikat anda.",
     hint: "Silakan, pegang satu pas. Ketik untuk membalikkannya.",
     ask: "Tanya saya tentang",
     want: ["Mahu kami dalam", "projek anda?"],

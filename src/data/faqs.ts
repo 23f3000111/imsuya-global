@@ -1,4 +1,5 @@
 import type { L10n } from "@/i18n/types";
+import { VOICE_NAME } from "@/data/assistants";
 
 /**
  * Which page a question earns its place on. Each question appears — and is
@@ -7,7 +8,7 @@ import type { L10n } from "@/i18n/types";
  *
  * "services" answers what we do and how it works; "engagement" answers what it
  * costs, how long it takes and what happens after launch; "assistants" answers
- * what Zuri, Maya and Yara do, on their own page.
+ * what Zuri, Maya and the third assistant do, on their own page.
  */
 export type FaqTopic = "services" | "engagement" | "assistants";
 
@@ -225,16 +226,16 @@ export const faqs: Faq[] = [
     topic: "assistants",
     q: { en: "What is an AI receptionist?", ms: "Apakah itu penyambut tetamu AI?" },
     a: {
-      en: "An AI receptionist is software that answers your business's phone and messages in a natural voice, day and night. Imsuya Global makes three: Zuri, Maya and Yara. They answer questions about your services and prices, check who is free, and book, move or cancel appointments while the customer is still there. Everything they do is logged in a dashboard.",
-      ms: "Penyambut tetamu AI ialah perisian yang menjawab telefon dan mesej perniagaan anda dengan suara semula jadi, siang dan malam. Imsuya Global membina tiga: Zuri, Maya dan Yara. Mereka menjawab soalan tentang perkhidmatan dan harga anda, menyemak siapa yang lapang, dan menempah, mengubah atau membatalkan janji temu semasa pelanggan masih di situ. Semua yang mereka lakukan direkodkan dalam papan pemuka.",
+      en: `An AI receptionist is software that answers your business's phone and messages in a natural voice, day and night. Imsuya Global makes three: Zuri, Maya and ${VOICE_NAME}. They answer questions about your services and prices, check who is free, and book, move or cancel appointments while the customer is still there. Everything they do is logged in a dashboard.`,
+      ms: `Penyambut tetamu AI ialah perisian yang menjawab telefon dan mesej perniagaan anda dengan suara semula jadi, siang dan malam. Imsuya Global membina tiga: Zuri, Maya dan ${VOICE_NAME}. Mereka menjawab soalan tentang perkhidmatan dan harga anda, menyemak siapa yang lapang, dan menempah, mengubah atau membatalkan janji temu semasa pelanggan masih di situ. Semua yang mereka lakukan direkodkan dalam papan pemuka.`,
     },
   },
   {
     topic: "assistants",
-    q: { en: "What is the difference between Zuri, Maya and Yara?", ms: "Apakah perbezaan antara Zuri, Maya dan Yara?" },
+    q: { en: `What is the difference between Zuri, Maya and ${VOICE_NAME}?`, ms: `Apakah perbezaan antara Zuri, Maya dan ${VOICE_NAME}?` },
     a: {
-      en: "Zuri looks after your phone. Maya does everything Zuri does and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews, and updates the tools you already use, such as your CRM and calendar. Yara does everything Maya does and also answers you: ask her out loud how the day went and she reads it from your own records. If most of your customers call, Zuri is enough. If they message, choose Maya. If you want to talk to your own dashboard too, choose Yara.",
-      ms: "Zuri menjaga telefon anda. Maya melakukan semua yang Zuri lakukan dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google, serta mengemas kini alat yang anda sudah guna, seperti CRM dan kalendar. Yara melakukan semua yang Maya lakukan dan turut menjawab anda: tanya dia bagaimana hari anda dan dia membacanya daripada rekod anda sendiri. Jika kebanyakan pelanggan anda menelefon, Zuri sudah memadai. Jika mereka menghantar mesej, pilih Maya. Jika anda juga mahu berbual dengan papan pemuka anda, pilih Yara.",
+      en: `Zuri looks after your phone. Maya does everything Zuri does and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews, and updates the tools you already use, such as your CRM and calendar. ${VOICE_NAME} does everything Maya does and also answers you: ask her out loud how the day went and she reads it from your own records. If most of your customers call, Zuri is enough. If they message, choose Maya. If you want to talk to your own dashboard too, choose ${VOICE_NAME}.`,
+      ms: `Zuri menjaga telefon anda. Maya melakukan semua yang Zuri lakukan dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google, serta mengemas kini alat yang anda sudah guna, seperti CRM dan kalendar. ${VOICE_NAME} melakukan semua yang Maya lakukan dan turut menjawab anda: tanya dia bagaimana hari anda dan dia membacanya daripada rekod anda sendiri. Jika kebanyakan pelanggan anda menelefon, Zuri sudah memadai. Jika mereka menghantar mesej, pilih Maya. Jika anda juga mahu berbual dengan papan pemuka anda, pilih ${VOICE_NAME}.`,
     },
   },
   {

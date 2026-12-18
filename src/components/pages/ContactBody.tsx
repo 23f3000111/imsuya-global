@@ -17,7 +17,7 @@ const COPY = {
   en: {
     lines: ["Tell us what", "you're building."],
     intro: "Four questions, sixty seconds. Your brief lands directly on our phone, and we reply within one business day.",
-    direct: ["Rather talk", "to a person?"],
+    direct: ["Want to talk", "to a human?"],
     whatsapp: "WhatsApp us",
     email: "Email us",
     waMessage: "Hi Imsuya Global, I'd like to talk about a project.",
@@ -30,7 +30,7 @@ const COPY = {
   ms: {
     lines: ["Ceritakan apa", "yang anda bina."],
     intro: "Empat soalan, enam puluh saat. Brief anda terus sampai ke telefon kami, dan kami membalas dalam satu hari bekerja.",
-    direct: ["Lebih suka bercakap", "dengan orang?"],
+    direct: ["Mahu bercakap", "dengan manusia?"],
     whatsapp: "WhatsApp kami",
     email: "E-mel kami",
     waMessage: "Hai Imsuya Global, saya ingin berbincang tentang satu projek.",

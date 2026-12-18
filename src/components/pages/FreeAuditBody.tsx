@@ -18,7 +18,7 @@ const COPY = {
   en: {
     lines: ["How does your", "website score?"],
     intro:
-      "We check your site the way your customers meet it: on Google, on a phone, and when they try to reach you. Your report arrives by email in about 5 minutes.",
+      "Get your site audited from a visitor's point of view. Understand how it works on search engines, on mobile phones and on everyday connections. Receive your audit report in under 10 minutes.",
     field: "Your website's address",
     placeholder: "yourbusiness.com.my",
     go: "Check my website",
@@ -52,7 +52,7 @@ const COPY = {
   ms: {
     lines: ["Berapa skor", "laman web anda?"],
     intro:
-      "Kami menyemak laman anda seperti pelanggan melihatnya: di Google, di telefon, dan semasa mereka cuba menghubungi anda. Laporan anda sampai melalui e-mel dalam kira-kira 5 minit.",
+      "Dapatkan audit laman anda dari sudut pandangan pelawat. Fahami cara ia berfungsi di enjin carian, di telefon bimbit dan pada sambungan harian. Terima laporan audit anda dalam masa kurang daripada 10 minit.",
     field: "Alamat laman web anda",
     placeholder: "perniagaananda.com.my",
     go: "Semak laman saya",

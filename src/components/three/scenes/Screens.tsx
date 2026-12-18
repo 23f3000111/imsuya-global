@@ -59,7 +59,7 @@ function Desk({
   const running = useRef(false);
   const open = useRef(still ? 1 : 0);
   const lid = useRef(new Spring(still ? 1 : 0, 24, 8.2));
-  const turn = useRef(new Spring(still ? -0.16 : -1.1, 30, 8));
+  const turn = useRef(new Spring(still ? 0 : -1.1, 30, 8));
   const lean = useRef({ x: 0, y: 0 });
   const grip = useRef<Grip[]>([]);
 
@@ -114,7 +114,7 @@ function Desk({
 
     if (h.held === 0) turn.current.value = THREE.MathUtils.clamp(turn.current.value + h.vx * dt * 0.16, -1.25, 1.1);
     else {
-      turn.current.target = -0.16;
+      turn.current.target = 0;
       turn.current.advance(dt);
     }
     const want = h.inside && h.mouse && h.held === null ? { x: (h.x - p.x) * 0.02, y: (h.y - p.y) * 0.018 } : { x: 0, y: 0 };

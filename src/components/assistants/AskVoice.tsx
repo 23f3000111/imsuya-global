@@ -2,28 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { yaraAnswers } from "@/data/assistants";
+import { VOICE_NAME, voiceAnswers } from "@/data/assistants";
 import { Button } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
-import { OrbStill } from "@/components/ui/Stills";
+import { BotStill } from "@/components/ui/Stills";
 import { useStill } from "@/lib/motion";
 import { useNear } from "@/lib/useNear";
 import { useFlat } from "@/lib/webgl";
 import { useLang } from "@/i18n";
 
-const Presence = dynamic(() => import("@/components/three/scenes/Presence").then((m) => m.Presence), { ssr: false });
+const Bot = dynamic(() => import("@/components/three/scenes/Bot").then((m) => m.Bot), { ssr: false });
 
 const COPY = {
   en: {
-    lines: ["Meet Yara.", "Ask her anything."],
-    body: "Yara is Maya with a voice for you. Her dashboard has a page you talk to, with no menus and no reports. You ask, she checks your records, and she tells you.",
+    lines: [`Meet ${VOICE_NAME}.`, "Ask her anything."],
+    body: `${VOICE_NAME} is Maya with a voice for you. Her dashboard has a page you talk to, with no menus and no reports. You ask, she checks your records, and she tells you.`,
     try: "Try a question",
     sample: "A preview, answered from the sample salon above.",
     cta: "Book a free demo",
   },
   ms: {
-    lines: ["Kenali Yara.", "Tanya dia apa sahaja."],
-    body: "Yara ialah Maya dengan suara untuk anda. Papan pemukanya mempunyai halaman yang boleh anda ajak berbual, tanpa menu dan tanpa laporan. Anda bertanya, dia menyemak rekod anda, dan dia memberitahu anda.",
+    lines: [`Kenali ${VOICE_NAME}.`, "Tanya dia apa sahaja."],
+    body: `${VOICE_NAME} ialah Maya dengan suara untuk anda. Papan pemukanya mempunyai halaman yang boleh anda ajak berbual, tanpa menu dan tanpa laporan. Anda bertanya, dia menyemak rekod anda, dan dia memberitahu anda.`,
     try: "Cuba satu soalan",
     sample: "Pratonton, dijawab daripada salon contoh di atas.",
     cta: "Tempah demo percuma",
@@ -33,7 +33,7 @@ const COPY = {
 /** Words a second when she answers, close to how Maya speaks. */
 const PACE = 3.6;
 
-export function AskYara() {
+export function AskVoice() {
   const { lang } = useLang();
   const copy = COPY[lang];
   const still = useStill();
@@ -46,7 +46,7 @@ export function AskYara() {
   const [asked, setAsked] = useState<number | null>(null);
   const [heard, setHeard] = useState(0);
 
-  const answer = asked === null ? "" : yaraAnswers[asked].answer[lang];
+  const answer = asked === null ? "" : voiceAnswers[asked].answer[lang];
   const words = answer ? answer.split(" ") : [];
 
   const ask = (i: number) => {
@@ -57,7 +57,7 @@ export function AskYara() {
   // She thinks for a moment, then says it a word at a time.
   useEffect(() => {
     if (asked === null) return;
-    const total = yaraAnswers[asked].answer[lang].split(" ").length;
+    const total = voiceAnswers[asked].answer[lang].split(" ").length;
     if (still) {
       setHeard(total);
       return;
@@ -88,14 +88,14 @@ export function AskYara() {
   }, [asked, lang, still]);
 
   return (
-    <section ref={host} id="yara" className="stage-host relative overflow-hidden bg-navy text-white">
+    <section ref={host} id="ask" className="stage-host relative overflow-hidden bg-navy text-white">
       <div className="shell relative grid min-h-[max(38rem,100svh)] items-center gap-x-10 py-20 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:py-24">
         <div className="relative z-10">
           <Headline lines={copy.lines} className="display-2" />
           <p className="mt-6 max-w-[34rem] text-[1.125rem] leading-normal text-white/80">{copy.body}</p>
 
           <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label={copy.try}>
-            {yaraAnswers.map((q, i) => (
+            {voiceAnswers.map((q, i) => (
               <button
                 key={q.ask.en}
                 type="button"
@@ -137,18 +137,18 @@ export function AskYara() {
           aria-hidden
           className="relative aspect-square w-full max-lg:order-first max-lg:mx-auto max-lg:mb-8 max-lg:max-w-[20rem] lg:max-h-[78svh] lg:self-center"
         >
-          {flat && <OrbStill />}
+          {flat && <BotStill tone="night" />}
         </div>
       </div>
       {near && (
-        <Presence
+        <Bot
           host={host}
           spot={spot}
           tone="night"
           level={level}
           rings
           still={still}
-          onTap={() => ask(asked === null ? 0 : (asked + 1) % yaraAnswers.length)}
+          onTap={() => ask(asked === null ? 0 : (asked + 1) % voiceAnswers.length)}
         />
       )}
     </section>

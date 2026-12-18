@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { assistants, type AssistantId } from "@/data/assistants";
-import { AskYara } from "@/components/assistants/AskYara";
+import { AskVoice } from "@/components/assistants/AskVoice";
 import { CallDemo } from "@/components/assistants/CallDemo";
 import { Channels } from "@/components/assistants/Channels";
 import { Compare } from "@/components/assistants/Compare";
@@ -24,16 +24,16 @@ const Tide = dynamic(() => import("@/components/three/scenes/Tide").then((m) => 
 
 /** Each assistant's liquid: her colour, and the side of the page she fills. */
 const FLOWS: Record<AssistantId, Flow> = {
-  zuri: { side: "start", color: "#f04e23", light: "#ff8257", deep: "#d23a0d", orb: "pearl" },
-  maya: { side: "end", color: "#081d38", light: "#174477", deep: "#030f21", orb: "ember" },
-  yara: { side: "full", color: "#081d38", light: "#143a68", deep: "#030d1d", orb: "night" },
+  zuri: { side: "start", color: "#f04e23", light: "#ff8257", deep: "#d23a0d", bot: "pearl" },
+  maya: { side: "end", color: "#081d38", light: "#174477", deep: "#030f21", bot: "ember" },
+  voice: { side: "full", color: "#081d38", light: "#143a68", deep: "#030d1d", bot: "night" },
 };
 
 /** Where each one's words go: the part of the page her liquid leaves clear. */
 const SIDES: Record<AssistantId, string> = {
   zuri: "lg:left-1/2 lg:right-0",
   maya: "lg:left-0 lg:right-1/2",
-  yara: "lg:left-0 lg:right-[44%]",
+  voice: "lg:left-0 lg:right-[44%]",
 };
 
 const COPY = {
@@ -130,7 +130,7 @@ export function AssistantsBody() {
           fallback={<SceneStill name={id} fill />}
           onTap={() => {
             if (id === "maya") void (voice.playing ? voice.stop() : voice.play());
-            else go(id === "zuri" ? "call" : "yara");
+            else go(id === "zuri" ? "call" : "ask");
           }}
         />
 
@@ -138,7 +138,7 @@ export function AssistantsBody() {
 
         {assistants.map((a, i) => {
           const on = settled && a.id === id;
-          const light = a.id === "yara";
+          const light = a.id === "voice";
           return (
             <div
               key={a.id}
@@ -180,8 +180,8 @@ export function AssistantsBody() {
                       <span className="max-sm:sr-only">{voice.playing ? copy.stop : copy.hear}</span>
                     </button>
                   )}
-                  {a.id === "yara" && (
-                    <button type="button" onClick={() => go("yara")} className="btn btn-line-white max-sm:hidden">
+                  {a.id === "voice" && (
+                    <button type="button" onClick={() => go("ask")} className="btn btn-line-white max-sm:hidden">
                       {copy.ask}
                     </button>
                   )}
@@ -196,7 +196,7 @@ export function AssistantsBody() {
           aria-hidden
           className={`pointer-events-none absolute z-10 font-semibold leading-none tracking-[-0.06em] text-white transition-opacity duration-300 max-lg:left-5 max-lg:top-[5.75rem] max-lg:text-[2.75rem] lg:bottom-[7.5rem] lg:w-1/2 lg:text-center lg:text-[clamp(4rem,min(8vw,15vh),8.5rem)] ${
             shown === "zuri" ? "lg:left-0" : "lg:left-1/2"
-          } ${!settled ? "opacity-0" : shown === "yara" ? "lg:opacity-0" : "opacity-100 delay-150"}`}
+          } ${!settled ? "opacity-0" : shown === "voice" ? "lg:opacity-0" : "opacity-100 delay-150"}`}
         >
           {now.name}
         </p>
@@ -240,7 +240,7 @@ export function AssistantsBody() {
       <Channels />
       <Dashboard />
       <Compare />
-      <AskYara />
+      <AskVoice />
       <Film />
 
       <section id="faq" className="shell grid scroll-mt-28 gap-10 pb-24 lg:grid-cols-12 lg:gap-16 lg:pb-36">

@@ -32,7 +32,7 @@ const COPY = {
   },
 };
 
-const IDS: AssistantId[] = ["zuri", "maya", "yara"];
+const IDS: AssistantId[] = ["zuri", "maya", "voice"];
 
 export function Compare() {
   const { lang } = useLang();

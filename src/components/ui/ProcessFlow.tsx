@@ -11,18 +11,13 @@ import type { L10n } from "@/i18n/types";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * "How we run it, and what you get", drawn as a diagram instead of listed as a
- * grid of cards. Sits on navy.
+ * "How we run it, and what you get", drawn as a diagram rather than a grid of
+ * cards. Sits on navy.
  *
- * One DOM, two shapes. Up to xl it is a vertical line with the stages to the
- * right of it. From xl it turns ninety degrees: the line runs across the page
- * and the six stages hang off it alternately above and below, the shape the
- * client's reference infographics use. Scrolling draws the line, and each
- * stage lights as the line reaches it.
- *
- * At xl each <li> drops to `display: contents`, so its two children, the words
- * and the node, become cells of the parent grid on different rows. That avoids
- * shipping the six stages twice.
+ * On a wide screen the six stages stand in an even, centred row along one
+ * line, each with its name, one short line, and what it hands over. On a
+ * phone the line runs down the left. Scrolling draws the line, and each stage
+ * lights as the line reaches it. The wording is kept short on purpose (Part 5).
  */
 export function ProcessFlow({
   deliverableFor,
@@ -45,7 +40,7 @@ export function ProcessFlow({
         const line = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: wide
-            ? { trigger: ref.current, start: "top 72%", end: "center 42%", scrub: 0.5 }
+            ? { trigger: ref.current, start: "top 75%", end: "bottom 60%", scrub: 0.5 }
             : { trigger: ref.current, start: "top 70%", end: "bottom 62%", scrub: 0.5 },
         });
         line.fromTo(wide ? ".flow-across" : ".flow-down", wide ? { scaleX: 0 } : { scaleY: 0 }, wide ? { scaleX: 1, duration: 6 } : { scaleY: 1, duration: 6 }, 0);
@@ -62,42 +57,35 @@ export function ProcessFlow({
   );
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative mx-auto max-w-[78rem]">
+      {/* Down the left on a phone. */}
       <span aria-hidden className="absolute bottom-6 left-7 top-2 w-1 -translate-x-1/2 rounded-full bg-white/15 xl:hidden" />
       <span aria-hidden className="flow-down absolute bottom-6 left-7 top-2 w-1 -translate-x-1/2 origin-top rounded-full bg-coral xl:hidden" />
+      {/* Across, from the first stage's middle to the last's, on a wide screen. */}
+      <span aria-hidden className="absolute left-[calc(100%/12)] right-[calc(100%/12)] top-7 hidden h-1 -translate-y-1/2 rounded-full bg-white/15 xl:block">
+        <span className="flow-across absolute inset-0 origin-left rounded-full bg-coral" />
+      </span>
 
-      <ol className="relative flex flex-col gap-12 xl:grid xl:grid-cols-7 xl:grid-rows-[1fr_auto_1fr] xl:gap-x-6 xl:gap-y-8">
-        {/* The line across, in the middle row behind the nodes. Seven columns
-            for six stages, so the last one has room for its words too. */}
-        <li aria-hidden role="presentation" className="pointer-events-none relative col-start-1 col-end-6 row-start-2 -mr-6 hidden h-1 self-center rounded-full bg-white/15 xl:block">
-          <span className="flow-across absolute inset-0 origin-left rounded-full bg-coral" />
-        </li>
+      <ol className="relative flex flex-col gap-10 xl:grid xl:grid-cols-6 xl:gap-x-6">
         {process.map((p, i) => {
           const gain = deliverableFor(i);
-          const above = i % 2 === 0;
           return (
-            <li key={p.step.en} className="relative pl-[5.5rem] xl:contents">
-              <div
-                style={{ gridColumn: `${i + 1} / span 2` }}
-                className={`flow-words xl:pr-6 ${above ? "xl:row-start-1 xl:self-end" : "xl:row-start-3"}`}
-              >
-                <h3 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.035em]">{t(p.step)}</h3>
-                <p className="mt-2 text-[1.0625rem] leading-normal text-white/80">{t(p.detail)}</p>
+            <li key={p.step.en} className="relative pl-[5.5rem] xl:flex xl:flex-col xl:items-center xl:pl-0 xl:text-center">
+              <span className="flow-node absolute left-0 top-0 flex size-14 items-center justify-center rounded-full bg-coral text-[1.375rem] font-bold tabular-nums text-white ring-8 ring-navy xl:relative">
+                {i + 1}
+              </span>
+              <div className="flow-words xl:mt-6">
+                <h3 className="text-[1.625rem] font-semibold leading-tight tracking-[-0.035em]">{t(p.step)}</h3>
+                <p className="mt-1.5 text-[1.0625rem] leading-snug text-white/80">{t(p.brief)}</p>
                 {gain && (
-                  <p className="mt-4 rounded-[20px] bg-white px-5 py-4 text-[1rem] leading-normal text-navy">
-                    <span className="block text-[1.125rem] font-semibold leading-snug tracking-[-0.02em]">
-                      <span className="font-normal text-muted">{youGetLabel}:</span> {t(gain.name)}
+                  <p className="mt-4 inline-flex rounded-[16px] bg-white px-4 py-2 text-[0.9375rem] font-semibold leading-snug text-navy">
+                    <span>
+                      <span className="font-normal text-muted">{youGetLabel}: </span>
+                      {t(gain.name)}
                     </span>
-                    <span className="mt-1 block text-muted">{t(gain.detail)}</span>
                   </p>
                 )}
               </div>
-              <span
-                style={{ gridColumn: i + 1 }}
-                className="flow-node absolute left-0 top-0 flex size-14 items-center justify-center rounded-full bg-coral text-[1.375rem] font-bold tabular-nums text-white xl:relative xl:row-start-2"
-              >
-                {i + 1}
-              </span>
             </li>
           );
         })}

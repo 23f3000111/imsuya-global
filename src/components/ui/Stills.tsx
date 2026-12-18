@@ -11,7 +11,6 @@ export function SceneStill({ name, fill = false }: { name: string; /** For scene
   return (
     <picture>
       <source media="(max-width: 1023px)" srcSet={`/3d/still/${name}-tall.webp`} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- art direction: two different pictures, not two sizes of one */}
       <img
         src={`/3d/still/${name}-wide.webp`}
         alt=""
@@ -24,14 +23,28 @@ export function SceneStill({ name, fill = false }: { name: string; /** For scene
   );
 }
 
-/** The voice, drawn flat. */
-export function OrbStill() {
+/** The assistants' pixel face, drawn flat, for browsers without the 3D one. */
+export function BotStill({ tone = "night" }: { tone?: "night" | "ember" | "pearl" }) {
+  const [frame, screen, light] = { night: ["#173a68", "#020a16", "#f04e23"], ember: ["#f04e23", "#081d38", "#ffffff"], pearl: ["#f3f6fb", "#081d38", "#f04e23"] }[tone];
+  const cells: { c: number; r: number; fill: string }[] = [];
+  const near = (c: number, r: number, x0: number, x1: number, y0: number, y1: number) =>
+    Math.hypot(c - Math.min(Math.max(c, x0), x1), r - Math.min(Math.max(r, y0), y1));
+  for (let r = 0; r < 13; r++)
+    for (let c = 0; c < 15; c++) if (near(c, r, 3, 11, 3, 9) <= 3.15) cells.push({ c, r, fill: near(c, r, 4, 10, 4, 8) <= 2.15 ? screen : frame });
+  const lit = [[4, 6], [5, 6], [4, 7], [5, 7], [4, 8], [5, 8], [9, 6], [10, 6], [9, 7], [10, 7], [9, 8], [10, 8], [5, 4], [6, 3], [7, 3], [8, 3], [9, 4]];
   return (
-    <span className="absolute inset-[8%] flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_34%_26%,#2b5590,#0c2547_42%,#04132a)] shadow-[0_50px_90px_-40px_rgba(8,29,56,0.6)]">
-      <svg viewBox="0 0 200 60" className="w-[72%] fill-none stroke-coral" strokeWidth="3" strokeLinecap="round">
-        <path d="M4 30c16 0 18-16 32-16s18 32 34 32 18-40 32-40 18 40 32 40 16-28 30-28 16 12 32 12" />
-        <path d="M4 30c18 0 20 10 34 10s18-24 32-24 18 30 32 30 18-30 32-30 18 22 32 22 14-8 30-8" className="stroke-white/60" strokeWidth="1.5" />
-      </svg>
-    </span>
+    <svg viewBox="-2 -3 19 18" className="absolute inset-[6%] h-[88%] w-[88%]" aria-hidden>
+      <rect x={6.6} y={-2.6} width={0.8} height={0.8} rx={0.12} fill={light} />
+      <rect x={6.7} y={-1.6} width={0.6} height={1} fill={frame} />
+      {[[-1, 5], [-1, 6], [-1, 7], [15, 5], [15, 6], [15, 7]].map(([c, r]) => (
+        <rect key={`${c}-${r}`} x={c + 0.08} y={12 - r + 0.08} width={0.84} height={0.84} rx={0.12} fill={frame} />
+      ))}
+      {cells.map(({ c, r, fill }) => (
+        <rect key={`${c}-${r}`} x={c + 0.05} y={12 - r + 0.05} width={0.9} height={0.9} rx={0.13} fill={fill} />
+      ))}
+      {lit.map(([c, r]) => (
+        <rect key={`l${c}-${r}`} x={c + 0.08} y={12 - r + 0.08} width={0.84} height={0.84} rx={0.12} fill={light} />
+      ))}
+    </svg>
   );
 }

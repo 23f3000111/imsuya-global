@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,9 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { OutIcon } from "@/components/ui/Icons";
 import { useStill } from "@/lib/motion";
 import { useLang, useT } from "@/i18n";
-import type { Hung } from "@/components/three/scenes/Hang";
 
-const Hang = dynamic(() => import("@/components/three/scenes/Hang").then((m) => m.Hang), { ssr: false });
+const Mosaic = dynamic(() => import("@/components/three/scenes/Mosaic").then((m) => m.Mosaic), { ssr: false });
 
 const COPY = {
   en: {
@@ -46,15 +45,6 @@ const COPY = {
   },
 };
 
-/** What the window's address bar says: the client's own domain, or their name while the site is still on ours. */
-function address(p: Project) {
-  try {
-    const host = new URL(p.url).hostname.replace(/^www\./, "");
-    if (!/github\.io$|vercel\.app$/.test(host)) return host;
-  } catch {}
-  return p.name;
-}
-
 export function ProjectBody({ project }: { project: Project }) {
   const { lang } = useLang();
   const t = useT();
@@ -63,13 +53,8 @@ export function ProjectBody({ project }: { project: Project }) {
   const host = useRef<HTMLElement>(null);
   const spot = useRef<HTMLDivElement>(null);
 
-  const items = useMemo(
-    (): Hung[] =>
-      project.image
-        ? [{ id: project.slug, kind: "browser", sites: [{ image: project.image, address: address(project) }], x: 0, y: 0, size: 0.98 }]
-        : [{ id: project.slug, kind: "mark", x: 0, y: 0, size: 0.6 }],
-    [project]
-  );
+  // Tapping the picture sends a wave of tiles across it.
+  const [pulse, setPulse] = useState(0);
 
   // The next two in the client's own order, so each page leads somewhere new.
   const at = projects.findIndex((p) => p.slug === project.slug);
@@ -103,7 +88,19 @@ export function ProjectBody({ project }: { project: Project }) {
             </div>
           </div>
         </div>
-        <Hang key={project.slug} host={host} spot={spot} items={items} still={still} />
+        {project.image && (
+          <Mosaic
+            key={project.slug}
+            host={host}
+            spot={spot}
+            pictures={[project.image]}
+            index={0}
+            pulse={pulse}
+            cols={30}
+            still={still}
+            onPick={() => setPulse((n) => n + 1)}
+          />
+        )}
       </section>
 
       {/* The capture at its own proportions: contained, never cropped. */}

@@ -6,11 +6,11 @@ import { useLang } from "@/i18n";
 
 const COPY = {
   en: {
-    line: (n: number) => `From Kuala Lumpur to Mombasa: ${n} brands we have designed, built and produced for.`,
+    line: "Worked with multiple brands across 2 continents and still growing.",
     list: "Brands Imsuya Global has worked with",
   },
   ms: {
-    line: (n: number) => `Dari Kuala Lumpur ke Mombasa: ${n} jenama yang telah kami reka, bina dan hasilkan.`,
+    line: "Bekerjasama dengan pelbagai jenama merentas 2 benua, dan terus berkembang.",
     list: "Jenama yang pernah bekerja dengan Imsuya Global",
   },
 };
@@ -58,7 +58,7 @@ export function ClientLogos({ className = "" }: { className?: string }) {
 
   return (
     <section className={`overflow-hidden py-14 lg:py-20 ${className}`}>
-      <p className="shell mb-10 text-center text-[1.0625rem] text-muted lg:mb-12">{copy.line(clients.length)}</p>
+      <p className="shell mb-10 text-center text-[1.0625rem] text-muted lg:mb-12">{copy.line}</p>
       {/* Feathered at both ends, so a logo slides in and out instead of being
           cut off by the window. */}
       <div className="group [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none]">

@@ -14,18 +14,32 @@ export type Project = {
 };
 
 /*
- * Card order is the client's, three to a row on desktop:
- *   1  Roadtainers      Twinkle Kidz       M.I.R
- *   2  Legendary        Prince Lubricants  PX98
- *   3  Mojo Momo        Toastful           Balrcutz
- *   4  CYW Art & Craft  Victoriashire      Wrap District
- *   5  My French Factory
+ * Card order is the client's (Part 5, 17 Dec 2026), three to a row on desktop:
+ *   1  Legendary          Roadtainers      Twinkle Kidz
+ *   2  M.I.R              PX98             Prince Lubricants
+ *   3  N.A. Ali           Dr Firoz         Coffeur
+ *   4  BalrCutz           Sunfresh         Toastful
+ *   5  CYW Art & Craft    KAH Group        Active Arbor
+ *   6  Mzuri Sweets       Hola Beverages   Sirimon Cheese
+ *   7  Raka Cheese
  *
- * Summer Academy is off the portfolio altogether — the "Nova" route went in
- * part 4 and the remaining "Sunshine" route in the September review. Both
- * URLs redirect to /portfolio in next.config.ts.
+ * Mojo Momo, Victoriashire, Wrap District and My French Factory came off the
+ * portfolio in Part 5, and Summer Academy before them. Their URLs redirect to
+ * /portfolio in next.config.ts. Where a client had two or three designs, the
+ * card shows one; BalrCutz now shows its second version, The Clubhouse.
  */
 export const projects: Project[] = [
+  {
+    slug: "legendary",
+    name: "Legendary",
+    sector: { en: "Perfume House", ms: "Rumah Minyak Wangi" },
+    summary: {
+      en: "A Malaysian perfume house bottling the landscapes, culture and soul of the country.",
+      ms: "Rumah minyak wangi Malaysia yang membotolkan landskap, budaya dan jiwa negara.",
+    },
+    image: "/work/legendary.jpg",
+    url: "https://www.legendary.com.my/",
+  },
   {
     slug: "roadtainers",
     name: "Roadtainers",
@@ -60,15 +74,15 @@ export const projects: Project[] = [
     url: "https://www.myindustrialrealtors.com/",
   },
   {
-    slug: "legendary",
-    name: "Legendary",
-    sector: { en: "Perfume House", ms: "Rumah Minyak Wangi" },
+    slug: "px98",
+    name: "PX98",
+    sector: { en: "Automotive Lubricants", ms: "Pelincir Automotif" },
     summary: {
-      en: "A Malaysian perfume house bottling the landscapes, culture and soul of the country.",
-      ms: "Rumah minyak wangi Malaysia yang membotolkan landskap, budaya dan jiwa negara.",
+      en: "Precision in every revolution. A premium automotive lubricant brand, another brand by Prince.",
+      ms: "Ketepatan dalam setiap pusingan. Jenama pelincir automotif premium, satu lagi jenama oleh Prince.",
     },
-    image: "/work/legendary.jpg",
-    url: "https://www.legendary.com.my/",
+    image: "/work/px98.jpg",
+    url: "https://www.px98lubricants.com/",
   },
   {
     slug: "prince-lubricants",
@@ -82,26 +96,59 @@ export const projects: Project[] = [
     url: "https://23f3000111.github.io/IMSUYA_GLOBAL/Prince%20Lubricants/index.html",
   },
   {
-    slug: "px98",
-    name: "PX98",
-    sector: { en: "Automotive Lubricants", ms: "Pelincir Automotif" },
+    slug: "na-ali-advocates",
+    name: "N.A. Ali & Co. Advocates",
+    sector: { en: "Law Firm", ms: "Firma Guaman" },
     summary: {
-      en: "Precision in every revolution. A premium automotive lubricant brand, another brand by Prince.",
-      ms: "Ketepatan dalam setiap pusingan. Jenama pelincir automotif premium, satu lagi jenama oleh Prince.",
+      en: "Sound advice, strong advocacy. A site for a Mombasa law firm that has acted for families and businesses since 2016.",
+      ms: "Nasihat yang kukuh, pembelaan yang tegas. Laman untuk firma guaman di Mombasa yang berkhidmat kepada keluarga dan perniagaan sejak 2016.",
     },
-    image: "/work/px98.jpg",
-    url: "https://www.px98lubricants.com/",
+    image: "/work/na-ali-advocates.jpg",
+    url: "https://23f3000111.github.io/na-ali-advocates-concepts/site-1/",
   },
   {
-    slug: "mojo-momo-crav",
-    name: "Mojo Momo",
-    sector: { en: "F&B", ms: "Makanan & Minuman" },
+    slug: "dr-firoz-alimohamed",
+    name: "Dr Firoz Alimohamed",
+    sector: { en: "Healthcare", ms: "Penjagaan Kesihatan" },
     summary: {
-      en: "He lands with the first basket. A craving driven route built around the hero product.",
-      ms: "Dia tiba dengan bakul pertama. Hala tuju berteraskan keinginan yang dibina sekitar produk utama.",
+      en: "Expert answers for gut and liver health, for a consultant gastroenterologist at The Mombasa Hospital.",
+      ms: "Jawapan pakar untuk kesihatan usus dan hati, bagi pakar gastroenterologi perunding di The Mombasa Hospital.",
     },
-    image: "/work/mojo-momo-crav.jpg",
-    url: "https://23f3000111.github.io/mojo-momo-mockups/site2-crav/",
+    image: "/work/dr-firoz-alimohamed.jpg",
+    url: "https://23f3000111.github.io/dr-firoz-alimohamed-websites/site-one-blue/",
+  },
+  {
+    slug: "coffeur",
+    name: "Coffeur",
+    sector: { en: "Café Brand", ms: "Jenama Kafe" },
+    summary: {
+      en: "More than coffee. A homegrown Malaysian café brand from Pahang, with its cafés, kiosks and retail coffee in one site.",
+      ms: "Lebih daripada kopi. Jenama kafe tempatan Malaysia dari Pahang, dengan kafe, kiosk dan kopi runcitnya dalam satu laman.",
+    },
+    image: "/work/coffeur.jpg",
+    url: "https://23f3000111.github.io/coffeur-concepts/",
+  },
+  {
+    slug: "balrcutz",
+    name: "BalrCutz",
+    sector: { en: "Premium Barbershop", ms: "Kedai Gunting Premium" },
+    summary: {
+      en: "Cinematic booking experience for a sports inspired barbershop in Petaling Jaya and Kuala Lumpur.",
+      ms: "Pengalaman tempahan sinematik untuk kedai gunting bertema sukan di Petaling Jaya dan Kuala Lumpur.",
+    },
+    image: "/work/balrcutz.jpg",
+    url: "https://23f3000111.github.io/balrcutz-concepts/site-a-clubhouse/",
+  },
+  {
+    slug: "sunfresh-organics",
+    name: "Sunfresh Organics",
+    sector: { en: "Organic Grocer", ms: "Runcit Organik" },
+    summary: {
+      en: "Certified organic groceries from Karen, Nairobi: the whole catalogue, a basket and ordering on WhatsApp.",
+      ms: "Barangan runcit organik bertauliah dari Karen, Nairobi: katalog penuh, troli dan pesanan melalui WhatsApp.",
+    },
+    image: "/work/sunfresh-organics.jpg",
+    url: "https://23f3000111.github.io/sunfresh-organics-concepts/site-b-lively/",
   },
   {
     slug: "toastful",
@@ -115,17 +162,6 @@ export const projects: Project[] = [
     url: "https://imsuya-global-y9lo.vercel.app/",
   },
   {
-    slug: "balrcutz",
-    name: "Balrcutz",
-    sector: { en: "Premium Barbershop", ms: "Kedai Gunting Premium" },
-    summary: {
-      en: "Cinematic booking experience for a sports inspired barbershop in Petaling Jaya and Kuala Lumpur.",
-      ms: "Pengalaman tempahan sinematik untuk kedai gunting bertema sukan di Petaling Jaya dan Kuala Lumpur.",
-    },
-    image: "/work/balrcutz.jpg",
-    url: "https://23f3000111.github.io/IMSUYA_GLOBAL/BalerCutz/BalerCutz-V1.html",
-  },
-  {
     slug: "cyw-art-craft",
     name: "CYW Art & Craft",
     sector: { en: "Education", ms: "Pendidikan" },
@@ -136,40 +172,70 @@ export const projects: Project[] = [
     image: "/work/cyw-art-craft.jpg",
     url: "https://23f3000111.github.io/IMSUYA_GLOBAL/CYW%20Art%20%26%20Craft/CYW_ArtCraft.html",
   },
-  // The light-ground "Concept One" route was withdrawn at the client's
-  // request, which also leaves one Victoriashire case rather than two
-  // near-identical ones competing for the same search intent.
   {
-    slug: "victoriashire-three",
-    name: "Victoriashire",
-    sector: { en: "Early Education", ms: "Pendidikan Awal" },
+    slug: "kah-group",
+    name: "KAH Group",
+    sector: { en: "Grease Traps", ms: "Perangkap Minyak" },
     summary: {
-      en: "Make the most of every early year. A warm, photographic site for an international preschool, kindergarten and music school in Puchong.",
-      ms: "Manfaatkan setiap tahun awal. Laman hangat dan fotografik untuk prasekolah, tadika dan sekolah muzik antarabangsa di Puchong.",
+      en: "SIRIM certified grease traps and auto dosing units, in a 27 page bilingual site for Kualiti Alam Hijau.",
+      ms: "Perangkap minyak bertauliah SIRIM dan unit dos automatik, dalam laman dwibahasa 27 halaman untuk Kualiti Alam Hijau.",
     },
-    image: "/work/victoriashire-three.jpg",
-    url: "https://23f3000111.github.io/victoriashire/mockup-3-html/",
+    image: "/work/kah-group.jpg",
+    url: "https://23f3000111.github.io/perangkap-minyak/",
   },
   {
-    slug: "wrap-district",
-    name: "Wrap District",
-    sector: { en: "Automotive Studio", ms: "Studio Automotif" },
+    slug: "active-arbor",
+    name: "Active Arbor",
+    sector: { en: "Consultant Arborists", ms: "Perunding Arboris" },
     summary: {
-      en: "Dark, exclusive brand site for an automotive design and wrapping boutique.",
-      ms: "Laman jenama gelap dan eksklusif untuk butik reka bentuk dan balutan kereta.",
+      en: "Certified consultant arborists in Petaling Jaya: tree surveys and reports for sites where the trees have to stay.",
+      ms: "Perunding arboris bertauliah di Petaling Jaya: tinjauan dan laporan pokok untuk tapak yang pokoknya perlu dikekalkan.",
     },
-    image: "/work/wrap-district.jpg",
-    url: "https://23f3000111.github.io/IMSUYA_GLOBAL/Wrap%20District/index.html",
+    image: "/work/active-arbor.jpg",
+    url: "https://23f3000111.github.io/activearbor-concepts/site-a-groundwork/",
   },
   {
-    slug: "my-french-factory-b",
-    name: "My French Factory",
-    sector: { en: "F&B", ms: "Makanan & Minuman" },
+    slug: "mzuri-sweets",
+    name: "Mzuri Sweets",
+    sector: { en: "Confectionery", ms: "Konfeksi" },
     summary: {
-      en: "Hello, Langkawi. A louder, poster led route for the same crêperie.",
-      ms: "Helo, Langkawi. Hala tuju lebih lantang bergaya poster untuk kreperi yang sama.",
+      en: "Mr. Berry's lollipops, gums and toffees, made in Kenya since 1998 and sold in fifteen markets.",
+      ms: "Lolipop, gula-gula getah dan tofi Mr. Berry's, dibuat di Kenya sejak 1998 dan dijual di lima belas pasaran.",
     },
-    image: "/work/my-french-factory-b.jpg",
-    url: "https://23f3000111.github.io/myfrenchfactory-website/option-b/",
+    image: "/work/mzuri-sweets.jpg",
+    url: "https://23f3000111.github.io/mzuri-sweets-websites/berry-pop/",
+  },
+  {
+    slug: "hola-beverages",
+    name: "Hola Beverages",
+    sector: { en: "Soft Drinks", ms: "Minuman Ringan" },
+    summary: {
+      en: "Just say HOLA! Kenyan soft drinks and energy drinks by Maisha Beverages, ordered by the case.",
+      ms: "Just say HOLA! Minuman ringan dan minuman tenaga Kenya oleh Maisha Beverages, dipesan mengikut kotak.",
+    },
+    image: "/work/hola-beverages.jpg",
+    url: "https://23f3000111.github.io/maisha-beverages-concepts/site-b-fun/",
+  },
+  {
+    slug: "sirimon-cheese",
+    name: "Sirimon Cheese",
+    sector: { en: "Artisan Cheese", ms: "Keju Artisan" },
+    summary: {
+      en: "Naturally extraordinary cheese from the foot of Mt Kenya, ordered straight from the studio in Laikipia.",
+      ms: "Keju luar biasa secara semula jadi dari kaki Gunung Kenya, dipesan terus dari studio di Laikipia.",
+    },
+    image: "/work/sirimon-cheese.jpg",
+    url: "https://23f3000111.github.io/sirimon-cheese-concepts/site-a-editorial/",
+  },
+  {
+    slug: "raka-cheese",
+    name: "Raka Cheese",
+    sector: { en: "Cheese Maker", ms: "Pengeluar Keju" },
+    summary: {
+      en: "Finest Kenyan cheese, made in the Nyeri highlands since 2001 and melting on pizzas across the country.",
+      ms: "Keju Kenya terbaik, dibuat di tanah tinggi Nyeri sejak 2001 dan cair di atas piza di seluruh negara.",
+    },
+    image: "/work/raka-cheese.jpg",
+    url: "https://23f3000111.github.io/rakacheese-concepts/site-b-fun/",
   },
 ];

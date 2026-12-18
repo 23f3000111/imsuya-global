@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { services, type Service } from "@/data/services";
@@ -19,17 +19,16 @@ import { SceneStill } from "@/components/ui/Stills";
 import { Button } from "@/components/ui/Button";
 import { useStill } from "@/lib/motion";
 import { useLang, useT } from "@/i18n";
-import type { Hung, Site } from "@/components/three/scenes/Hang";
 
-const Hang = dynamic(() => import("@/components/three/scenes/Hang").then((m) => m.Hang), { ssr: false });
+const Mosaic = dynamic(() => import("@/components/three/scenes/Mosaic").then((m) => m.Mosaic), { ssr: false });
+const Bot = dynamic(() => import("@/components/three/scenes/Bot").then((m) => m.Bot), { ssr: false });
 
 const COPY = {
   en: {
     process: ["How we run it,", "and what you get."],
-    processIntro:
-      "Six stages from first conversation to launch day. The deliverables sit against the stage that produces them.",
+    processIntro: "Six stages, from the first call to launch day.",
     youGet: "You get",
-    related: ["In the", "wild."],
+    related: ["Samples of our", "Creations."],
     merch: ["Brands we have", "produced for."],
     merchList: "What we produced",
     merchAlt: "merchandise designed by Imsuya Global",
@@ -50,10 +49,9 @@ const COPY = {
   },
   ms: {
     process: ["Cara kami laksanakan,", "dan apa anda dapat."],
-    processIntro:
-      "Enam peringkat dari perbualan pertama hingga hari pelancaran. Hasil kerja diletakkan pada peringkat yang menghasilkannya.",
+    processIntro: "Enam peringkat, dari panggilan pertama hingga hari pelancaran.",
     youGet: "Anda dapat",
-    related: ["Dalam dunia", "sebenar."],
+    related: ["Contoh hasil", "ciptaan kami."],
     merch: ["Jenama yang", "kami hasilkan."],
     merchList: "Apa yang kami hasilkan",
     merchAlt: "barangan direka oleh Imsuya Global",
@@ -81,17 +79,22 @@ const COPY = {
  */
 const STAGE_OF_FEATURE = [1, 2, 3, 5];
 
-const LIVE: Site[] = [
-  { image: "/work/roadtainers.jpg", address: "roadtainers.co.ke" },
-  { image: "/work/twinkle-kidz.jpg", address: "twinklekidzttdi.com" },
-  { image: "/work/px98.jpg", address: "px98lubricants.com" },
-  { image: "/work/mir.jpg", address: "myindustrialrealtors.com" },
-  { image: "/work/legendary.jpg", address: "legendary.com.my" },
-];
-const APPS: Site[] = [
-  { image: "/services/demos/gigyard.jpg", address: "gigyard.com.au" },
-  { image: "/services/demos/safeeds-auto-transport.jpg", address: "safeedsautotransport.com" },
-];
+/** What each service's header shows, turning over from one to the next. */
+const SHOWS: Record<string, { pictures: string[]; aspect: number }> = {
+  "website-design-development": {
+    pictures: ["/work/roadtainers.jpg", "/work/twinkle-kidz.jpg", "/work/px98.jpg", "/work/mir.jpg", "/work/legendary.jpg"],
+    aspect: 1600 / 748,
+  },
+  "custom-web-applications": {
+    pictures: ["/services/demos/gigyard.jpg", "/services/demos/safeeds-auto-transport.jpg"],
+    aspect: 1600 / 800,
+  },
+  "custom-digital-design": {
+    pictures: ["/merchandise/house-of-pickle.jpg", "/merchandise/legion-tactical.jpg", "/merchandise/sws-sprint-cup.jpg", "/merchandise/evas-racing-team.jpg"],
+    aspect: 1.5,
+  },
+};
+const HOLD = 4800;
 
 export function ServiceBody({ service }: { service: Service }) {
   const { lang } = useLang();
@@ -110,29 +113,32 @@ export function ServiceBody({ service }: { service: Service }) {
     .map((r) => projects.find((p) => p.slug === r))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-  /** What hangs in front of the headline: the thing this service makes. */
-  const items = useMemo((): Hung[] => {
-    const board = (i: number) => ({ kind: "board" as const, image: merchandise[i].image, name: merchandise[i].name, note: merchandise[i].kind[lang] });
-    switch (service.slug) {
-      case "website-design-development":
-        return [{ id: "site", kind: "browser", sites: LIVE, x: 0, y: 0, size: 0.98 }];
-      case "custom-web-applications":
-        return [
-          { id: "gigyard", kind: "browser", sites: APPS, x: -0.06, y: 0.18, size: 0.84 },
-          { id: "safeeds", kind: "browser", sites: [APPS[1], APPS[0]], x: 0.12, y: -0.24, size: 0.7, z: 1.1 },
-        ];
-      case "ai-products":
-        return [
-          { id: "voice", kind: "orb", x: -0.2, y: 0.12, size: 0.5 },
-          { id: "chat", kind: "phone", x: 0.26, y: -0.04, size: 0.4, z: 0.5 },
-        ];
-      default:
-        return [
-          { id: "pickle", ...board(5), x: -0.08, y: 0.22, size: 0.8 },
-          { id: "legion", ...board(3), x: 0.12, y: -0.22, size: 0.72, z: 1 },
-        ];
-    }
-  }, [service.slug, lang]);
+  // The header's picture turns over to the next one now and then, and when tapped.
+  const show = SHOWS[service.slug];
+  const [at, setAt] = useState(0);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 767px)");
+    const set = () => setNarrow(q.matches);
+    set();
+    q.addEventListener("change", set);
+    return () => q.removeEventListener("change", set);
+  }, []);
+  useEffect(() => {
+    if (still || !show || show.pictures.length < 2) return;
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.35 });
+    if (host.current) io.observe(host.current);
+    const timer = window.setInterval(() => {
+      if (onScreen && !document.hidden) setAt((i) => (i + 1) % show.pictures.length);
+    }, HOLD);
+    return () => {
+      io.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [still, show]);
+  const [pulse, setPulse] = useState(0);
+  const level = useRef(0);
 
   return (
     <>
@@ -162,7 +168,23 @@ export function ServiceBody({ service }: { service: Service }) {
             </div>
           </div>
         </div>
-        <Hang key={service.slug} host={host} spot={spot} items={items} still={still} fallback={<SceneStill name={service.slug} />} />
+        {show ? (
+          <Mosaic
+            key={service.slug}
+            host={host}
+            spot={spot}
+            pictures={show.pictures}
+            aspect={show.aspect}
+            cols={narrow ? 20 : 30}
+            index={at}
+            pulse={pulse}
+            still={still}
+            onPick={() => (show.pictures.length > 1 ? setAt((i) => (i + 1) % show.pictures.length) : setPulse((n) => n + 1))}
+            fallback={<SceneStill name={service.slug} />}
+          />
+        ) : (
+          <Bot host={host} spot={spot} tone="night" level={level} still={still} wall fallback={<SceneStill name={service.slug} />} />
+        )}
       </section>
 
       {/*
@@ -206,9 +228,9 @@ export function ServiceBody({ service }: { service: Service }) {
       */}
       <section data-ground="navy" className="bg-navy text-white">
         <div className="shell shell-rail py-20 lg:py-32">
-          <div className="mb-14 grid gap-6 lg:mb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <div className="mb-14 xl:mb-20 xl:text-center">
             <Headline lines={copy.process} className="display-2" />
-            <p className="max-w-[30rem] text-[1.125rem] leading-normal text-white/80">{copy.processIntro}</p>
+            <p className="mt-5 text-[1.1875rem] leading-normal text-white/80">{copy.processIntro}</p>
           </div>
           <ProcessFlow deliverableFor={deliverableFor} youGetLabel={copy.youGet} />
         </div>

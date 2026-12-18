@@ -13,6 +13,8 @@
  * sharp at any size.
  *
  * `w` and `h` are the artwork's size, used for the aspect ratio only.
+ *
+ * The RMC, SWS and Sodi logos came off the band in Part 5 (17 Dec 2026).
  */
 export type Client = { slug: string; name: string; w: number; h: number; ext?: "png" | "svg" };
 
@@ -20,11 +22,8 @@ export const clients: Client[] = [
   { slug: "roadtainers", name: "Roadtainers Mombasa", w: 720, h: 218 },
   { slug: "legendary", name: "Legendary", w: 1400, h: 206, ext: "svg" },
   { slug: "px98", name: "PX98", w: 325, h: 260 },
-  { slug: "rotax", name: "Rotax RMC International Trophy Asia", w: 618, h: 260 },
   { slug: "twinkle-kidz", name: "Twinkle Kidz", w: 632, h: 260 },
-  { slug: "sws", name: "SWS Sodi World Series", w: 720, h: 129 },
   { slug: "swisseye", name: "Swisseye", w: 720, h: 109 },
-  { slug: "sodi", name: "Sodi Kart Racing", w: 720, h: 144 },
   { slug: "rc-tank-biathlon", name: "RC Tank Biathlon Malaysia", w: 465, h: 260 },
   { slug: "rc-tank-legion", name: "RC Tank Legion Shop", w: 260, h: 260 },
 ];

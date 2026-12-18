@@ -4,7 +4,7 @@ import { useRef } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
-import { OrbStill } from "@/components/ui/Stills";
+import { BotStill } from "@/components/ui/Stills";
 import { PlayIcon, StopIcon } from "@/components/ui/Icons";
 import { useStill } from "@/lib/motion";
 import { useNear } from "@/lib/useNear";
@@ -12,7 +12,7 @@ import { useVoice } from "@/lib/useVoice";
 import { useFlat } from "@/lib/webgl";
 import { useLang } from "@/i18n";
 
-const Presence = dynamic(() => import("@/components/three/scenes/Presence").then((m) => m.Presence), { ssr: false });
+const Bot = dynamic(() => import("@/components/three/scenes/Bot").then((m) => m.Bot), { ssr: false });
 
 const COPY = {
   en: {
@@ -46,7 +46,7 @@ export function MeetMaya() {
     <section ref={host} className="stage-host relative z-10 -mt-10 overflow-hidden rounded-t-[40px] bg-white lg:-mt-16 lg:rounded-t-[64px]">
       <div className="shell relative grid items-center gap-10 py-20 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16 lg:py-28">
         <div ref={spot} aria-hidden className="relative mx-auto aspect-square w-[min(72vw,19rem)] lg:w-[min(100%,66svh)]">
-          {flat && <OrbStill />}
+          {flat && <BotStill tone="ember" />}
         </div>
         <div className="relative z-10">
           <Headline lines={copy.lines} accent={lang === "en" ? ["answers"] : ["menjawab"]} className="text-[clamp(2.7rem,min(5.9vw,12vh),6.75rem)] font-semibold leading-[0.97] tracking-[-0.05em]" />
@@ -63,10 +63,10 @@ export function MeetMaya() {
         </div>
       </div>
       {near && (
-        <Presence
+        <Bot
           host={host}
           spot={spot}
-          tone="night"
+          tone="ember"
           level={voice.level}
           still={still}
           wall

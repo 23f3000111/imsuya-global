@@ -17,19 +17,17 @@ const COPY = {
     lines: ["Built by", "Imsuya."],
     hint: "Throw the top one to see the next.",
     open: "See the project",
-    all: (n: number) => `See all ${n} projects`,
+    all: "See all projects",
     next: "Next project",
     prev: "Previous project",
-    of: (a: number, b: number) => `${a} of ${b}`,
   },
   ms: {
     lines: ["Dibina oleh", "Imsuya."],
     hint: "Lontar yang teratas untuk melihat yang seterusnya.",
     open: "Lihat projek ini",
-    all: (n: number) => `Lihat semua ${n} projek`,
+    all: "Lihat semua projek",
     next: "Projek seterusnya",
     prev: "Projek sebelumnya",
-    of: (a: number, b: number) => `${a} daripada ${b}`,
   },
 };
 
@@ -122,7 +120,6 @@ export function Work() {
           <Headline lines={copy.lines} className="display-2" />
           <div className="max-lg:order-3 lg:mt-16">
             <div aria-live="polite" className="min-h-[8.75rem]">
-              <p className="text-[0.9375rem] tabular-nums text-soft">{copy.of(at + 1, n)}</p>
               <p className="display-4 mt-1">{now.name}</p>
               <p className="mt-2 max-w-[24rem] text-[1.0625rem] leading-normal text-muted">{t(now.summary)}</p>
             </div>
@@ -167,7 +164,7 @@ export function Work() {
 
       <div className="shell mt-12 lg:mt-20">
         <Button href="/portfolio" tone="navy">
-          {copy.all(projects.length)}
+          {copy.all}
         </Button>
       </div>
     </section>

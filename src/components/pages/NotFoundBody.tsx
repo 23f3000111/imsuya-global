@@ -1,21 +1,21 @@
 "use client";
 
 import { useRef } from "react";
+import type { ShapeId } from "@/components/three/kit/pixelArt";
 import dynamic from "next/dynamic";
 import { Headline } from "@/components/ui/Headline";
 import { Button } from "@/components/ui/Button";
 import { useStill } from "@/lib/motion";
 import { useLang } from "@/i18n";
-import type { Hung } from "@/components/three/scenes/Hang";
 
-const Hang = dynamic(() => import("@/components/three/scenes/Hang").then((m) => m.Hang), { ssr: false });
+const Swarm = dynamic(() => import("@/components/three/scenes/Swarm").then((m) => m.Swarm), { ssr: false });
 
 const COPY = {
-  en: { lines: ["This page", "isn't here."], body: "The link may be old, or the address mistyped. Give the logo a throw, then head back.", home: "Go to the home page", work: "See our work" },
-  ms: { lines: ["Halaman ini", "tiada di sini."], body: "Pautannya mungkin lama, atau alamatnya tersilap taip. Lontar logo ini, kemudian kembali.", home: "Ke laman utama", work: "Lihat kerja kami" },
+  en: { lines: ["This page", "isn't here."], body: "The link may be old, or the address mistyped. Scatter the logo, then head back.", home: "Go to the home page", work: "See our work" },
+  ms: { lines: ["Halaman ini", "tiada di sini."], body: "Pautannya mungkin lama, atau alamatnya tersilap taip. Serakkan logo ini, kemudian kembali.", home: "Ke laman utama", work: "Lihat kerja kami" },
 };
 
-const ITEMS: Hung[] = [{ id: "mark", kind: "mark", x: 0, y: 0, size: 0.72 }];
+const SHAPES: ShapeId[] = ["brands"];
 
 export function NotFoundBody() {
   const { lang } = useLang();
@@ -23,6 +23,7 @@ export function NotFoundBody() {
   const still = useStill();
   const host = useRef<HTMLElement>(null);
   const spot = useRef<HTMLDivElement>(null);
+  const mark = useRef<ShapeId>("brands");
 
   return (
     <section ref={host} className="stage-host relative overflow-hidden lg:h-svh lg:min-h-[580px]">
@@ -41,7 +42,7 @@ export function NotFoundBody() {
           </div>
         </div>
       </div>
-      <Hang host={host} spot={spot} items={ITEMS} still={still} />
+      <Swarm host={host} spot={spot} shapes={SHAPES} active={mark} ready still={still} />
     </section>
   );
 }

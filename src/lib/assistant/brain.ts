@@ -1,4 +1,5 @@
 import { office, site, whatsappLink } from "@/data/site";
+import { VOICE_NAME } from "@/data/assistants";
 import { process, services } from "@/data/services";
 import { projects, type Project } from "@/data/projects";
 import { aiProducts } from "@/data/aiProducts";
@@ -167,14 +168,14 @@ const en = {
     `Yes — merchandise is part of our **Digital Design** service: apparel, team kits, venue branding and packaging, designed and produced in-house. Recent work includes ${work}.`,
   seo: "Yes — SEO is built into every website we make, not sold as an extra: structured data, clean URLs, sitemaps, fast performance and answer-shaped content, so you're found on Google and in AI tools like ChatGPT and Google AI Overviews.",
   assistants:
-    "We make three AI assistants:\n- **Zuri** answers your phone day and night, books the appointment and logs every call in a dashboard.\n- **Maya** does all of that, and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews and updates the tools you already use.\n- **Yara** does everything Maya does, and answers your own questions out loud from your records.\n\nWe set her up for your business, so book a demo or message the team. You can listen to Maya take a call on their page.",
-  yara:
-    "**Yara** does everything Maya does, and answers you too. Her dashboard has a page you talk to: ask how the day went or who's in today, and she checks your own records and tells you. Book a demo and we'll show you how she'd work for your business.",
+    `We make three AI assistants:\n- **Zuri** answers your phone day and night, books the appointment and logs every call in a dashboard.\n- **Maya** does all of that, and also answers WhatsApp, Instagram, Messenger and website chat, replies to Google reviews and updates the tools you already use.\n- **${VOICE_NAME}** does everything Maya does, and answers your own questions out loud from your records.\n\nWe set her up for your business, so book a demo or message the team. You can listen to Maya take a call on their page.`,
+  voice:
+    `**${VOICE_NAME}** does everything Maya does, and answers you too. Her dashboard has a page you talk to: ask how the day went or who's in today, and she checks your own records and tells you. Book a demo and we'll show you how she'd work for your business.`,
   outbound:
     "Yes, on request. Our assistants answer your calls as standard, and if you also want yours to call your customers, we build that in for you. Tell us who she should call and what about.",
   assistantsPrice: "The price depends on your calls, your channels and the tools she connects to, so we quote it after a short demo.",
   audit:
-    "Yes, it's free. Type your website's address and we check it the way your customers meet it, then email you a score and what to fix first in about 5 minutes.",
+    "Yes, it's free. Type your website's address and we check it the way your customers meet it, then email you a score and what to fix first in under 10 minutes.",
   bot: "I'm Imsuya Global's automated website assistant, not a person. I can answer common questions and pass your brief to the team. If you'd rather talk to someone, WhatsApp the team — a person will reply.",
   thanks: "You're welcome! Anything else I can help with?",
   bye: "Thanks for stopping by! Whenever you're ready, the team is one WhatsApp message away.",
@@ -310,14 +311,14 @@ const ms: Copy = {
     `Ya — barangan ialah sebahagian daripada perkhidmatan **Reka Bentuk Digital** kami: pakaian, kit pasukan, penjenamaan premis dan pembungkusan, direka dan dihasilkan secara dalaman. Antara kerja terkini: ${work}.`,
   seo: "Ya — SEO dibina dalam setiap laman web kami, bukan dijual sebagai tambahan: data berstruktur, URL yang kemas, peta laman, prestasi pantas dan kandungan berbentuk jawapan, supaya anda ditemui di Google dan dalam alat AI seperti ChatGPT dan Google AI Overviews.",
   assistants:
-    "Kami membina tiga pembantu AI:\n- **Zuri** menjawab telefon anda siang dan malam, menempah janji temu dan merekodkan setiap panggilan dalam papan pemuka.\n- **Maya** melakukan semua itu, dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google serta mengemas kini alat yang anda sudah guna.\n- **Yara** melakukan semua yang Maya lakukan, dan menjawab soalan anda sendiri dengan suara daripada rekod anda.\n\nKami menyediakannya khas untuk perniagaan anda, jadi tempah demo atau hantar mesej kepada pasukan. Anda boleh mendengar Maya menjawab panggilan di halaman mereka.",
-  yara:
-    "**Yara** melakukan semua yang Maya lakukan, dan turut menjawab anda. Papan pemukanya mempunyai halaman yang boleh anda ajak berbual: tanya bagaimana hari anda atau siapa yang bekerja hari ini, dan dia menyemak rekod anda sendiri lalu memberitahu anda. Tempah demo dan kami akan tunjukkan cara dia bekerja untuk perniagaan anda.",
+    `Kami membina tiga pembantu AI:\n- **Zuri** menjawab telefon anda siang dan malam, menempah janji temu dan merekodkan setiap panggilan dalam papan pemuka.\n- **Maya** melakukan semua itu, dan turut menjawab WhatsApp, Instagram, Messenger dan chat laman web, membalas ulasan Google serta mengemas kini alat yang anda sudah guna.\n- **${VOICE_NAME}** melakukan semua yang Maya lakukan, dan menjawab soalan anda sendiri dengan suara daripada rekod anda.\n\nKami menyediakannya khas untuk perniagaan anda, jadi tempah demo atau hantar mesej kepada pasukan. Anda boleh mendengar Maya menjawab panggilan di halaman mereka.`,
+  voice:
+    `**${VOICE_NAME}** melakukan semua yang Maya lakukan, dan turut menjawab anda. Papan pemukanya mempunyai halaman yang boleh anda ajak berbual: tanya bagaimana hari anda atau siapa yang bekerja hari ini, dan dia menyemak rekod anda sendiri lalu memberitahu anda. Tempah demo dan kami akan tunjukkan cara dia bekerja untuk perniagaan anda.`,
   outbound:
     "Ya, atas permintaan. Pembantu kami menjawab panggilan anda secara standard, dan jika anda juga mahu dia menelefon pelanggan anda, kami bina fungsi itu untuk anda. Beritahu kami siapa yang perlu dihubungi dan tentang apa.",
   assistantsPrice: "Harganya bergantung pada panggilan, saluran dan alat yang disambungkan, jadi kami beri sebut harga selepas demo ringkas.",
   audit:
-    "Ya, ia percuma. Taip alamat laman web anda dan kami menyemaknya seperti pelanggan melihatnya, kemudian menghantar skor serta perkara yang perlu dibaiki dahulu melalui e-mel dalam kira-kira 5 minit.",
+    "Ya, ia percuma. Taip alamat laman web anda dan kami menyemaknya seperti pelanggan melihatnya, kemudian menghantar skor serta perkara yang perlu dibaiki dahulu melalui e-mel dalam masa kurang daripada 10 minit.",
   bot: "Saya pembantu laman web automatik Imsuya Global, bukan manusia. Saya boleh menjawab soalan lazim dan menghantar taklimat anda kepada pasukan. Jika anda mahu bercakap dengan seseorang, WhatsApp pasukan kami — seorang ahli pasukan akan membalas.",
   thanks: "Sama-sama! Ada apa-apa lagi yang boleh saya bantu?",
   bye: "Terima kasih kerana singgah! Bila-bila masa anda bersedia, pasukan kami hanya satu mesej WhatsApp sahaja.",
@@ -524,7 +525,7 @@ const RULES: [Intent, RegExp, number][] = [
   ],
   // Their names settle it; the general words only when nothing firmer matches,
   // so "are you an AI assistant?" is still a question about this chat.
-  ["assistants", /\b(zuri|maya|yara)\b/, 7],
+  ["assistants", new RegExp(`\\b(zuri|maya|${VOICE_NAME.toLowerCase()})\\b`), 7],
   ["assistants", OUTBOUND, 6],
   [
     "assistants",
@@ -1047,9 +1048,9 @@ function answer(intent: Intent, r: Composer, s: BrainState, ctx: Context, text: 
       seo(r, s, text);
       break;
     case "assistants": {
-      const yara = /\byara\b/.test(text) && !/\b(zuri|maya)\b/.test(text);
+      const third = new RegExp(`\\b${VOICE_NAME.toLowerCase()}\\b`).test(text) && !/\b(zuri|maya)\b/.test(text);
       const price = /\b(price|prices|pricing|costs?|how much|charges?|fees?|rates?|harga|kos|berapa|caj)\b/.test(text);
-      const said = OUTBOUND.test(text) ? c.outbound : yara ? c.yara : c.assistants;
+      const said = OUTBOUND.test(text) ? c.outbound : third ? c.voice : c.assistants;
       r.say(price ? `${said}\n\n${c.assistantsPrice}` : said)
         .show({ kind: "links", links: [pageLink("/ai-assistants", r.lang)] })
         .chips([chip(c.chip.demo, "start:ai-products"), chip(c.chip.whatsapp, "intent:contact")]);

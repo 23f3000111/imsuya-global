@@ -1,15 +1,21 @@
 import type { L10n } from "@/i18n/types";
 
 /*
- * Zuri, Maya and Yara: what each one does, taken from the products themselves.
+ * Zuri, Maya and the third assistant: what each one does, taken from the products themselves.
  *
  * The chats are real exchanges with Maya, and the lines under "she does the
  * paperwork" are what her dashboard records as sent. The dashboard pictures
- * show a sample salon, so no client's name or data appears here. Yara's
+ * show a sample salon, so no client's name or data appears here. The third one's
  * answers are read off those same pictures, so every number on the page agrees.
  */
 
-export type AssistantId = "zuri" | "maya" | "yara";
+/**
+ * The third assistant's name. Part 5 asked for a new one in place of Yara; the
+ * client is choosing from a shortlist, and this is the only place it is set.
+ */
+export const VOICE_NAME = "Intan";
+
+export type AssistantId = "zuri" | "maya" | "voice";
 
 export type Assistant = {
   id: AssistantId;
@@ -39,12 +45,12 @@ export const assistants: Assistant[] = [
     },
   },
   {
-    id: "yara",
-    name: "Yara",
+    id: "voice",
+    name: VOICE_NAME,
     title: { en: ["Just ask", "your business."], ms: ["Tanya sahaja", "perniagaan anda."] },
     body: {
-      en: "Everything Maya does, plus a voice for you. Ask Yara how today went and she checks your own records and tells you, with no dashboard to dig through.",
-      ms: "Semua yang Maya lakukan, ditambah suara untuk anda. Tanya Yara bagaimana hari ini dan dia menyemak rekod anda sendiri lalu memberitahu anda, tanpa perlu mencari dalam papan pemuka.",
+      en: `Everything Maya does, plus a voice for you. Ask ${VOICE_NAME} how today went and she checks your own records and tells you, with no dashboard to dig through.`,
+      ms: `Semua yang Maya lakukan, ditambah suara untuk anda. Tanya ${VOICE_NAME} bagaimana hari ini dan dia menyemak rekod anda sendiri lalu memberitahu anda, tanpa perlu mencari dalam papan pemuka.`,
     },
   },
 ];
@@ -53,50 +59,50 @@ export const assistants: Assistant[] = [
 export const compare: { label: L10n; has: Record<AssistantId, boolean | "request"> }[] = [
   {
     label: { en: "Answers every phone call, day and night", ms: "Menjawab setiap panggilan telefon, siang dan malam" },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: true, maya: true, voice: true },
   },
   {
     label: { en: "Books, moves and cancels appointments", ms: "Menempah, mengubah dan membatalkan janji temu" },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: true, maya: true, voice: true },
   },
   {
     // Not in the demos: built in for a client who wants it (owner, 16 Dec 2026).
     label: { en: "Calls your customers for you", ms: "Menelefon pelanggan bagi pihak anda" },
-    has: { zuri: "request", maya: "request", yara: "request" },
+    has: { zuri: "request", maya: "request", voice: "request" },
   },
   {
     label: {
       en: "Emails the customer, the staff member and you, with a calendar invite",
       ms: "Menghantar e-mel kepada pelanggan, kakitangan dan anda, bersama jemputan kalendar",
     },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: true, maya: true, voice: true },
   },
   {
     label: { en: "Passes special requests to your team", ms: "Menyampaikan permintaan khas kepada pasukan anda" },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: true, maya: true, voice: true },
   },
   {
     label: {
       en: "A CRM dashboard: calls, transcripts, bookings, customers and revenue",
       ms: "Papan pemuka CRM: panggilan, transkrip, tempahan, pelanggan dan hasil",
     },
-    has: { zuri: true, maya: true, yara: true },
+    has: { zuri: true, maya: true, voice: true },
   },
   {
     label: { en: "Answers WhatsApp, Instagram, Messenger and website chat", ms: "Menjawab WhatsApp, Instagram, Messenger dan chat laman web" },
-    has: { zuri: false, maya: true, yara: true },
+    has: { zuri: false, maya: true, voice: true },
   },
   {
     label: { en: "Replies to your Google reviews", ms: "Membalas ulasan Google anda" },
-    has: { zuri: false, maya: true, yara: true },
+    has: { zuri: false, maya: true, voice: true },
   },
   {
     label: { en: "Updates your CRM, calendar, spreadsheet and team chat", ms: "Mengemas kini CRM, kalendar, hamparan dan chat pasukan anda" },
-    has: { zuri: false, maya: true, yara: true },
+    has: { zuri: false, maya: true, voice: true },
   },
   {
     label: { en: "Answers your own questions, out loud", ms: "Menjawab soalan anda sendiri, dengan suara" },
-    has: { zuri: false, maya: false, yara: true },
+    has: { zuri: false, maya: false, voice: true },
   },
 ];
 
@@ -311,11 +317,11 @@ export const screens: Record<"zuri" | "maya", Screen[]> = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* Yara                                                                        */
+/* The third assistant, answering out loud                                    */
 /* -------------------------------------------------------------------------- */
 
 /** Each answer is read off the sample dashboard above it. */
-export const yaraAnswers: { ask: L10n; answer: L10n }[] = [
+export const voiceAnswers: { ask: L10n; answer: L10n }[] = [
   {
     ask: { en: "How was this week?", ms: "Macam mana minggu ini?" },
     answer: {

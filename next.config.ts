@@ -87,9 +87,15 @@ const nextConfig: NextConfig = {
       // the surviving case study rather than leaving a 404 behind.
       {
         source: "/portfolio/victoriashire-one",
-        destination: "/portfolio/victoriashire-three",
+        destination: "/portfolio",
         permanent: true,
       },
+      // Off the portfolio in Part 5 (17 Dec 2026).
+      ...["mojo-momo-crav", "victoriashire-three", "wrap-district", "my-french-factory-b"].map((slug) => ({
+        source: `/portfolio/${slug}`,
+        destination: "/portfolio",
+        permanent: true,
+      })),
       // The CTO's portrait moved to a new file when the real photograph
       // replaced the stock placeholder; anything that cached the old URL
       // (search results, shared structured data) follows it.

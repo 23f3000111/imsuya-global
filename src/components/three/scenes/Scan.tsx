@@ -121,7 +121,9 @@ function Desk({
     const t = clock.elapsedTime;
     const h = hand.current;
     // The near edge of the keyboard looms larger than the screen does.
-    const s = Math.min(p.w / (LAPTOP_W * 1.24), p.h / 5.3, 1.6);
+    // Straight on, the front of the keyboard comes toward you and looks
+    // wider than the screen, so it is drawn smaller than when it stood at an angle.
+    const s = Math.min(p.w / (LAPTOP_W * 1.55), p.h / 5.8, 1.35);
     const half = (LAPTOP_W / 2) * s;
 
     lidSpring.current.target = 1;
@@ -143,15 +145,16 @@ function Desk({
     const edge = Math.min(scan.current, 1 - scan.current);
     line.current = THREE.MathUtils.smoothstep(edge, 0.002, 0.03) * THREE.MathUtils.smoothstep(open.current, 0.6, 0.95);
 
-    const to = h.inside && h.mouse ? { x: (h.x - p.x) * 0.045, y: (h.y - p.y) * 0.035 } : { x: still ? 0 : Math.sin(t * 0.45) * 0.07, y: still ? 0 : Math.cos(t * 0.38) * 0.04 };
+    // Straight on to the viewer (Part 5), leaning only a touch toward the hand.
+    const to = h.inside && h.mouse ? { x: (h.x - p.x) * 0.018, y: (h.y - p.y) * 0.015 } : { x: 0, y: still ? 0 : Math.cos(t * 0.38) * 0.02 };
     lean.current.x += (to.x - lean.current.x) * (1 - Math.pow(0.03, dt));
     lean.current.y += (to.y - lean.current.y) * (1 - Math.pow(0.03, dt));
-    g.position.set(p.x, p.y + 0.42 * s + (still ? 0 : Math.sin(t * 0.8) * 0.05), 0.9);
-    g.rotation.set(0.2 - lean.current.y, -0.34 + lean.current.x, 0.015);
+    g.position.set(p.x, p.y + 0.42 * s + (still ? 0 : Math.sin(t * 0.8) * 0.05), 0.3);
+    g.rotation.set(0.12 - lean.current.y, lean.current.x, 0);
     g.scale.setScalar(s);
     g.updateMatrixWorld();
 
-    grip.current = [{ id: 0, x: p.x, y: p.y, z: 0.9, rx: half, ry: 2.3 * s }];
+    grip.current = [{ id: 0, x: p.x, y: p.y, z: 0.3, rx: half, ry: 2.3 * s }];
     restHand(h, dt);
 
     frame.current++;

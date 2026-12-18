@@ -1,49 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { PauseButton } from "@/components/ui/PauseButton";
 import { SceneStill } from "@/components/ui/Stills";
 import { onPreloaderLift } from "@/lib/preloader";
 import { useStill } from "@/lib/motion";
 import { useLang } from "@/i18n";
-import type { MobileId } from "@/components/three/scenes/Mobile";
+import type { ShapeId } from "@/components/three/kit/pixelArt";
 
-const Mobile = dynamic(() => import("@/components/three/scenes/Mobile").then((m) => m.Mobile), { ssr: false });
+const Swarm = dynamic(() => import("@/components/three/scenes/Swarm").then((m) => m.Swarm), { ssr: false });
 
-/** What each thing on the mobile is, in the order the headline names them. */
-const ORDER: MobileId[] = ["websites", "assistants", "software", "brands"];
-const GOES: Record<MobileId, string> = {
-  websites: "/services/website-design-development",
-  assistants: "/ai-assistants",
-  software: "/services/custom-web-applications",
-  brands: "/services/custom-digital-design",
-};
+/** What the squares gather into, in the order the headline names them. */
+const ORDER: ShapeId[] = ["websites", "assistants", "software", "brands"];
 
 const COPY = {
   en: {
-    h1: "AI creative agency & website development studio in Malaysia",
+    h1: "Building the Digital Future of Your Business.",
     weBuild: "We build",
     things: { websites: "websites.", assistants: "AI assistants.", software: "software.", brands: "brands." },
     whole: "We build websites, AI assistants, software and brands.",
-    sub: "The dream team that takes an idea and converts it into your digital reality. Based in Malaysia, servicing a global audience.",
+    sub: "We design and develop powerful websites, intelligent software and custom AI solutions that transform the way businesses operate, connect and grow.",
     start: "Start a project",
     work: "See our work",
-    hint: "Grab one. Throw it.",
-    labels: { websites: "Website design", assistants: "Meet the AI assistants", software: "Web apps & software", brands: "Brand & design" },
   },
   ms: {
-    h1: "Agensi kreatif AI & studio pembangunan laman web di Malaysia",
+    h1: "Membina Masa Depan Digital Perniagaan Anda.",
     weBuild: "Kami bina",
     things: { websites: "laman web.", assistants: "pembantu AI.", software: "perisian.", brands: "jenama." },
     whole: "Kami bina laman web, pembantu AI, perisian dan jenama.",
-    sub: "Pasukan idaman yang menjadikan idea anda realiti digital. Berpangkalan di Malaysia, melayani dunia.",
+    sub: "Kami mereka bentuk dan membangunkan laman web yang berkuasa, perisian pintar dan penyelesaian AI tersuai yang mengubah cara perniagaan beroperasi, berhubung dan berkembang.",
     start: "Mulakan projek",
     work: "Lihat kerja kami",
-    hint: "Pegang satu. Lontar.",
-    labels: { websites: "Reka bentuk laman web", assistants: "Kenali pembantu AI", software: "Aplikasi web & perisian", brands: "Jenama & reka bentuk" },
   },
 };
 
@@ -52,15 +41,14 @@ const HOLD = 3600;
 
 export function Hero() {
   const host = useRef<HTMLElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
+  const spot = useRef<HTMLDivElement>(null);
   const { lang } = useLang();
   const copy = COPY[lang];
-  const router = useRouter();
   const still = useStill();
 
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
-  const active = useRef<MobileId>(ORDER[0]);
+  const active = useRef<ShapeId>(ORDER[0]);
 
   useEffect(() => onPreloaderLift(() => setReady(true)), []);
 
@@ -82,8 +70,6 @@ export function Hero() {
       window.clearInterval(timer);
     };
   }, [ready, still]);
-
-  const labels = useMemo(() => copy.labels, [copy]);
 
   return (
     <section ref={host} className="stage-host relative flex h-svh min-h-[580px] flex-col justify-end overflow-hidden bg-void">
@@ -112,22 +98,13 @@ export function Hero() {
         </p>
       </div>
 
-      <Mobile
-        host={host}
-        active={active}
-        ready={ready}
-        still={still}
-        label={label}
-        labels={labels}
-        onPick={(id) => router.push(GOES[id])}
-        fallback={<SceneStill name="home" />}
-      />
-
-      <span
-        ref={label}
+      {/* Where the squares gather: above the words on a phone, to the right of them on a wide screen. */}
+      <div
+        ref={spot}
         aria-hidden
-        className="pointer-events-none absolute left-0 top-0 z-20 whitespace-nowrap rounded-full bg-navy px-4 py-2 text-[0.9375rem] font-medium text-white opacity-0 transition-opacity duration-200"
+        className="pointer-events-none absolute inset-x-[6%] top-[12%] h-[37%] lg:left-auto lg:right-[4%] lg:top-[13%] lg:h-[50%] lg:w-[50%]"
       />
+      <Swarm host={host} spot={spot} shapes={ORDER} active={active} ready={ready} still={still} fallback={<SceneStill name="home" />} />
 
       <div className="absolute inset-x-0 bottom-0 z-20">
         <div className="shell flex flex-col-reverse gap-5 pb-6 sm:flex-row sm:items-center sm:gap-7 lg:gap-9 lg:pb-9">
@@ -142,12 +119,11 @@ export function Hero() {
           </div>
           {/* The page's heading is the line people search for. The big words
               above make the same promise, one thing at a time. */}
-          <div className="max-w-[33rem] text-[0.9375rem] leading-snug max-lg:sm:pr-16">
-            <h1 className="font-medium text-paper">{copy.h1}</h1>
-            <p className="mt-1 hidden text-muted lg:block">{copy.sub}</p>
+          <div className="min-w-0 max-w-[41rem] flex-1 leading-snug max-lg:sm:pr-16">
+            <h1 className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-paper lg:text-[1.125rem]">{copy.h1}</h1>
+            <p className="mt-1 hidden text-pretty text-[0.9375rem] text-muted lg:block">{copy.sub}</p>
           </div>
-          <div className="ml-auto hidden items-center gap-3 pr-48 text-[0.9375rem] text-muted xl:flex">
-            <span className="whitespace-nowrap">{copy.hint}</span>
+          <div className="ml-auto hidden shrink-0 items-center pr-48 xl:flex">
             <PauseButton />
           </div>
         </div>

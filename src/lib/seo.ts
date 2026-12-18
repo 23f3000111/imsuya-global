@@ -234,8 +234,7 @@ export function projectSchema(project: Project): Json {
 }
 
 /**
- * The two assistants a business can have today. Yara is on the page but not
- * here: nothing is marked up as on offer until it is.
+ * The three assistants a business can have, each marked up as a service.
  */
 export function assistantsSchema(): Json[] {
   return assistants.map((a) => ({

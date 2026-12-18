@@ -10,7 +10,7 @@ import { useLang } from "@/i18n";
 const COPY = {
   en: {
     lines: ["Is your website", "working for you?"],
-    sub: "Type its address. We check it the way your customers meet it, and email you a score and what to fix first in about 5 minutes.",
+    sub: "Type its address. We check it the way your customers meet it, and email you a score and what to fix first in under 10 minutes.",
     field: "Your website's address",
     placeholder: "yourbusiness.com.my",
     cta: "Get my free audit",
@@ -24,7 +24,7 @@ const COPY = {
   },
   ms: {
     lines: ["Adakah laman web anda", "berfungsi untuk anda?"],
-    sub: "Taip alamatnya. Kami menyemaknya seperti pelanggan melihatnya, dan menghantar skor serta perkara yang perlu dibaiki dahulu melalui e-mel dalam kira-kira 5 minit.",
+    sub: "Taip alamatnya. Kami menyemaknya seperti pelanggan melihatnya, dan menghantar skor serta perkara yang perlu dibaiki dahulu melalui e-mel dalam masa kurang daripada 10 minit.",
     field: "Alamat laman web anda",
     placeholder: "perniagaananda.com.my",
     cta: "Dapatkan audit percuma",

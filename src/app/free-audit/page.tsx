@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-audit",
   title: "Free Website Audit · Your Site's Score in 5 Minutes",
   description:
-    "A free website audit from Imsuya Global: how you show up on Google, speed on phones, contact and trust, compared with up to 3 competitors. Your report arrives by email in about 5 minutes.",
+    "A free website audit from Imsuya Global: how you show up on Google, speed on phones, contact and trust, compared with up to 3 competitors. Your report arrives by email in under 10 minutes.",
 });
 
 export default function FreeAuditPage() {
@@ -24,7 +24,7 @@ export default function FreeAuditPage() {
             url: absoluteUrl("/free-audit"),
             name: "Free website audit",
             description:
-              "Check how a business website does on Google, on phones, for contact and for trust, with a report by email in about 5 minutes.",
+              "Check how a business website does on Google, on phones, for contact and for trust, with a report by email in under 10 minutes.",
           },
         ])}
       />

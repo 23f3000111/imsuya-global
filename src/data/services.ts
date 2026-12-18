@@ -21,13 +21,15 @@ export type Service = {
 // Every service has a visual at /services/<slug>.jpg
 export const serviceImage = (slug: string) => `/services/${slug}.jpg`;
 
-export const process: { step: L10n; detail: L10n }[] = [
+/** `brief` is the short line the process chart shows; `detail` is the full one the chat uses. */
+export const process: { step: L10n; detail: L10n; brief: L10n }[] = [
   {
     step: { en: "Discovery", ms: "Penerokaan" },
     detail: {
       en: "We map your business, market and goals before a single pixel moves.",
       ms: "Kami memahami perniagaan, pasaran dan matlamat anda sebelum satu piksel pun bergerak.",
     },
+    brief: { en: "Your business, market and goals.", ms: "Perniagaan, pasaran dan matlamat anda." },
   },
   {
     step: { en: "Strategy", ms: "Strategi" },
@@ -35,6 +37,7 @@ export const process: { step: L10n; detail: L10n }[] = [
       en: "A clear plan: scope, architecture, milestones and success metrics.",
       ms: "Pelan yang jelas: skop, seni bina, pencapaian dan metrik kejayaan.",
     },
+    brief: { en: "Scope, plan and milestones.", ms: "Skop, pelan dan pencapaian." },
   },
   {
     step: { en: "Design", ms: "Reka Bentuk" },
@@ -42,6 +45,7 @@ export const process: { step: L10n; detail: L10n }[] = [
       en: "Interface, motion and brand direction designed around your users.",
       ms: "Antara muka, animasi dan hala tuju jenama direka berdasarkan pengguna anda.",
     },
+    brief: { en: "Interface, motion and brand.", ms: "Antara muka, gerakan dan jenama." },
   },
   {
     step: { en: "Development", ms: "Pembangunan" },
@@ -49,6 +53,7 @@ export const process: { step: L10n; detail: L10n }[] = [
       en: "Engineered with modern stacks. Fast, secure and maintainable.",
       ms: "Dibina dengan teknologi moden. Pantas, selamat dan mudah diselenggara.",
     },
+    brief: { en: "Fast, secure and easy to maintain.", ms: "Pantas, selamat dan mudah diselenggara." },
   },
   {
     step: { en: "Testing", ms: "Pengujian" },
@@ -56,6 +61,7 @@ export const process: { step: L10n; detail: L10n }[] = [
       en: "Devices, browsers, load and edge cases. Nothing ships untested.",
       ms: "Peranti, pelayar, beban dan kes tepi. Tiada apa dilancarkan tanpa ujian.",
     },
+    brief: { en: "Every device, every edge case.", ms: "Setiap peranti, setiap kes tepi." },
   },
   {
     step: { en: "Launch", ms: "Pelancaran" },
@@ -63,6 +69,7 @@ export const process: { step: L10n; detail: L10n }[] = [
       en: "Deployment, monitoring and a partner who stays after you go live.",
       ms: "Pelancaran, pemantauan dan rakan yang kekal selepas laman anda hidup.",
     },
+    brief: { en: "Live, watched and supported.", ms: "Dilancarkan, dipantau dan disokong." },
   },
 ];
 

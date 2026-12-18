@@ -107,28 +107,28 @@ export const SECTORS: { key: string; label: L10n; pattern: RegExp; projects: str
     label: { en: "Food & beverage", ms: "Makanan & minuman" },
     pattern:
       /\b(food|f & b|f and b|fnb|restaurants?|cafes?|coffee|bakery|bakeries|bistro|catering|kitchen|eatery|desserts?|makanan|minuman|restoran|kafe|kedai makan|roti|kek|katering)\b/,
-    projects: ["toastful", "mojo-momo-crav", "my-french-factory-b"],
+    projects: ["coffeur", "toastful", "hola-beverages", "mzuri-sweets", "sirimon-cheese", "raka-cheese"],
   },
   {
     key: "education",
     label: { en: "Education", ms: "Pendidikan" },
     pattern:
       /\b(education|educational|schools?|preschools?|kindergartens?|daycares?|childcare|nursery|kids|children|tuition|academy|learning (centre|center)|pendidikan|sekolah|prasekolah|tadika|taska|kanak kanak|tuisyen|akademi)\b/,
-    projects: ["twinkle-kidz", "victoriashire-three", "cyw-art-craft"],
+    projects: ["twinkle-kidz", "cyw-art-craft"],
   },
   {
     key: "automotive",
     label: { en: "Automotive", ms: "Automotif" },
     pattern:
       /\b(automotive|cars?|vehicles?|motorsports?|racing|lubricants?|oils?|workshops?|car wraps?|wrapping|detailing|kereta|kenderaan|bengkel|pelincir|automotif)\b/,
-    projects: ["px98", "prince-lubricants", "wrap-district"],
+    projects: ["px98", "prince-lubricants"],
   },
   {
     key: "property",
     label: { en: "Property", ms: "Hartanah" },
     pattern:
       /\b(property|properties|real estate|realtors?|realty|industrial|factory|factories|warehouses?|hartanah|kilang|gudang|ejen hartanah)\b/,
-    projects: ["mir"],
+    projects: ["mir", "kah-group"],
   },
   {
     key: "logistics",
@@ -142,7 +142,14 @@ export const SECTORS: { key: string; label: L10n; pattern: RegExp; projects: str
     label: { en: "Retail & beauty", ms: "Runcit & kecantikan" },
     pattern:
       /\b(retail|perfumes?|fragrances?|cosmetics?|beauty|fashion|boutiques?|barbers?|barbershops?|salons?|grooming|spa|minyak wangi|wangian|kosmetik|kecantikan|fesyen|butik|gunting rambut|kedai gunting|salun|runcit)\b/,
-    projects: ["legendary", "balrcutz"],
+    projects: ["legendary", "balrcutz", "sunfresh-organics"],
+  },
+  {
+    key: "professional",
+    label: { en: "Law & healthcare", ms: "Guaman & kesihatan" },
+    pattern:
+      /\b(law|lawyers?|legal|advocates?|attorneys?|firm|doctors?|clinics?|hospitals?|medical|healthcare|health|specialists?|consultants?|guaman|peguam|doktor|klinik|hospital|perubatan|kesihatan)\b/,
+    projects: ["na-ali-advocates", "dr-firoz-alimohamed", "active-arbor"],
   },
 ];
 
@@ -155,13 +162,19 @@ const PROJECT_NAMES: [RegExp, string][] = [
   [/\blegendary\b/, "legendary"],
   [/\bprince( lubricants?)?\b/, "prince-lubricants"],
   [/\bpx ?98\b/, "px98"],
-  [/\bmojo( momo)?\b/, "mojo-momo-crav"],
   [/\btoastful\b/, "toastful"],
   [/\b(balrcutz|baler ?cutz|balr cutz)\b/, "balrcutz"],
   [/\bcyw\b/, "cyw-art-craft"],
-  [/\bvictoriashire\b/, "victoriashire-three"],
-  [/\bwrap district\b/, "wrap-district"],
-  [/\b(my )?french factory\b/, "my-french-factory-b"],
+  [/\b(n ?a ?ali|natasha)\b/, "na-ali-advocates"],
+  [/\b(dr )?firoz\b/, "dr-firoz-alimohamed"],
+  [/\bcoffeur\b/, "coffeur"],
+  [/\bsunfresh\b/, "sunfresh-organics"],
+  [/\b(kah|kualiti alam hijau|perangkap minyak|grease traps?)\b/, "kah-group"],
+  [/\bactive arbor\b/, "active-arbor"],
+  [/\b(mzuri|mr berrys?)\b/, "mzuri-sweets"],
+  [/\b(hola|maisha)\b/, "hola-beverages"],
+  [/\bsirimon\b/, "sirimon-cheese"],
+  [/\braka\b/, "raka-cheese"],
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
