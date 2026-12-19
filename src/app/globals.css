@@ -49,11 +49,20 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* On a laptop or desktop everything set in rem, type, spacing and buttons,
+   runs a step smaller, so a 1366px screen holds a whole composition instead
+   of a close-up of one. A percentage keeps the reader's own font setting. */
+@media (min-width: 64rem) {
+  html {
+    font-size: 93.75%;
+  }
+}
+
 body {
   background: var(--void);
   color: var(--paper);
   font-family: var(--font-rubik), system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
   overflow-x: clip;
 }
@@ -82,34 +91,34 @@ body {
 @layer components {
   .display-1 {
     font-weight: 600;
-    font-size: clamp(3.1rem, min(10.4vw, 18.5vh), 11.5rem);
+    font-size: clamp(2.9rem, min(7.4vw, 15vh), 7.5rem);
     line-height: 0.92;
     letter-spacing: -0.055em;
   }
 
   .display-2 {
     font-weight: 600;
-    font-size: clamp(2.7rem, min(7vw, 13vh), 7.25rem);
+    font-size: clamp(2.4rem, min(5.4vw, 11vh), 5.5rem);
     line-height: 0.96;
     letter-spacing: -0.05em;
   }
 
   .display-3 {
     font-weight: 600;
-    font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+    font-size: clamp(1.9rem, 3.5vw, 3.75rem);
     line-height: 1;
     letter-spacing: -0.042em;
   }
 
   .display-4 {
     font-weight: 600;
-    font-size: clamp(1.45rem, 2.2vw, 2.1rem);
+    font-size: clamp(1.35rem, 1.75vw, 1.9rem);
     line-height: 1.12;
     letter-spacing: -0.03em;
   }
 
   .lede {
-    font-size: clamp(1.1rem, 1.45vw, 1.375rem);
+    font-size: clamp(1.0625rem, 1.25vw, 1.3rem);
     line-height: 1.5;
     letter-spacing: -0.01em;
     color: var(--muted);
@@ -140,11 +149,11 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.6em;
-    min-height: 3.5rem;
-    padding: 0.85rem 1.75rem;
+    min-height: 3.1rem;
+    padding: 0.7rem 1.5rem;
     border-radius: 999px;
     font-weight: 600;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.15;
     letter-spacing: -0.012em;
     text-align: center;
@@ -168,13 +177,13 @@ body {
   }
 
   /* White on the brand orange passes as large text only, so this button never
-     goes below 18.7px bold. */
+     goes below 18.7px bold, whatever the root size. */
   .btn-coral {
     background: var(--coral);
     color: #ffffff;
     font-weight: 700;
-    font-size: 1.1875rem;
-    padding-inline: 2rem;
+    font-size: max(1.1875rem, 18.7px);
+    padding-inline: 1.65rem;
     box-shadow: 0 14px 30px -14px rgba(240, 78, 35, 0.8);
   }
 

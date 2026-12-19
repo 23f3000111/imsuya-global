@@ -59,7 +59,7 @@ export function CallDemo() {
 
   return (
     <section id="call" className="scroll-mt-24 bg-navy text-white">
-      <div className="shell grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
+      <div className="shell grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-10 lg:py-20">
         <div className="lg:col-span-5">
           <Headline lines={copy.lines} className="display-2" />
           <p className="mt-6 max-w-[30rem] text-[1.125rem] leading-normal text-white/80">{copy.body}</p>

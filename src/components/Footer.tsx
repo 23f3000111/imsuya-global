@@ -123,7 +123,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 text-[0.9375rem] text-white/70 lg:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div className="mt-16 flex flex-col gap-2 text-[0.9375rem] text-white/70 lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <p>{copy.credit}</p>
           <Link href="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             {copy.privacy}

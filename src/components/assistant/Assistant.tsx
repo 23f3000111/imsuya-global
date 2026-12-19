@@ -342,7 +342,7 @@ export function Assistant() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-[104px] right-8 z-[140] hidden w-[17.5rem] lg:block"
+            className="fixed bottom-[88px] right-6 z-[140] hidden w-[17rem] lg:block"
           >
             <div className="relative rounded-[24px] rounded-br-md bg-white p-4 pl-5 pr-12 shadow-[0_0_0_1px_rgba(8,29,56,0.08),0_24px_60px_-20px_rgba(8,29,56,0.45)]">
               <button
@@ -378,12 +378,12 @@ export function Assistant() {
         aria-expanded={open}
         aria-controls="imsuya-assistant"
         aria-label={open ? copy.close : copy.open}
-        className={`fixed bottom-5 right-5 z-[140] size-14 items-center justify-center gap-2.5 rounded-full bg-navy text-white shadow-[0_0_0_1.5px_rgba(255,255,255,0.28),0_18px_40px_-14px_rgba(8,29,56,0.7)] transition-[background-color,transform] duration-200 hover:bg-[#12315a] active:scale-[0.97] lg:bottom-8 lg:right-8 lg:h-[3.75rem] lg:w-auto lg:pl-4 lg:pr-6 ${
+        className={`fixed bottom-5 right-5 z-[140] size-14 items-center justify-center gap-2.5 rounded-full bg-navy text-white shadow-[0_0_0_1.5px_rgba(255,255,255,0.28),0_18px_40px_-14px_rgba(8,29,56,0.7)] transition-[background-color,transform] duration-200 hover:bg-[#12315a] active:scale-[0.97] lg:bottom-6 lg:right-6 lg:h-[3.25rem] lg:w-auto lg:pl-3.5 lg:pr-5 ${
           open ? "hidden lg:flex" : "flex"
         }`}
       >
         {open ? <CrossIcon /> : <ChatGlyph busy={busy} />}
-        <span className="hidden text-[1.0625rem] font-medium lg:block">{open ? copy.close : copy.launcher}</span>
+        <span className="hidden text-[1rem] font-medium lg:block">{open ? copy.close : copy.launcher}</span>
       </button>
 
       <AnimatePresence>
@@ -402,7 +402,7 @@ export function Assistant() {
             // The page's smooth scroller leaves wheel and touch inside the
             // panel alone, so the conversation and the composer scroll natively.
             data-lenis-prevent
-            className="fixed inset-0 z-[145] flex h-[100dvh] flex-col overflow-hidden bg-void outline-none lg:inset-auto lg:bottom-[108px] lg:right-8 lg:h-[min(690px,calc(100svh-132px))] lg:w-[432px] lg:rounded-[32px] lg:shadow-[0_0_0_1px_rgba(8,29,56,0.1),0_40px_110px_-30px_rgba(8,29,56,0.55)]"
+            className="fixed inset-0 z-[145] flex h-[100dvh] flex-col overflow-hidden bg-void outline-none lg:inset-auto lg:bottom-[88px] lg:right-6 lg:h-[min(660px,calc(100svh-112px))] lg:w-[432px] lg:rounded-[32px] lg:shadow-[0_0_0_1px_rgba(8,29,56,0.1),0_40px_110px_-30px_rgba(8,29,56,0.55)]"
           >
             {/* Header */}
             <div data-ground="navy" className="flex shrink-0 items-center gap-3 bg-navy py-3 pl-5 pr-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">

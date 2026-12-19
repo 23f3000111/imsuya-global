@@ -215,13 +215,13 @@ export function PrivacyBody() {
 
   return (
     <>
-      <section className="shell pb-14 pt-36 lg:pb-24 lg:pt-52">
+      <section className="shell pb-12 pt-32 lg:pb-16 lg:pt-36">
         <Headline as="h1" lines={copy.lines} className="display-2" />
         <p className="lede mt-7 max-w-[42rem]">{copy.intro}</p>
         <p className="mt-5 text-[1.0625rem] text-soft">{copy.updated}</p>
       </section>
 
-      <div className="shell pb-24 lg:pb-36">
+      <div className="shell pb-20 lg:pb-24">
         {copy.parts.map((part, i) => (
           <section key={part.heading} className="grid gap-5 border-t border-line py-10 lg:grid-cols-12 lg:gap-16 lg:py-14">
             <h2 className="display-4 lg:col-span-4">{part.heading}</h2>

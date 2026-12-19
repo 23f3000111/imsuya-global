@@ -71,11 +71,11 @@ export function Story() {
   );
 
   return (
-    <section ref={ref} className="shell py-24 lg:py-40">
+    <section ref={ref} className="shell py-20 lg:py-24">
       <p className="sr-only">{copy.plain}</p>
       <p
         aria-hidden
-        className="story-line text-[clamp(2.2rem,6.3vw,6.75rem)] font-semibold leading-[1.06] tracking-[-0.05em]"
+        className="story-line text-[clamp(2rem,4.7vw,5.25rem)] font-semibold leading-[1.06] tracking-[-0.05em]"
       >
         {copy.pieces.map((p, i) => (
           <span key={`${lang}-${i}`} className={`story-piece mr-[0.22em] inline-block ${typeof p === "object" ? "text-coral" : ""}`}>
@@ -84,7 +84,7 @@ export function Story() {
         ))}
       </p>
 
-      <div className="mt-14 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-14 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10">
         <p className="lede lg:col-span-5">{copy.body}</p>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-9 lg:col-span-6 lg:col-start-7">
           {copy.stats.map((s) => (

@@ -55,21 +55,21 @@ export function ServicesBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-svh">
-        <div className="shell relative z-10 grid flex-1 grid-cols-1 content-start pb-8 pt-[6.5rem] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] lg:content-center lg:gap-x-6 lg:pb-5 lg:pt-[5.5rem]">
+      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-[min(100svh,52rem)] lg:min-h-[580px]">
+        <div className="shell relative z-10 grid flex-1 grid-cols-1 content-start pb-8 pt-[6.5rem] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] lg:content-center lg:gap-x-6 lg:pb-5 lg:pt-[5rem]">
           <div className="self-center">
             <Headline
               as="h1"
               lines={copy.lines}
               accent={copy.accent}
-              className="text-[clamp(2.5rem,min(5.7vw,12vh),6.25rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
+              className="text-[clamp(2.3rem,min(4.4vw,9.5vh),4.9rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
             />
             <p className="mt-4 max-w-[36rem] text-pretty text-[1.0625rem] leading-normal text-muted lg:mt-5">{copy.intro}</p>
           </div>
 
           {/* Where the dial goes: between the words on a phone, beside them on
               a wide screen. */}
-          <div ref={spot} aria-hidden className="mx-auto my-5 aspect-square w-[min(78vw,44svh)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-0 lg:w-[min(100%,calc(100svh-7.5rem))] lg:self-center" />
+          <div ref={spot} aria-hidden className="mx-auto my-5 aspect-square w-[min(78vw,44svh)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-0 lg:w-[min(100%,calc(min(100svh,52rem)-7.5rem))] lg:self-center" />
 
           <div className="max-lg:pr-16 lg:mt-7">
             <div aria-live="polite" className="min-h-[5.6rem] lg:min-h-[4.6rem]">
@@ -125,8 +125,8 @@ export function ServicesBody() {
         <Dial host={host} spot={spot} slugs={slugs} index={index} still={still} onTurn={setIndex} fallback={<SceneStill name="dial" />} />
       </section>
 
-      <section className="shell pb-24 pt-14 lg:pb-36 lg:pt-24">
-        <Headline lines={copy.all} className="display-2 mb-10 lg:mb-16" />
+      <section className="shell pb-20 pt-14 lg:pb-24 lg:pt-24">
+        <Headline lines={copy.all} className="display-2 mb-10 lg:mb-12" />
         <div className="flex flex-col border-t border-line">
           {services.map((s) => (
             <Link
@@ -139,7 +139,7 @@ export function ServicesBody() {
               <ServiceIcon slug={s.slug} className="size-10 text-coral lg:size-14" />
               {/* The same name each service page carries as its heading, so the
                   list and the page you land on never disagree. */}
-              <h3 className="text-[clamp(1.6rem,3.3vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.04em]">{t(s.short)}</h3>
+              <h3 className="text-[clamp(1.5rem,2.6vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">{t(s.short)}</h3>
               <p className="text-[1.0625rem] leading-normal text-muted transition-colors duration-200 group-hover:text-white/80">{t(s.tagline)}</p>
               <ArrowIcon className="hidden !size-7 transition-transform duration-300 ease-out-expo group-hover:translate-x-1.5 lg:block" />
             </Link>
@@ -149,7 +149,7 @@ export function ServicesBody() {
 
       {/* What we do, answered on the page that sells it. These are the
           questions marked up as FAQPage here. */}
-      <section className="shell grid gap-10 pb-24 lg:grid-cols-12 lg:gap-16 lg:pb-36">
+      <section className="shell grid gap-10 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-24">
         <Headline lines={copy.faqHeading} className="display-3 lg:col-span-5" />
         <div className="lg:col-span-7">
           <FaqList topic="services" />
@@ -157,7 +157,7 @@ export function ServicesBody() {
       </section>
 
       <section data-ground="coral" className="bg-coral">
-        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-28">
+        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <Headline lines={copy.unsure} plain className="display-2 text-white" />
           <Button href="/contact" tone="navy">
             {copy.cta}

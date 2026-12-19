@@ -112,7 +112,7 @@ export function AskVoice() {
 
           <div className="mt-7 min-h-[10.5rem] max-w-[36rem] lg:min-h-[8.5rem]" aria-live="polite">
             {asked !== null && (
-              <p className="text-[clamp(1.3rem,1.9vw,1.75rem)] font-medium leading-snug tracking-[-0.02em]">
+              <p className="text-[clamp(1.2rem,1.6vw,1.5rem)] font-medium leading-snug tracking-[-0.02em]">
                 <span className="sr-only">{answer}</span>
                 <span aria-hidden>
                   {words.map((w, i) => (

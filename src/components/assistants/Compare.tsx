@@ -40,8 +40,8 @@ export function Compare() {
   const copy = COPY[lang];
 
   return (
-    <section className="shell py-20 lg:py-32">
-      <Headline lines={copy.lines} className="display-2 mb-10 lg:mb-14" />
+    <section className="shell py-20 lg:py-24">
+      <Headline lines={copy.lines} className="display-2 mb-10 lg:mb-10" />
       {/* On a phone each row is laid out as a grid, its name above its ticks.
           Changing `display` drops a table's meaning for some screen readers,
           so the roles are spelled out. */}

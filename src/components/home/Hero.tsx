@@ -72,44 +72,40 @@ export function Hero() {
   }, [ready, still]);
 
   return (
-    <section ref={host} className="stage-host relative flex h-svh min-h-[580px] flex-col justify-end overflow-hidden bg-void">
-      <div className="shell relative pb-[10.4rem] sm:pb-36 md:pb-32 lg:pb-[7.75rem]">
-        <p className="sr-only">{copy.whole}</p>
-        <p aria-hidden className="display-1">
-          <span className="block">{copy.weBuild}</span>
-          <span className="relative -mx-[0.1em] -mb-[0.16em] block h-[1.12em] overflow-hidden px-[0.1em] text-coral">
-            {ORDER.map((id, i) => {
-              const state = i === index ? 0 : i === (index + ORDER.length - 1) % ORDER.length ? -1 : 1;
-              return (
-                <span
-                  key={id}
-                  className="absolute inset-x-[0.1em] top-0 whitespace-nowrap"
-                  style={{
-                    transform: `translateY(${state * 1.3}em)`,
-                    // The next word waits below without being seen to travel there.
-                    transition: state === 1 ? "none" : `transform 0.75s cubic-bezier(0.16,1,0.3,1) ${state === 0 ? "0.12s" : "0s"}`,
-                  }}
-                >
-                  {copy.things[id]}
-                </span>
-              );
-            })}
-          </span>
-        </p>
-      </div>
-
-      {/* Where the squares gather: above the words on a phone, to the right of them on a wide screen. */}
-      <div
-        ref={spot}
-        aria-hidden
-        className="pointer-events-none absolute inset-x-[6%] top-[12%] h-[37%] lg:left-auto lg:right-[4%] lg:top-[13%] lg:h-[50%] lg:w-[50%]"
-      />
-      <Swarm host={host} spot={spot} shapes={ORDER} active={active} ready={ready} still={still} fallback={<SceneStill name="home" />} />
-
-      <div className="absolute inset-x-0 bottom-0 z-20">
-        <div className="shell flex flex-col-reverse gap-5 pb-6 sm:flex-row sm:items-center sm:gap-7 lg:gap-9 lg:pb-9">
+    <section ref={host} className="stage-host relative flex h-svh min-h-[580px] flex-col justify-end overflow-hidden bg-void lg:h-[min(100svh,52rem)] lg:justify-start">
+      {/* The words lie over the squares, so a square drifting past goes behind them. */}
+      <div className="shell relative z-10 pb-6 lg:pb-0 lg:pt-[calc(4.5rem+9vh)]">
+        <div className="lg:w-1/2">
+          <p className="sr-only">{copy.whole}</p>
+          <p aria-hidden className="display-1">
+            <span className="block">{copy.weBuild}</span>
+            <span className="relative -mx-[0.1em] -mb-[0.16em] block h-[1.12em] overflow-hidden px-[0.1em] text-coral">
+              {ORDER.map((id, i) => {
+                const state = i === index ? 0 : i === (index + ORDER.length - 1) % ORDER.length ? -1 : 1;
+                return (
+                  <span
+                    key={id}
+                    className="absolute inset-x-[0.1em] top-0 whitespace-nowrap"
+                    style={{
+                      transform: `translateY(${state * 1.3}em)`,
+                      // The next word waits below without being seen to travel there.
+                      transition: state === 1 ? "none" : `transform 0.75s cubic-bezier(0.16,1,0.3,1) ${state === 0 ? "0.12s" : "0s"}`,
+                    }}
+                  >
+                    {copy.things[id]}
+                  </span>
+                );
+              })}
+            </span>
+          </p>
+          {/* The page's heading is the line people search for. The big words
+              above make the same promise, one thing at a time. */}
+          <div className="mt-5 max-w-[34rem] leading-snug lg:mt-7">
+            <h1 className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-paper lg:text-[1.1875rem]">{copy.h1}</h1>
+            <p className="mt-1.5 hidden text-pretty text-[0.9375rem] text-muted sm:block lg:text-[1rem]">{copy.sub}</p>
+          </div>
           {/* On a phone the corner belongs to the chat button. */}
-          <div className="flex items-center gap-2.5 max-sm:pr-[4.75rem]">
+          <div className="mt-5 flex items-center gap-2.5 max-sm:pr-[4.75rem] lg:mt-8">
             <Button href="/contact" tone="coral" className="max-sm:flex-1">
               {copy.start}
             </Button>
@@ -117,16 +113,19 @@ export function Hero() {
               {copy.work}
             </Button>
           </div>
-          {/* The page's heading is the line people search for. The big words
-              above make the same promise, one thing at a time. */}
-          <div className="min-w-0 max-w-[41rem] flex-1 leading-snug max-lg:sm:pr-16">
-            <h1 className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-paper lg:text-[1.125rem]">{copy.h1}</h1>
-            <p className="mt-1 hidden text-pretty text-[0.9375rem] text-muted lg:block">{copy.sub}</p>
-          </div>
-          <div className="ml-auto hidden shrink-0 items-center pr-48 xl:flex">
-            <PauseButton />
-          </div>
         </div>
+      </div>
+
+      {/* Where the squares gather: above the words on a phone, beside them on a wide screen. */}
+      <div
+        ref={spot}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-[6%] top-[12%] h-[37%] md:top-[10%] md:h-[46%] lg:inset-x-auto lg:bottom-[11%] lg:left-1/2 lg:right-[3%] lg:top-[12%] lg:h-auto"
+      />
+      <Swarm host={host} spot={spot} shapes={ORDER} active={active} ready={ready} still={still} fallback={<SceneStill name="home" />} />
+
+      <div className="absolute bottom-6 left-1/2 z-20 hidden xl:flex">
+        <PauseButton />
       </div>
     </section>
   );

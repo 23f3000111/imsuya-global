@@ -17,7 +17,7 @@ import { PAINT, SHAPE_BOX, hash, shape, type ShapeId } from "../kit/pixelArt";
  * across the page. Move through them and they scatter; click and they burst.
  */
 
-const LOOSE = 90;
+const LOOSE = 150;
 
 type Px = {
   x: number; y: number; z: number;
@@ -94,7 +94,7 @@ function Squares({
   const drift = (p: Px, fresh: boolean) => {
     const { w, h } = view();
     p.x = fresh ? -w / 2 - 0.6 - hash(p.seed + 1) * 2 : (hash(p.seed + 2) - 0.5) * w;
-    p.y = (hash(p.seed + 3) - 0.35) * h * 0.8;
+    p.y = (hash(p.seed + 3) - 0.5) * h * 0.94;
     p.z = (hash(p.seed + 4) - 0.4) * 2.4;
     p.vx = 0.22 + hash(p.seed + 5) * 0.4;
     p.vy = 0.04 + hash(p.seed + 6) * 0.16;
@@ -288,10 +288,10 @@ function Squares({
         ax += (0.32 + hash(p.seed + 5) * 0.3 - p.vx) * 1.2;
         ay += (0.08 + hash(p.seed + 6) * 0.12 - p.vy) * 1.2;
         az += -p.vz * 1.5;
-        scale = 0.55 + hash(p.seed + 8) * 0.35;
+        scale = 0.45 + hash(p.seed + 8) * 0.7;
         if (p.x > W / 2 + 0.8 || p.y > H / 2 + 0.8 || p.y < -H / 2 - 0.8) drift(p, true);
       } else {
-        scale = p.leaving ? 0 : 0.55 + hash(p.seed + 8) * 0.35;
+        scale = p.leaving ? 0 : 0.45 + hash(p.seed + 8) * 0.7;
       }
 
       // A hand passing through moves them like wind.

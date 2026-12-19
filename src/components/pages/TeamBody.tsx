@@ -63,36 +63,36 @@ export function TeamBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-svh">
+      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-[min(100svh,52rem)] lg:min-h-[580px]">
         <div className="shell relative grid flex-1 grid-cols-1 content-end gap-y-4 pb-8 pt-[5.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:content-center lg:gap-x-8 lg:pb-6">
-          <div className="max-lg:order-2 max-lg:pr-14 lg:self-center">
+          <div className="max-lg:order-2 max-lg:pr-14 lg:self-start lg:pt-[6vh]">
             <Headline
               as="h1"
               lines={copy.lines}
-              className="text-[clamp(2.6rem,min(5.9vw,13vh),6.75rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
+              className="text-[clamp(2.4rem,min(4.6vw,10.5vh),5.25rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
             />
             <p className="mt-4 max-w-[31rem] text-pretty text-[1.0625rem] leading-normal text-muted lg:mt-6">{copy.intro}</p>
             <p className="mt-3 text-[0.9375rem] text-soft lg:mt-6">{copy.hint}</p>
           </div>
           {/* The badges hang here. */}
-          <div ref={spot} aria-hidden className="h-[min(50svh,26rem)] w-full max-lg:order-1 lg:h-[calc(100svh-9rem)] lg:self-center" />
+          <div ref={spot} aria-hidden className="h-[min(50svh,26rem)] w-full max-lg:order-1 lg:h-[calc(min(100svh,52rem)-9rem)] lg:self-center" />
         </div>
         <Lanyards host={host} spot={spot} people={people} still={still} fallback={<SceneStill name="badges" />} />
       </section>
 
-      <div className="shell flex flex-col gap-20 pb-24 pt-16 lg:gap-32 lg:pb-36 lg:pt-28">
+      <div className="shell flex flex-col gap-20 pb-20 pt-16 lg:gap-20 lg:pb-24 lg:pt-20">
         {team.map((m, i) => (
           <section key={m.name} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-            <div className={`relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist lg:col-span-5 lg:rounded-[40px] ${i % 2 === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
+            <div className={`relative aspect-[4/5] overflow-hidden rounded-[28px] bg-mist lg:col-span-4 lg:rounded-[36px] ${i % 2 === 1 ? "lg:order-2 lg:col-start-9" : ""}`}>
               <Image
                 src={m.image}
                 alt={`${m.name}, ${m.role[lang]}, Imsuya Global`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 className={`object-cover ${m.position}`}
               />
             </div>
-            <div className={i % 2 === 1 ? "lg:order-1 lg:col-span-6 lg:col-start-1" : "lg:col-span-6 lg:col-start-7"}>
+            <div className={i % 2 === 1 ? "lg:order-1 lg:col-span-6 lg:col-start-2" : "lg:col-span-6 lg:col-start-6"}>
               <h2 className="display-2">{m.name}</h2>
               <p className="mt-4 text-[1.1875rem] font-medium">
                 {m.role[lang]}, {m.focus[lang].toLowerCase().replace(/\bit\b/, "IT")}
@@ -105,7 +105,7 @@ export function TeamBody() {
       </div>
 
       <section className="bg-navy text-white">
-        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-28">
+        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <Headline lines={copy.want} className="display-2" />
           <Button href="/contact" tone="coral">
             {copy.cta}

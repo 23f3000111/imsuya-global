@@ -26,9 +26,9 @@ export function NotFoundBody() {
   const mark = useRef<ShapeId>("brands");
 
   return (
-    <section ref={host} className="stage-host relative overflow-hidden lg:h-svh lg:min-h-[580px]">
-      <div className="shell relative grid content-start gap-6 pb-24 pt-[6.5rem] lg:h-full lg:grid-cols-2 lg:content-center lg:items-center lg:gap-12 lg:pb-10 lg:pt-24">
-        <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.8] w-full max-w-[26rem] lg:order-2 lg:aspect-auto lg:h-[60svh] lg:max-w-none" />
+    <section ref={host} className="stage-host relative overflow-hidden lg:h-[min(100svh,52rem)] lg:min-h-[580px]">
+      <div className="shell relative grid content-start gap-6 pb-20 pt-[6.5rem] lg:h-full lg:grid-cols-2 lg:content-center lg:items-center lg:gap-12 lg:pb-10 lg:pt-20">
+        <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.8] w-full max-w-[26rem] lg:order-2 lg:aspect-auto lg:h-[min(60svh,32rem)] lg:max-w-none" />
         <div className="relative z-10 lg:order-1">
           <Headline as="h1" lines={copy.lines} className="display-2" />
           <p className="lede mt-6 max-w-[30rem]">{copy.body}</p>

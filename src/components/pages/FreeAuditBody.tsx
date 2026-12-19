@@ -112,13 +112,13 @@ export function FreeAuditBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-svh">
-        <div className="shell relative grid flex-1 grid-cols-1 content-start gap-x-6 pb-8 pt-[6.25rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)] lg:content-center lg:pb-4 lg:pt-[5.5rem]">
-          <div className="relative z-20 lg:self-center">
+      <section ref={host} className="stage-host relative flex min-h-[max(580px,100svh)] flex-col overflow-hidden lg:h-[min(100svh,52rem)] lg:min-h-[580px]">
+        <div className="shell relative grid flex-1 grid-cols-1 content-start gap-x-6 pb-8 pt-[6.25rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)] lg:content-center lg:pb-4 lg:pt-[5rem]">
+          <div className="relative z-20 lg:self-start lg:pt-[6vh]">
             <Headline
               as="h1"
               lines={copy.lines}
-              className="text-[clamp(2.6rem,min(5.5vw,12.5vh),6.25rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
+              className="text-[clamp(2.4rem,min(4.3vw,10vh),4.9rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
             />
             <p className="mt-4 max-w-[32rem] text-pretty text-[1.0625rem] leading-normal text-muted lg:mt-5">{copy.intro}</p>
             <form onSubmit={go} className="mt-6 max-w-[33rem]">
@@ -147,7 +147,7 @@ export function FreeAuditBody() {
             <p className="mt-3 text-[0.9375rem] text-soft">{copy.free}</p>
           </div>
 
-          <div ref={spot} aria-hidden className="h-[min(78vw,21rem)] w-full max-lg:mt-4 lg:h-[calc(100svh-8rem)] lg:self-center" />
+          <div ref={spot} aria-hidden className="h-[min(78vw,21rem)] w-full max-lg:mt-4 lg:h-[calc(min(100svh,52rem)-8rem)] lg:self-center" />
         </div>
 
         <Scan host={host} spot={spot} still={still} address={tidy(site) || copy.sample} pins={pins} fallback={<SceneStill name="laptop" />} />
@@ -177,8 +177,8 @@ export function FreeAuditBody() {
         ))}
       </section>
 
-      <section ref={form} id="request" className="shell scroll-mt-24 pb-24 pt-12 lg:pb-36 lg:pt-24">
-        <Headline lines={copy.formHeading} className="display-2 mb-10 lg:mb-14" />
+      <section ref={form} id="request" className="shell scroll-mt-24 pb-20 pt-12 lg:pb-24 lg:pt-24">
+        <Headline lines={copy.formHeading} className="display-2 mb-10 lg:mb-10" />
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <AuditForm site={site} onSite={setSite} />

@@ -153,9 +153,9 @@ export function Services() {
                 i === services.length - 1 ? "lg:h-[calc(100svh+4rem)] lg:pb-16" : "lg:h-svh"
               }`}
             >
-              <div className="service-inner shell grid h-full items-center gap-10 pb-20 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-14 lg:pb-10 lg:pt-[6.5rem]">
+              <div className="service-inner shell grid h-full items-center gap-10 pb-20 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-14 lg:pb-10 lg:pt-[5.5rem]">
                 <div>
-                  <h3 className={`text-[clamp(2.3rem,min(4.9vw,10vh),5.5rem)] font-semibold leading-[0.97] tracking-[-0.05em] ${look.title}`}>{t(s.short)}</h3>
+                  <h3 className={`text-[clamp(2.1rem,min(3.8vw,8vh),4.25rem)] font-semibold leading-[0.97] tracking-[-0.05em] ${look.title}`}>{t(s.short)}</h3>
                   <p className={`mt-5 max-w-[29rem] text-balance text-[1.1875rem] font-medium leading-snug lg:text-[1.3125rem] ${look.body}`}>{t(s.tagline)}</p>
                   <ul className={`mt-7 grid max-w-[31rem] grid-cols-2 gap-x-6 text-[1rem] leading-snug lg:mt-8 ${look.body}`}>
                     {s.features.map((f) => (

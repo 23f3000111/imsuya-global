@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { services, type Service } from "@/data/services";
@@ -145,14 +145,19 @@ export function ServiceBody({ service }: { service: Service }) {
       {/* Jump straight to any other discipline without going back a page. */}
       <ServiceRail activeSlug={service.slug} />
 
-      <section ref={host} className="stage-host relative overflow-hidden lg:h-svh lg:min-h-[580px]">
-        <div className="shell shell-rail relative grid content-start gap-6 pb-14 pt-[6.5rem] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:content-center lg:items-center lg:gap-10 lg:pb-10 lg:pt-24">
-          <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.82] w-full max-w-[27rem] lg:order-2 lg:aspect-auto lg:h-[min(74svh,46rem)] lg:max-w-none" />
+      <section ref={host} className="stage-host relative overflow-hidden">
+        <div className="shell shell-rail relative grid content-start gap-6 pb-14 pt-[6.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:items-start lg:gap-10 lg:pb-16 lg:pt-[calc(4.5rem+6vh)]">
+          <div
+            ref={spot}
+            aria-hidden
+            style={{ "--pic": show ? show.aspect : 1.2 } as CSSProperties}
+            className="mx-auto aspect-[1/0.82] w-full max-w-[27rem] lg:order-2 lg:aspect-[var(--pic)] lg:max-h-[min(70svh,44rem)] lg:max-w-none"
+          />
           <div className="relative z-10 lg:order-1">
             <Headline
               as="h1"
               lines={[t(service.short)]}
-              className="text-balance text-[clamp(2.6rem,min(5.5vw,11.5vh),6.25rem)] font-semibold leading-[0.97] tracking-[-0.05em]"
+              className="text-balance text-[clamp(2.4rem,min(4.3vw,9.5vh),4.9rem)] font-semibold leading-[0.97] tracking-[-0.05em]"
             />
             <p className="mt-5 max-w-[33rem] text-balance text-[1.25rem] font-medium leading-snug lg:text-[1.375rem]">{t(service.tagline)}</p>
             <p className="mt-4 max-w-[35rem] text-pretty text-[1.0625rem] leading-normal text-muted">{t(service.description)}</p>
@@ -227,8 +232,8 @@ export function ServiceBody({ service }: { service: Service }) {
         Drawn as a diagram rather than a grid of cards, at the client's request.
       */}
       <section data-ground="navy" className="bg-navy text-white">
-        <div className="shell shell-rail py-20 lg:py-32">
-          <div className="mb-14 xl:mb-20 xl:text-center">
+        <div className="shell shell-rail py-20 lg:py-24">
+          <div className="mb-14 xl:mb-14 xl:text-center">
             <Headline lines={copy.process} className="display-2" />
             <p className="mt-5 text-[1.1875rem] leading-normal text-white/80">{copy.processIntro}</p>
           </div>
@@ -239,8 +244,8 @@ export function ServiceBody({ service }: { service: Service }) {
       {/* Related work. The AI page carries its own CRM screens above, so it
           does not need a second, weaker version of the same section. */}
       {related.length > 0 && (
-        <section className="shell shell-rail pt-20 lg:pt-32">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-14">
+        <section className="shell shell-rail pt-20 lg:pt-24">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-10">
             <Headline lines={[copy.related.join(" ")]} className="display-2" />
             <Link href="/portfolio" className="link inline-flex min-h-11 items-center text-[1.0625rem] font-medium">
               {copy.allProjects}
@@ -254,7 +259,7 @@ export function ServiceBody({ service }: { service: Service }) {
         </section>
       )}
 
-      <section className="shell shell-rail py-20 lg:py-32">
+      <section className="shell shell-rail py-20 lg:py-24">
         <h2 className="sr-only">{copy.others}</h2>
         <ul className="grid gap-3 md:grid-cols-3 lg:gap-4">
           {services
@@ -274,7 +279,7 @@ export function ServiceBody({ service }: { service: Service }) {
       </section>
 
       <section data-ground="coral" className="bg-coral">
-        <div className="shell shell-rail flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-28">
+        <div className="shell shell-rail flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <Headline lines={copy.ready} plain className="display-1 text-white" />
           <Button href="/contact" tone="navy" className="lg:mb-3">
             {copy.cta}
@@ -287,8 +292,8 @@ export function ServiceBody({ service }: { service: Service }) {
 
 function Proofs({ heading, accent, intro, children }: { heading: string[]; accent?: string[]; intro: string; children: ReactNode }) {
   return (
-    <section className="shell shell-rail pb-24 pt-12 lg:pb-36 lg:pt-24">
-      <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+    <section className="shell shell-rail pb-20 pt-12 lg:pb-24 lg:pt-24">
+      <div className="mb-12 grid gap-6 lg:mb-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
         <Headline lines={heading} accent={accent} className="display-2" />
         <p className="max-w-[34rem] text-pretty text-[1.125rem] leading-normal text-muted">{intro}</p>
       </div>

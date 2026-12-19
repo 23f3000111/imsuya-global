@@ -114,7 +114,7 @@ export function Work() {
   const step = (by: number) => setAt((i) => (i + by + n) % n);
 
   return (
-    <section className="overflow-hidden py-24 lg:py-36">
+    <section className="overflow-hidden py-20 lg:py-24">
       <div className="shell grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] lg:gap-16">
         <div className="max-lg:contents">
           <Headline lines={copy.lines} className="display-2" />
@@ -162,7 +162,7 @@ export function Work() {
         </div>
       </div>
 
-      <div className="shell mt-12 lg:mt-20">
+      <div className="shell mt-12 lg:mt-12">
         <Button href="/portfolio" tone="navy">
           {copy.all}
         </Button>

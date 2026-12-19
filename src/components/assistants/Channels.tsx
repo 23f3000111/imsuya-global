@@ -37,7 +37,7 @@ export function Channels() {
   const now = channels[index];
 
   return (
-    <section className="shell py-20 lg:py-32">
+    <section className="shell py-20 lg:py-24">
       <Headline lines={copy.lines} className="display-2" />
 
       <div role="tablist" aria-label={copy.pick} className="-mx-5 mt-9 flex gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-12 lg:px-0">

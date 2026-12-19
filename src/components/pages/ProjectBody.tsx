@@ -63,14 +63,14 @@ export function ProjectBody({ project }: { project: Project }) {
 
   return (
     <>
-      <section ref={host} className="stage-host relative overflow-hidden lg:h-svh lg:min-h-[580px]">
-        <div className="shell relative grid content-start gap-6 pb-14 pt-[6.5rem] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:content-center lg:items-center lg:gap-12 lg:pb-10 lg:pt-24">
-          <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.66] w-full max-w-[30rem] lg:order-2 lg:aspect-auto lg:h-[min(70svh,44rem)] lg:max-w-none" />
+      <section ref={host} className="stage-host relative overflow-hidden">
+        <div className="shell relative grid content-start gap-6 pb-14 pt-[6.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start lg:gap-12 lg:pb-14 lg:pt-[calc(4.5rem+6vh)]">
+          <div ref={spot} aria-hidden className="mx-auto aspect-[1/0.66] w-full max-w-[30rem] lg:order-2 lg:aspect-[1600/748] lg:max-w-none" />
           <div className="relative z-10 lg:order-1">
             <Headline
               as="h1"
               lines={[project.name]}
-              className="text-balance text-[clamp(2.8rem,min(6.4vw,13vh),7.25rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
+              className="text-balance text-[clamp(2.5rem,min(5vw,10.5vh),5.6rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
             />
             <p className="lede mt-6 max-w-[31rem]">{t(project.summary)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
@@ -112,7 +112,7 @@ export function ProjectBody({ project }: { project: Project }) {
         </div>
       )}
 
-      <section className="shell grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-32">
+      <section className="shell grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <Headline lines={copy.about} className="display-3 lg:col-span-5" />
         <div className="lg:col-span-7">
           {/* Placeholder until the real case-study copy is provided. */}
@@ -131,8 +131,8 @@ export function ProjectBody({ project }: { project: Project }) {
         </div>
       </section>
 
-      <section className="shell pb-24 lg:pb-36">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-14">
+      <section className="shell pb-20 lg:pb-24">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-10">
           <Headline lines={[copy.more.join(" ")]} className="display-2" />
           <Link href="/portfolio" className="link inline-flex min-h-11 items-center text-[1.0625rem] font-medium">
             {copy.allProjects}
@@ -146,7 +146,7 @@ export function ProjectBody({ project }: { project: Project }) {
       </section>
 
       <section data-ground="navy" className="bg-navy text-white">
-        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-28">
+        <div className="shell flex flex-col items-start gap-8 py-20 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <Headline lines={copy.ctaHeading} className="display-1" />
           <Button href="/contact" tone="coral" className="lg:mb-3">
             {copy.cta}

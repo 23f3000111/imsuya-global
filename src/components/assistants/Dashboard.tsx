@@ -46,7 +46,7 @@ export function Dashboard() {
 
   return (
     <section ref={host} className="stage-host relative overflow-hidden">
-      <div className="shell relative z-10 flex flex-col items-center pt-20 text-center lg:pt-28">
+      <div className="shell relative z-10 flex flex-col items-center pt-20 text-center lg:pt-20">
         <Headline lines={copy.lines} className="display-2" />
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-10">
           <div role="group" aria-label={copy.who} className="flex rounded-full bg-navy/[0.07] p-1">

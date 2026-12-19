@@ -51,7 +51,7 @@ export function FreeAuditSection() {
 
   return (
     <section data-ground="coral" className="bg-coral">
-      <div className="shell py-20 lg:py-32">
+      <div className="shell py-20 lg:py-24">
         <Headline lines={copy.lines} plain className="display-1 text-white" />
         <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>

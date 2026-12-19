@@ -52,25 +52,25 @@ export function ContactBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative flex min-h-[max(600px,100svh)] flex-col overflow-hidden">
-        <div className="shell relative grid flex-1 grid-cols-1 content-start gap-x-8 pb-8 pt-[5.25rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:content-center lg:pb-6 lg:pt-[6.5rem]">
-          <div className="relative z-10 lg:self-center">
+      <section ref={host} className="stage-host relative flex min-h-[max(600px,100svh)] flex-col overflow-hidden lg:min-h-[max(600px,min(100svh,52rem))]">
+        <div className="shell relative grid flex-1 grid-cols-1 content-start gap-x-8 pb-8 pt-[5.25rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:content-start lg:pb-6 lg:pt-[calc(4.5rem+6vh)]">
+          <div className="relative z-10 lg:self-start">
             <Headline
               as="h1"
               lines={copy.lines}
-              className="text-[clamp(2.6rem,min(5.9vw,12.5vh),6.5rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
+              className="text-[clamp(2.4rem,min(4.6vw,10vh),5rem)] font-semibold leading-[0.96] tracking-[-0.05em]"
             />
             <p className="mt-4 max-w-[34rem] text-pretty text-[1.0625rem] leading-normal text-muted lg:mt-5">{copy.intro}</p>
             <div className="mt-7 lg:mt-8">
               <ConversationalForm compact />
             </div>
           </div>
-          <div ref={spot} aria-hidden className="h-[13.5rem] w-full max-lg:-order-1 max-lg:mb-5 lg:h-[calc(100svh-8rem)] lg:self-center" />
+          <div ref={spot} aria-hidden className="h-[13.5rem] w-full max-lg:-order-1 max-lg:mb-5 lg:h-[calc(min(100svh,52rem)-8rem)] lg:self-center" />
         </div>
         <Receiver host={host} spot={spot} still={still} onPick={() => call.current?.focus()} fallback={<SceneStill name="receiver" />} />
       </section>
 
-      <section className="shell grid gap-10 pb-20 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-32 lg:pt-20">
+      <section className="shell grid gap-10 pb-20 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-20">
         <Headline lines={copy.direct} className="display-3 lg:col-span-5" />
         <div className="lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -128,7 +128,7 @@ export function ContactBody() {
         </div>
       </section>
 
-      <section className="shell pb-20 lg:pb-32">
+      <section className="shell pb-20 lg:pb-24">
         <div className="mb-8 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end">
           <Headline lines={copy.mapHeading} className="display-2" />
           <address className="text-[1.0625rem] not-italic leading-relaxed text-muted lg:text-right">
@@ -154,7 +154,7 @@ export function ContactBody() {
       {/* Cost, timeline, ownership, what happens after launch. The "what do
           you actually do" set lives on /services, so the two pages never carry
           the same FAQ rich result. */}
-      <section id="faq" className="shell grid scroll-mt-28 gap-10 pb-24 lg:grid-cols-12 lg:gap-16 lg:pb-36">
+      <section id="faq" className="shell grid scroll-mt-28 gap-10 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-24">
         <Headline lines={copy.faqHeading} className="display-3 lg:col-span-5" />
         <div className="lg:col-span-7">
           <FaqList topic="engagement" />

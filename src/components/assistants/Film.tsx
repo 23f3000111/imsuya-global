@@ -29,7 +29,7 @@ export function Film() {
   const [on, setOn] = useState(false);
 
   return (
-    <section className="shell grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-32">
+    <section className="shell grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
       <div className="lg:col-span-6">
         <Headline lines={copy.lines} className="display-2" />
         <p className="lede mt-6 max-w-[30rem]">{copy.body}</p>

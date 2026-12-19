@@ -65,10 +65,10 @@ export function WhyUs() {
   const copy = COPY[lang];
 
   return (
-    <section className="shell grid gap-12 pb-24 lg:grid-cols-12 lg:gap-16 lg:pb-40">
+    <section className="shell grid gap-12 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-24">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-32">
-          <Headline lines={copy.lines} className="text-[clamp(2.5rem,4.75vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.05em]" />
+          <Headline lines={copy.lines} className="text-[clamp(2.2rem,3.7vw,4.1rem)] font-semibold leading-[0.98] tracking-[-0.05em]" />
           <p className="lede mt-6 max-w-[24rem]">{copy.sub}</p>
         </div>
       </div>

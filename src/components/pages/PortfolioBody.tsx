@@ -89,25 +89,25 @@ export function PortfolioBody() {
         ref={host}
         onPointerEnter={(e) => e.pointerType === "mouse" && (resting.current = true)}
         onPointerLeave={() => (resting.current = false)}
-        className="stage-host relative flex flex-col overflow-hidden lg:h-svh lg:min-h-[600px]"
+        className="stage-host relative overflow-hidden"
       >
-        <div className="shell relative flex flex-1 flex-col pt-[5.75rem] lg:pt-24">
-          {/* The picture, made of tiles, turns over to the next project. */}
-          <div ref={spot} aria-hidden className="relative aspect-[1600/748] w-full lg:aspect-auto lg:min-h-[10rem] lg:flex-1" />
-          <p aria-live="polite" className="relative z-10 mt-3 flex min-h-11 flex-wrap items-baseline justify-center gap-x-3 text-center">
-            <Link href={`/portfolio/${now.slug}`} className="link text-[1.125rem] font-semibold tracking-[-0.02em] lg:text-[1.25rem]">
-              {now.name}
-              <span className="sr-only">: {copy.open(now.name)}</span>
-            </Link>
-            <span className="text-[1rem] text-muted">{now.sector[lang]}</span>
-          </p>
-        </div>
-        <div className="shell relative pb-7 pt-4 lg:pb-10 lg:pt-6">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
-            <Headline as="h1" lines={copy.lines} accent={copy.accent} className="display-2 md:whitespace-nowrap" />
-            <div className="relative z-20 max-w-[27rem] max-md:pr-16 md:mb-2 lg:mr-44">
+        <div className="shell relative grid gap-y-4 pb-7 pt-[5.75rem] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-start lg:gap-x-12 lg:pb-10 lg:pt-[calc(4.5rem+6vh)]">
+          <div className="lg:order-2">
+            {/* The picture, made of tiles, turns over to the next project. */}
+            <div ref={spot} aria-hidden className="relative aspect-[1600/748] w-full" />
+            <p aria-live="polite" className="relative z-10 mt-3 flex min-h-11 flex-wrap items-baseline justify-center gap-x-3 text-center">
+              <Link href={`/portfolio/${now.slug}`} className="link text-[1.125rem] font-semibold tracking-[-0.02em] lg:text-[1.25rem]">
+                {now.name}
+                <span className="sr-only">: {copy.open(now.name)}</span>
+              </Link>
+              <span className="text-[1rem] text-muted">{now.sector[lang]}</span>
+            </p>
+          </div>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10 lg:order-1 lg:flex-col lg:items-start lg:gap-7">
+            <Headline as="h1" lines={copy.lines} accent={copy.accent} className="display-2 md:max-lg:whitespace-nowrap" />
+            <div className="relative z-20 max-w-[27rem] max-md:pr-16 md:mb-2 lg:mb-0">
               <p className="lede !text-[1.0625rem]">{copy.intro}</p>
-              <div className="mt-4 flex gap-2.5">
+              <div className="mt-5 flex gap-2.5">
                 {[-1, 1].map((dir) => (
                   <button
                     key={dir}
@@ -136,18 +136,18 @@ export function PortfolioBody() {
         />
       </section>
 
-      <section className="shell pb-24 pt-16 lg:pb-32 lg:pt-24">
+      <section className="shell pb-20 pt-16 lg:pb-24 lg:pt-24">
         <h2 className="sr-only">{copy.all}</h2>
-        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-8 lg:gap-y-12 xl:grid-cols-3">
           {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectCard key={p.slug} project={p} sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" />
           ))}
         </div>
       </section>
 
       <ClientLogos />
 
-      <section className="shell py-24 text-center lg:py-36">
+      <section className="shell py-20 text-center lg:py-24">
         <Headline lines={copy.ctaHeading} className="display-2" />
         <Button href="/contact" tone="coral" className="mt-10">
           {copy.cta}

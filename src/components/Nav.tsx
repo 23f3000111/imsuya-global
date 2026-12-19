@@ -65,15 +65,15 @@ export function Nav() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] px-3 pt-3 lg:px-5 lg:pt-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] px-3 pt-3 lg:px-5">
         <nav
           aria-label={lang === "en" ? "Main" : "Utama"}
-          className={`pointer-events-auto mx-auto flex h-[62px] max-w-[1480px] items-center justify-between gap-4 rounded-full pl-5 pr-2.5 transition-colors duration-300 lg:h-[66px] lg:pl-7 ${
+          className={`pointer-events-auto mx-auto flex h-[58px] max-w-[1480px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-colors duration-300 lg:h-[56px] lg:pl-6 ${
             open ? "bg-transparent" : "bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_0_0_1px_rgba(8,29,56,0.07),0_18px_40px_-24px_rgba(8,29,56,0.35)] backdrop-blur-xl backdrop-saturate-150"
           }`}
         >
           <Link href="/" onClick={() => scrollToTop()} aria-label="Imsuya Global" className="shrink-0">
-            <Logo tone={open ? "white" : "navy"} className="h-[27px] lg:h-[30px]" />
+            <Logo tone={open ? "white" : "navy"} className="h-[25px] lg:h-[26px]" />
           </Link>
 
           <div className="hidden items-center lg:flex">
@@ -113,7 +113,7 @@ export function Nav() {
             <LangToggle className={open ? "hidden" : "hidden sm:flex"} />
             <Link
               href="/contact"
-              className={`btn btn-navy hidden !min-h-[46px] !px-5 !py-2 !text-[0.9375rem] ${open ? "" : "xl:inline-flex"}`}
+              className={`btn btn-navy hidden !min-h-[42px] !px-5 !py-1.5 !text-[0.9375rem] ${open ? "" : "xl:inline-flex"}`}
             >
               {copy.cta}
             </Link>

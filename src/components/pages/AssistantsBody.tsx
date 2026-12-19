@@ -119,7 +119,7 @@ export function AssistantsBody() {
 
   return (
     <>
-      <section ref={host} className="stage-host relative isolate h-svh min-h-[600px] overflow-hidden bg-white max-lg:[@media(max-height:660px)]:min-h-[44rem]">
+      <section ref={host} className="stage-host relative isolate h-svh min-h-[600px] overflow-hidden bg-white lg:h-[min(100svh,52rem)] max-lg:[@media(max-height:660px)]:min-h-[44rem]">
         <Tide
           host={host}
           flow={FLOWS[id]}
@@ -146,7 +146,7 @@ export function AssistantsBody() {
                 words.current[i] = el;
               }}
               inert={!on}
-              className={`absolute inset-x-0 bottom-[6.5rem] z-10 transition-[opacity,transform] lg:bottom-auto lg:top-1/2 lg:-translate-y-[47%] ${SIDES[a.id]} ${
+              className={`absolute inset-x-0 bottom-[6.5rem] z-10 transition-[opacity,transform] lg:bottom-auto lg:top-[calc(4.5rem+9vh)] ${SIDES[a.id]} ${
                 on
                   ? "opacity-100 delay-200 duration-500 ease-out-expo"
                   : `pointer-events-none opacity-0 duration-200 ${a.id === "maya" ? "lg:-translate-x-8" : "lg:translate-x-8"}`
@@ -160,7 +160,7 @@ export function AssistantsBody() {
                 <Headline
                   as="p"
                   lines={a.title[lang]}
-                  className="text-[clamp(2.1rem,min(4.4vw,9.4vh),5.25rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
+                  className="text-[clamp(1.9rem,min(3.5vw,7.5vh),4.1rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
                 />
                 <p className={`mt-4 max-w-[31rem] text-pretty text-[1.0625rem] leading-normal lg:mt-5 lg:text-[1.1875rem] ${light ? "text-white/85" : "text-muted"}`}>
                   {t(a.body)}
@@ -194,7 +194,7 @@ export function AssistantsBody() {
         {/* Her name, on the liquid with her. */}
         <p
           aria-hidden
-          className={`pointer-events-none absolute z-10 font-semibold leading-none tracking-[-0.06em] text-white transition-opacity duration-300 max-lg:left-5 max-lg:top-[5.75rem] max-lg:text-[2.75rem] lg:bottom-[7.5rem] lg:w-1/2 lg:text-center lg:text-[clamp(4rem,min(8vw,15vh),8.5rem)] ${
+          className={`pointer-events-none absolute z-10 font-semibold leading-none tracking-[-0.06em] text-white transition-opacity duration-300 max-lg:left-5 max-lg:top-[5.75rem] max-lg:text-[2.75rem] lg:bottom-[7.5rem] lg:w-1/2 lg:text-center lg:text-[clamp(3.4rem,min(6.2vw,12vh),6.75rem)] ${
             shown === "zuri" ? "lg:left-0" : "lg:left-1/2"
           } ${!settled ? "opacity-0" : shown === "voice" ? "lg:opacity-0" : "opacity-100 delay-150"}`}
         >
@@ -243,7 +243,7 @@ export function AssistantsBody() {
       <AskVoice />
       <Film />
 
-      <section id="faq" className="shell grid scroll-mt-28 gap-10 pb-24 lg:grid-cols-12 lg:gap-16 lg:pb-36">
+      <section id="faq" className="shell grid scroll-mt-28 gap-10 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-24">
         <Headline lines={copy.faq} className="display-3 lg:col-span-5" />
         <div className="lg:col-span-7">
           <FaqList topic="assistants" />
@@ -251,7 +251,7 @@ export function AssistantsBody() {
       </section>
 
       <section data-ground="coral" className="bg-coral">
-        <div className="shell grid items-end gap-8 py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14 lg:py-28">
+        <div className="shell grid items-end gap-8 py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14 lg:py-20">
           <Headline lines={copy.end} plain className="display-1 text-white" />
           <div className="lg:pb-4">
             <p className="max-w-[28rem] text-[1.1875rem] font-medium leading-normal text-navy">{copy.endBody}</p>

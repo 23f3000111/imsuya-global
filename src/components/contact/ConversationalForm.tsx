@@ -155,7 +155,7 @@ export function ConversationalForm({ tone = "light", compact = false }: { tone?:
   )}&body=${encodeURIComponent(summary)}`;
 
   const question = compact
-    ? "text-[clamp(1.4rem,2vw,1.85rem)] font-semibold leading-tight tracking-[-0.03em]"
+    ? "text-[clamp(1.3rem,1.7vw,1.6rem)] font-semibold leading-tight tracking-[-0.03em]"
     : "display-3";
   const quiet = dark ? "text-white/75" : "text-muted";
   const field = "field !rounded-[22px] !py-4 pl-5 pr-[4.5rem] text-[1.25rem] text-paper";
